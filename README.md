@@ -45,6 +45,22 @@
 3. **如实填 `provenance`** —— `generatedIn`、`readExistingWorks`、`dependencies`
 4. **过门禁** —— `node tools/check-archive.mjs` 必须退出码 0
 
+### 工作区生命周期（避免临时目录无限增长）
+
+隔离生成需要在仓库外开工，但临时目录不清理会一直堆。用脚本管理闭环：
+
+```bash
+./tools/wish-work.sh new magic deepseek-v4.1-flash   # 建隔离工作区
+./tools/wish-work.sh list                            # 看有哪些、归档没归档
+./tools/wish-work.sh archive <工作区名> <归档目录名>    # 复制 + 门禁校验 + 记录时间
+./tools/wish-work.sh close <工作区名>                 # 证明一致后删除工作区
+./tools/wish-work.sh gc [--apply]                    # 批量回收（默认演练）
+```
+
+工作区在 `~/.cache/wishes/work`（不用 `/tmp`，重启不丢）。
+
+**删除不会弄丢作品**，四道哨兵：只删带标记的目录 → 必须有归档记录且归档目录非空 → **逐文件 sha256 比对**，有差异就拒绝并指出是哪个文件 → 默认只演练，`gc` 还有 7 天宽限期。
+
 ### 门禁能做什么
 
 ```bash
