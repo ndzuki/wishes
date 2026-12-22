@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>鹈鹕飙车 · 海岸公路啄踢乱斗</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%B2%3C/text%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; height: 100%; background: #070a1c; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; touch-action: none; user-select: none; -webkit-user-select: none; outline: none; }
+
+  /* 触屏虚拟按键：只在触屏设备上出现 */
+  #touch { display: none; position: fixed; inset: 0; pointer-events: none; }
+  #touch .pad { position: absolute; bottom: 4vh; display: flex; gap: 12px; pointer-events: none; }
+  #touch .pad.l { left: 3vw; }
+  #touch .pad.r { right: 3vw; flex-wrap: wrap; justify-content: flex-end; max-width: 46vw; }
+  #touch b {
+    pointer-events: auto; display: flex; align-items: center; justify-content: center;
+    width: 74px; height: 74px; border-radius: 50%; font: 900 22px/1 sans-serif; color: #fff;
+    background: rgba(20, 33, 61, 0.55); border: 3px solid rgba(255, 255, 255, 0.55);
+    touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  #touch b.on { background: rgba(255, 209, 102, 0.85); color: #1b1b1b; }
+  #touch b.big { width: 92px; height: 92px; }
+  @media (pointer: coarse) { body.racing #touch { display: block; } }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720" tabindex="0"></canvas>
+
+<div id="touch">
+  <div class="pad l">
+    <b data-act="left">◀</b>
+    <b data-act="right">▶</b>
+  </div>
+  <div class="pad r">
+    <b data-act="bell">铃</b>
+    <b data-act="kick">踢</b>
+    <b data-act="peck">啄</b>
+    <b data-act="sprint">冲</b>
+    <b data-act="brake">刹</b>
+    <b data-act="gas" class="big">油</b>
+  </div>
+</div>
+
+<noscript>这个游戏需要启用 JavaScript。</noscript>
+
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/gfx.js"></script>
+<script src="js/scenery.js"></script>
+<script src="js/riders.js"></script>
+<script src="js/road.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/input.js"></script>
+<script src="js/race.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

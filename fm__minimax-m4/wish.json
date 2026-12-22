@@ -1,0 +1,62 @@
+{
+  "title": "鹈鹕飙车 · 海岸公路啄踢乱斗",
+  "kind": "2D Canvas 网页游戏",
+  "channel": "fm",
+  "model": "minimax-m4",
+  "generatedAt": "2026-12-22T17:44:39+08:00",
+  "archivedAt": "2026-12-22T20:24:00+08:00",
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/fm__minimax-m4__20261222-174439",
+    "readExistingWorks": false,
+    "dependencies": []
+  },
+  "evidence": {
+    "channelAndModel": {
+      "provider": "fm",
+      "model": "minimax-m4",
+      "source": "DSH 会话日志 session-b7c2edc7-54eb-4ecb-aa89-23e1518e3093 的 model/selection 事件"
+    }
+  },
+  "verification": {
+    "independentReview": "deep 模式两轮：第 1 轮 6/7 验收通过并提出 2 条阻断项，修复后第 2 轮 7/7 通过、无阻断项（acceptable-with-caveats）",
+    "notVerified": [
+      "声音的听感（无头环境静音）",
+      "真机触屏",
+      "真人从第一站连续骑到结局"
+    ]
+  },
+  "allowlist": [
+    {
+      "token": "createDynamicsCompressor",
+      "reason": "Web Audio API 标准方法名，任何用 WebAudio 的作品都会出现，不是作品特有标识"
+    },
+    {
+      "token": "createRadialGradient",
+      "reason": "Canvas 2D API 标准方法名"
+    },
+    {
+      "token": "setTransform",
+      "reason": "Canvas 2D API 标准方法名"
+    },
+    {
+      "token": "bezierCurveTo",
+      "reason": "Canvas 2D API 标准方法名"
+    },
+    {
+      "token": "globalCompositeOperation",
+      "reason": "Canvas 2D API 标准属性名"
+    },
+    {
+      "token": "圆角矩形路径",
+      "reason": "通用绘图术语，只出现在一句代码注释里；本作未读过任何已有作品，属独立巧合"
+    },
+    {
+      "token": "菜单界面",
+      "reason": "通用词，只出现在一处注释小标题里；独立巧合"
+    },
+    {
+      "token": "当前座驾",
+      "reason": "通用词，只出现在一处注释小标题里；独立巧合"
+    }
+  ]
+}

@@ -23,6 +23,7 @@
 | [`magic__gemini-4-neon`](./magic__gemini-4-neon) | magic | gemini-4-neon | [NEON BEAK: CYBER DRIFT · 霓虹喙：赛博狂飙](./magic__gemini-4-neon/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
 | [`pi__gemini-4-neon`](./pi__gemini-4-neon) | pi | gemini-4-neon | [鹈鹕飞轮 3D · Pelican Metro Rush](./pi__gemini-4-neon/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
 | [`google__gemini-4-neon`](./google__gemini-4-neon) | google | gemini-4-neon | [鹈鹕环岛冲刺 3D · Pelican Grand Prix 3D](./google__gemini-4-neon/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
+| [`fm__minimax-m4`](./fm__minimax-m4) | fm | minimax-m4 | [鹈鹕飙车 · 海岸公路啄踢乱斗](./fm__minimax-m4/README.zh.md) | 2D Canvas 网页游戏 | 否 | 2026-12-22 |
 
 ## 每个作品的约定结构
 
