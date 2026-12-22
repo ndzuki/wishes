@@ -18,7 +18,13 @@
     },
     "screenshots": "screenshots/ 下 13 张，由 Playwright + 无头 Chromium 实拍，已从 PNG 转 WebP（1600px 宽，quality 86）"
   },
-  "stack": ["three.js 0.160", "WebGL2", "esbuild", "WebAudio", "Canvas 2D"],
+  "stack": [
+    "three.js 0.160",
+    "WebGL2",
+    "esbuild",
+    "WebAudio",
+    "Canvas 2D"
+  ],
   "stats": {
     "sourceLines": 11246,
     "sourceModules": 19,
@@ -32,5 +38,17 @@
     "serve": "npm run serve",
     "url": "http://localhost:5173",
     "oneClick": "./start.sh"
+  },
+  "provenance": {
+    "generatedIn": "/home/nd/src/repos/git.dtyq.com/yangjinheng/magic-models-manager/workspace/pelican-cyber-rider",
+    "outsideArchiveRepo": true,
+    "readExistingWorks": false,
+    "generatedBeforeArchiveExisted": true,
+    "dependencies": [
+      "three@0.160.0",
+      "esbuild@0.25.0",
+      "playwright@1.55.0"
+    ],
+    "note": "本作品生成于 2026-12-21，早于 wishes 仓库首个作品归档（2026-12-22）。生成时工作目录在 magic-models-manager/workspace/ 下，与 wishes 仓库无任何文件往来，故不存在参照已有作品的可能。所有素材为程序化生成。"
   }
 }

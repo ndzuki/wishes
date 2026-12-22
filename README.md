@@ -17,28 +17,60 @@
 
 ## 作品索引
 
-| 目录 | 渠道 | 模型 | 作品 | 类型 | 归档日期 |
-|---|---|---|---|---|---|
-| [`magic__deepseek-v4.1-flash`](./magic__deepseek-v4.1-flash) | magic | deepseek-v4.1-flash | [NIGHT CITY RIDER · 赛博鹈鹕霓虹飙车](./magic__deepseek-v4.1-flash/README.zh.md) | 3D 网页游戏 | 2026-12-22 |
+| 目录 | 渠道 | 模型 | 作品 | 类型 | 有参照 | 归档日期 |
+|---|---|---|---|---|---|---|
+| [`magic__deepseek-v4.1-flash`](./magic__deepseek-v4.1-flash) | magic | deepseek-v4.1-flash | [NIGHT CITY RIDER · 赛博鹈鹕霓虹飙车](./magic__deepseek-v4.1-flash/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
 
 ## 每个作品的约定结构
 
 ```
 <渠道>__<模型ID>/
+├── wish.json         元数据（渠道、模型、provenance、统计）
 ├── README.zh.md      归档说明（出处、简介、运行方式、验收记录）
-├── wish.json         元数据（渠道、模型、统计、取证来源）
-├── screenshots/      实拍截图（WebP）
+├── screenshots/      实拍截图（WebP，单张 ≤200KB）
 └── ...               该作品自身的源码与工程文件
 ```
 
 作品自身的入口文档仍放在各自的 `README.md`（若作品自带）。
 
+## 铁律：不许抄
+
+本仓库收录的是「模型在不给参照的情况下从零做出来的东西」。
+一旦模型读到了仓库里别人的作品，这个前提就不成立了。
+
+完整约束见 **[AGENTS.md](./AGENTS.md)**，四条要求：
+
+1. **隔离生成** —— 在仓库外的空目录开工，做完才归档（这是唯一有物理保证的一条）
+2. **禁止参照** —— 即使看到了，也不得复用源码 / 结构 / 美术 / 文案
+3. **如实填 `provenance`** —— `generatedIn`、`readExistingWorks`、`dependencies`
+4. **过门禁** —— `node tools/check-archive.mjs` 必须退出码 0
+
+### 门禁能做什么
+
+```bash
+node tools/check-archive.mjs              # 校验全部
+node tools/check-archive.mjs <目录名>      # 只校验一个
+node tools/check-archive.mjs --baseline   # 查看查重基线
+```
+
+| 能抓 | 抓不到 |
+|---|---|
+| 整文件复制（含改名） | 改皮重写、重新组织过的逻辑 |
+| 特有中文文案 / 标识符跨作品重复 | 只在思路上借鉴 |
+| 图片完全相同 | 同主题的不同实现 |
+| `generatedIn` 指向仓库内 | 偷看了但没留痕迹 |
+
+**门禁是下限保险，不是抄袭检测器。** 真正的主力是第 1 条：模型看不见，就抄不到。
+
 ## 新增作品
 
-1. 建目录 `<渠道>__<模型ID>`
-2. 放入源码 + `wish.json` + `screenshots/`（截图建议转 WebP，单张控制在 200KB 内）
-3. 写 `README.zh.md`，**如实记录**验收结论与未验证项
-4. 更新本 README 的作品索引表
+1. 在**空目录**里从零开工并自测
+2. 建目录 `<渠道>__<模型ID>`，复制源码（不含 `node_modules`、`dist`）
+3. 写 `wish.json`（含真实 `provenance`）与 `README.zh.md`，**如实记录**验收结论与未验证项
+4. 截图转 WebP，单张控制在 200KB 内
+5. 跑 `node tools/check-archive.mjs <你的目录>`，必须通过
+6. 更新本 README 的作品索引表
+7. 提交
 
 ## 许可
 
