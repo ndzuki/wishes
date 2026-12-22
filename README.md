@@ -20,6 +20,9 @@
 | 目录 | 渠道 | 模型 | 作品 | 类型 | 有参照 | 归档日期 |
 |---|---|---|---|---|---|---|
 | [`magic__deepseek-v4.1-flash`](./magic__deepseek-v4.1-flash) | magic | deepseek-v4.1-flash | [NIGHT CITY RIDER · 赛博鹈鹕霓虹飙车](./magic__deepseek-v4.1-flash/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
+| [`magic__gemini-4-neon`](./magic__gemini-4-neon) | magic | gemini-4-neon | [NEON BEAK: CYBER DRIFT · 霓虹喙：赛博狂飙](./magic__gemini-4-neon/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
+| [`pi__gemini-4-neon`](./pi__gemini-4-neon) | pi | gemini-4-neon | [鹈鹕飞轮 3D · Pelican Metro Rush](./pi__gemini-4-neon/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
+| [`google__gemini-4-neon`](./google__gemini-4-neon) | google | gemini-4-neon | [鹈鹕环岛冲刺 3D · Pelican Grand Prix 3D](./google__gemini-4-neon/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
 
 ## 每个作品的约定结构
 
@@ -91,3 +94,4 @@ node tools/check-archive.mjs --baseline   # 查看查重基线
 ## 许可
 
 见 [LICENSE](./LICENSE)（MIT）。
+- [鹈鹕骑车 (google__gemini-3.1-pro-preview)](google__gemini-3.1-pro-preview/README.zh.md)

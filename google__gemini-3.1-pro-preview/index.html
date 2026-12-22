@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Pelican Road Rash</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #87CEEB; font-family: sans-serif; }
+  canvas { display: block; margin: 0 auto; background: #6B8E23; }
+  #ui { position: absolute; top: 10px; left: 10px; color: white; font-size: 24px; text-shadow: 2px 2px 0 #000; }
+</style>
+</head>
+<body>
+<div id="ui">得分: <span id="score">0</span> | 提示: 左右方向键控制，空格键喙击！</div>
+<canvas id="gameCanvas" width="800" height="600"></canvas>
+<script>
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  
+  // Game state
+  let speed = 0;
+  const maxSpeed = 200;
+  let playerX = 0; // -1 to 1
+  let score = 0;
+  let lines = [];
+  let enemies = [];
+  let isAttacking = false;
+  let attackTimer = 0;
+
+  // Track generator
+  for (let i = 0; i < 1600; i++) {
+    let curve = 0;
+    if (i > 100 && i < 300) curve = 0.5;
+    if (i > 400 && i < 600) curve = -0.5;
+    lines.push({ z: i * 200, curve: curve, y: 0 });
+  }
+
+  // Input
+  const keys = { ArrowLeft: false, ArrowRight: false, ArrowUp: false, ArrowDown: false, Space: false };
+  window.addEventListener('keydown', e => { if (e.code === 'Space') keys.Space = true; else keys[e.code] = true; });
+  window.addEventListener('keyup', e => { if (e.code === 'Space') keys.Space = false; else keys[e.code] = false; });
+
+  let pos = 0;
+
+  function drawPlayer() {
+    // Basic Pelican on Bike
+    ctx.save();
+    ctx.translate(canvas.width / 2 + playerX * canvas.width * 0.4, canvas.height - 100);
+    
+    // Bike
+    ctx.fillStyle = '#333';
+    ctx.beginPath(); ctx.arc(-20, 30, 20, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(20, 30, 20, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#CCC'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-20, 30); ctx.lineTo(0, 0); ctx.lineTo(20, 30); ctx.stroke();
+    
+    // Pelican
+    ctx.fillStyle = '#FFF';
+    ctx.beginPath(); ctx.ellipse(0, 0, 20, 30, 0, 0, Math.PI*2); ctx.fill(); // Body
+    ctx.beginPath(); ctx.arc(10, -35, 15, 0, Math.PI*2); ctx.fill(); // Head
+    
+    // Beak
+    ctx.fillStyle = '#FFA500';
+    if (isAttacking) {
+      ctx.beginPath(); ctx.moveTo(20, -40); ctx.lineTo(60, -30); ctx.lineTo(20, -25); ctx.fill();
+      ctx.fillStyle = '#FF4500';
+      ctx.beginPath(); ctx.arc(60, -30, 10, 0, Math.PI*2); ctx.fill(); // Hit effect
+    } else {
+      ctx.beginPath(); ctx.moveTo(20, -40); ctx.lineTo(50, -35); ctx.lineTo(20, -30); ctx.fill();
+    }
+    
+    ctx.restore();
+  }
+
+  function spawnEnemy() {
+    if (Math.random() < 0.02) {
+      enemies.push({ z: pos + 20000, x: (Math.random() - 0.5) * 2, alive: true });
+    }
+  }
+
+  function update() {
+    if (keys.ArrowUp) speed += 2;
+    else if (keys.ArrowDown) speed -= 4;
+    else speed -= 1;
+    
+    speed = Math.max(0, Math.min(maxSpeed, speed));
+    pos += speed;
+    
+    if (keys.ArrowLeft) playerX -= 0.05;
+    if (keys.ArrowRight) playerX += 0.05;
+    playerX = Math.max(-1, Math.min(1, playerX));
+    
+    if (keys.Space && attackTimer === 0) {
+      isAttacking = true;
+      attackTimer = 20;
+    }
+    if (attackTimer > 0) {
+      attackTimer--;
+      if (attackTimer === 0) isAttacking = false;
+    }
+    
+    spawnEnemy();
+    
+    // Update enemies
+    enemies.forEach(e => {
+      e.z -= speed * 0.5; // move closer
+      // Collision with attack
+      if (e.alive && isAttacking && e.z < pos + 500 && e.z > pos && Math.abs(e.x - playerX) < 0.3) {
+        e.alive = false;
+        score += 100;
+        document.getElementById('score').innerText = score;
+      }
+    });
+    enemies = enemies.filter(e => e.z > pos);
+  }
+
+  function render() {
+    ctx.fillStyle = '#87CEEB';
+    ctx.fillRect(0, 0, canvas.width, canvas.height/2);
+    ctx.fillStyle = '#6B8E23';
+    ctx.fillRect(0, canvas.height/2, canvas.width, canvas.height/2);
+    
+    let startPos = Math.floor(pos / 200);
+    let camZ = pos;
+    let camY = 1000;
+    let dx = 0;
+    let ddx = 0;
+    
+    for (let i = startPos; i < startPos + 300; i++) {
+      if (i >= lines.length) break;
+      let l = lines[i];
+      let dz = l.z - camZ;
+      if (dz < 1) continue;
+      
+      let projScale = 300 / dz;
+      let pX = canvas.width/2 + dx * projScale;
+      let pY = canvas.height/2 + camY * projScale;
+      let w = 2000 * projScale;
+      
+      dx += ddx;
+      ddx += l.curve;
+      
+      let colorGrass = (i % 2) ? '#556B2F' : '#6B8E23';
+      let colorRumble = (i % 2) ? '#FFF' : '#F00';
+      let colorRoad = (i % 2) ? '#666' : '#555';
+      
+      // We need previous line to draw polygon, simplified drawing here
+      ctx.fillStyle = colorRoad;
+      ctx.fillRect(pX - w/2, pY, w, 2);
+      ctx.fillStyle = colorRumble;
+      ctx.fillRect(pX - w/2 - w*0.1, pY, w*0.1, 2);
+      ctx.fillRect(pX + w/2, pY, w*0.1, 2);
+    }
+    
+    // Draw enemies
+    enemies.forEach(e => {
+      if (!e.alive) return;
+      let dz = e.z - camZ;
+      if (dz > 100 && dz < 10000) {
+        let projScale = 300 / dz;
+        let pX = canvas.width/2 + e.x * 2000 * projScale;
+        let pY = canvas.height/2 + camY * projScale;
+        let size = 1000 * projScale;
+        ctx.fillStyle = '#000';
+        ctx.fillRect(pX - size/2, pY - size, size, size);
+      }
+    });
+    
+    drawPlayer();
+  }
+
+  function loop() {
+    update();
+    render();
+    requestAnimationFrame(loop);
+  }
+  loop();
+</script>
+</body>
+</html>

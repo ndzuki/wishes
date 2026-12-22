@@ -1,0 +1,15 @@
+{
+  "name": "Pelican Road Rash",
+  "title": "鹈鹕骑车",
+  "kind": "game",
+  "channel": "google",
+  "model": "gemini-3.1-pro-preview",
+  "generatedAt": "2026-12-22T17:49:22Z",
+  "archivedAt": "2026-12-22T17:50:00Z",
+  "description": "鹈鹕骑车：一款暴力摩托风格的伪 3D 竞速网页游戏。使用键盘方向键控制行驶，空格键进行喙击攻击其他车手！",
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/google__gemini-3.1-pro-preview__20261222-174922",
+    "readExistingWorks": false,
+    "dependencies": []
+  }
+}
