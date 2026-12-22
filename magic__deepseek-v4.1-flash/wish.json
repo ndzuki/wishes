@@ -1,0 +1,36 @@
+{
+  "title": "NIGHT CITY RIDER · 赛博鹈鹕霓虹飙车",
+  "titleEn": "Night City Rider",
+  "kind": "web-game",
+  "channel": "magic",
+  "channelBaseURL": "https://gateway.magicrew.io/v1",
+  "model": "deepseek-v4.1-flash",
+  "modelDisplayName": "Deepseek-V4.1-Flash",
+  "generatedAt": "2026-12-21",
+  "archivedAt": "2026-12-22",
+  "agentPreset": "standard",
+  "evidence": {
+    "channelAndModel": {
+      "source": "DSH session metadata (model/selection event)",
+      "provider": "magic",
+      "model": "deepseek-v4.1-flash",
+      "note": "渠道取 DSH 聚合网关 magic，而非上游渠道商（Doubao / 小宿FuModel_CN / 火山_Deepseek / 网宿2_Openai 均供应同名模型，实际上游未在会话中记录）"
+    },
+    "screenshots": "screenshots/ 下 13 张，由 Playwright + 无头 Chromium 实拍，已从 PNG 转 WebP（1600px 宽，quality 86）"
+  },
+  "stack": ["three.js 0.160", "WebGL2", "esbuild", "WebAudio", "Canvas 2D"],
+  "stats": {
+    "sourceLines": 11246,
+    "sourceModules": 19,
+    "bundleKB": 740,
+    "drawCalls": 590,
+    "triangles": 187830
+  },
+  "run": {
+    "install": "npm install",
+    "build": "npm run build",
+    "serve": "npm run serve",
+    "url": "http://localhost:5173",
+    "oneClick": "./start.sh"
+  }
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#07060f" />
+<title>赛博鹈鹕 · NIGHT CITY RIDER</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060f'/%3E%3Cpath d='M18 38c0-10 8-17 18-17h3l18 6-18 4c-2 8-8 13-15 13-3 0-6-2-6-6z' fill='none' stroke='%235ee7ff' stroke-width='3'/%3E%3Ccircle cx='30' cy='29' r='2.6' fill='%23ff2fb3'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div id="app">
+  <!-- 3D 画布 -->
+  <canvas id="scene"></canvas>
+
+  <!-- 载入界面 -->
+  <div id="boot" class="overlay visible">
+    <div class="boot-bg"></div>
+    <div class="boot-content">
+      <div class="boot-logo">
+        <svg viewBox="0 0 240 120" class="pelican-logo" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5ee7ff"/>
+              <stop offset="55%" stop-color="#a86bff"/>
+              <stop offset="100%" stop-color="#ff2fb3"/>
+            </linearGradient>
+          </defs>
+          <!-- 原创鹈鹕头 + 长嘴 + 喉囊 剪影 -->
+          <path d="M62 78 C56 56, 66 38, 86 33 C104 28, 124 34, 130 46
+                   L196 60 L194 66 L128 62 C124 78, 108 88, 90 88 C78 88, 68 85, 62 78 Z"
+                fill="none" stroke="url(#lg1)" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M128 63 C122 82, 104 92, 88 92 C74 92, 64 86, 60 78
+                   C74 84, 92 84, 104 78 C114 73, 120 68, 128 63 Z"
+                fill="url(#lg1)" opacity="0.35"/>
+          <circle cx="96" cy="48" r="4.2" fill="#5ee7ff"/>
+          <path d="M84 30 C88 22, 98 20, 102 26" fill="none" stroke="#ff2fb3" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M130 40 L146 36" stroke="#ffcf6b" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+        </svg>
+      </div>
+      <h1 class="boot-title">NIGHT<span>CITY</span> RIDER</h1>
+      <p class="boot-sub">赛 博 鹈 鹕 · 霓 虹 飙 车</p>
+
+      <div class="boot-load">
+        <div class="boot-load-bar"><i id="bootBar"></i></div>
+        <div class="boot-load-text" id="bootText">正在初始化霓虹引擎…</div>
+      </div>
+
+      <div class="boot-options">
+        <label class="opt-row">
+          <span>画质</span>
+          <div class="seg" id="qualitySeg">
+            <button data-q="low">流畅</button>
+            <button data-q="medium">均衡</button>
+            <button data-q="high" class="on">绚丽</button>
+          </div>
+        </label>
+        <label class="opt-row">
+          <span>音量</span>
+          <input type="range" id="volRange" min="0" max="100" value="70" />
+        </label>
+      </div>
+
+      <button id="startBtn" class="cta" disabled>点击开始</button>
+      <div class="boot-tips">
+        <span><b>W/A/S/D</b> 驾驶</span><span><b>SHIFT</b> 氮气</span><span><b>空格</b> 跳跃</span>
+        <span><b>F</b> 上下车/交互</span><span><b>R</b> 切电台</span><span><b>M</b> 地图</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 游戏 HUD -->
+  <div id="hud" class="hud">
+    <!-- 左上：通缉 + 电台 -->
+    <div class="hud-tl">
+      <div id="wanted" class="wanted">
+        <div class="star" data-i="1">★</div>
+        <div class="star" data-i="2">★</div>
+        <div class="star" data-i="3">★</div>
+        <div class="star" data-i="4">★</div>
+        <div class="star" data-i="5">★</div>
+      </div>
+      <div id="radio" class="radio-chip">
+        <span class="radio-dot"></span>
+        <div class="radio-txt"><b id="radioName">NEON DRIFT 98.6</b><i id="radioGenre">SYNTHWAVE</i></div>
+      </div>
+    </div>
+
+    <!-- 右上：金钱与收集 -->
+    <div class="hud-tr">
+      <div class="money"><span class="cur">¥</span><b id="cash">0</b></div>
+      <div class="stats">
+        <div class="stat"><span class="ico fish">◈</span><b id="fishCount">0/0</b></div>
+        <div class="stat"><span class="ico clock">◷</span><b id="clock">00:00</b></div>
+      </div>
+      <div class="mini-btns">
+        <button id="btnMap" title="地图 (M)">地图</button>
+        <button id="btnPause" title="暂停 (Esc)">Ⅱ</button>
+      </div>
+    </div>
+
+    <!-- 左下：雷达 + 速度表 -->
+    <div class="hud-bl">
+      <div class="speedo">
+        <canvas id="speedo" width="220" height="220"></canvas>
+        <div class="speedo-num"><b id="speedNum">0</b><span>KM/H</span></div>
+        <div class="nitro-bar"><i id="nitroFill"></i></div>
+      </div>
+      <div class="radar-wrap">
+        <canvas id="radar" width="188" height="188"></canvas>
+        <div class="radar-ring"></div>
+        <div class="radar-label">N</div>
+      </div>
+    </div>
+
+    <!-- 右下：任务卡 -->
+    <div class="hud-br">
+      <div id="missionCard" class="mission-card">
+        <div class="mc-head"><span class="mc-type" id="mcType">自由探索</span><span class="mc-time" id="mcTime"></span></div>
+        <div class="mc-title" id="mcTitle">夜色正浓，随意兜风</div>
+        <div class="mc-bar"><i id="mcBar"></i></div>
+        <div class="mc-hint" id="mcHint">踩下油门开始你的夜之城之旅</div>
+      </div>
+      <div id="prompt" class="prompt hidden"><kbd>F</kbd><span id="promptText">上车</span></div>
+    </div>
+
+    <!-- 中央：任务/提示横幅 -->
+    <div id="banner" class="banner hidden">
+      <div class="banner-inner">
+        <div class="banner-kicker" id="bannerKicker">MISSION</div>
+        <div class="banner-title" id="bannerTitle"></div>
+        <div class="banner-sub" id="bannerSub"></div>
+      </div>
+    </div>
+
+    <!-- 交互提示（右中） -->
+    <div id="toasts" class="toasts"></div>
+
+    <!-- 准星 / 中心点 -->
+    <div class="reticle"><i></i></div>
+  </div>
+
+  <!-- 全屏地图 -->
+  <div id="mapOverlay" class="map-overlay hidden">
+    <canvas id="mapCanvas"></canvas>
+    <div class="map-legend">
+      <div class="lg"><i class="c-mission"></i>委托</div>
+      <div class="lg"><i class="c-collect"></i>霓虹鱼</div>
+      <div class="lg"><i class="c-cash"></i>现金</div>
+      <div class="lg"><i class="c-shop"></i>工坊</div>
+      <div class="lg"><i class="c-police"></i>警察</div>
+      <div class="lg"><i class="c-you"></i>你</div>
+    </div>
+    <div class="map-hint">点击地图设一个导航点 · <kbd>M</kbd> 关闭</div>
+  </div>
+
+  <!-- 暂停菜单 -->
+  <div id="pause" class="overlay pause hidden">
+    <div class="pause-box">
+      <h2>已暂停</h2>
+      <div class="pause-opts">
+        <label class="opt-row"><span>画质</span>
+          <div class="seg" id="qualitySeg2">
+            <button data-q="low">流畅</button>
+            <button data-q="medium">均衡</button>
+            <button data-q="high" class="on">绚丽</button>
+          </div>
+        </label>
+        <label class="opt-row"><span>主音量</span><input type="range" id="volRange2" min="0" max="100" value="70" /></label>
+        <label class="opt-row"><span>音乐</span><input type="range" id="musicRange2" min="0" max="100" value="65" /></label>
+        <label class="opt-row"><span>音效</span><input type="range" id="sfxRange2" min="0" max="100" value="80" /></label>
+        <label class="opt-row"><span>镜头灵敏</span><input type="range" id="sensRange" min="30" max="200" value="100" /></label>
+      </div>
+      <div class="pause-btns">
+        <button id="resumeBtn" class="cta small">继续驾驶</button>
+        <button id="restartBtn" class="ghost">重新开始</button>
+      </div>
+      <div class="pause-tip">提示：<kbd>R</kbd> 换电台 · <kbd>M</kbd> 地图 · <kbd>H</kbd> 鸣笛 · <kbd>Esc</kbd> 暂停</div>
+    </div>
+  </div>
+
+  <!-- 改装/结算浮层 -->
+  <div id="garage" class="garage hidden">
+    <div class="garage-box">
+      <div class="garage-head"><h2>NEON WRENCH 改装工坊</h2><button id="closeGarage" class="x">✕</button></div>
+      <div class="garage-cash">¥ <b id="garageCash">0</b></div>
+      <div class="upgrade-list" id="upgradeList"></div>
+      <div class="garage-foot">升级立即生效 · <kbd>Enter</kbd> 继续</div>
+    </div>
+  </div>
+
+  <!-- 结算卡 -->
+  <div id="result" class="result hidden">
+    <div class="result-box">
+      <div class="result-kicker" id="resKicker">MISSION COMPLETE</div>
+      <h2 id="resTitle">委托完成</h2>
+      <div class="result-reward" id="resReward">+¥0</div>
+      <div class="result-lines" id="resLines"></div>
+      <div class="result-btns">
+        <button id="resAgain" class="cta small">再来一单</button>
+        <button id="resClose" class="ghost">自由探索</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 移动端触控 -->
+  <div id="touch" class="touch hidden">
+    <div class="tc-left">
+      <button class="tc-btn tc-steer" data-k="left">◀</button>
+      <button class="tc-btn tc-steer" data-k="right">▶</button>
+    </div>
+    <div class="tc-right">
+      <button class="tc-btn tc-mini" data-k="jump">跳</button>
+      <button class="tc-btn tc-nitro" data-k="nitro">氮</button>
+      <button class="tc-btn tc-gas" data-k="gas">油门</button>
+      <button class="tc-btn tc-brake" data-k="brake">刹车</button>
+    </div>
+    <button class="tc-f" data-k="interact">F</button>
+    <button class="tc-map" data-k="map">地图</button>
+  </div>
+
+  <div id="fatal" class="fatal hidden"></div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

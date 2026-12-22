@@ -1,0 +1,16 @@
+{
+  "name": "pelican-cyber-rider",
+  "version": "1.0.0",
+  "description": "赛博朋克鹈鹕骑车 3D 开放世界网页游戏",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node serve.mjs",
+    "shot": "node tools/shot.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "esbuild": "^0.25.0",
+    "playwright": "^1.55.0",
+    "three": "^0.160.0"
+  }
+}
