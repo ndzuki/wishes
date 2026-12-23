@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>鹈鹕千里 · 五千年骑行志</title>
+  <meta name="description" content="一只戴红围巾的鹈鹕骑着自行车，穿过中华文明五千年，一直骑到今天。十站可交互的长卷叙事。">
+  <meta name="theme-color" content="#ece2cf">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" aria-label="鹈鹕千里 · 五千年骑行志">
+        <span class="seal" aria-hidden="true">鹈</span>
+        <span class="brand-copy">
+          <span class="brand-name">鹈鹕千里</span>
+          <span class="brand-sub">五千年骑行志 · 10 STOPS THROUGH 5,000 YEARS</span>
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <button class="text-btn" id="sourceBtn" type="button">史料注记</button>
+        <span class="topbar-divider" aria-hidden="true"></span>
+        <span class="ride-state" aria-hidden="true">
+          <span class="ride-dot"></span>
+          <span>车轮向前</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel" aria-label="当前章节">
+        <div class="panel-inner" id="panelInner">
+          <div class="panel-meta">
+            <span class="stop-index" id="stopIndex">第 01 站 / 10</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span id="eraLabel">新石器时代晚期</span>
+          </div>
+
+          <div class="year-wrap">
+            <span class="year-huge" id="bigYear">前3000</span>
+            <span class="year-span" id="spanLabel">约公元前 3000 年</span>
+          </div>
+
+          <div class="title-wrap">
+            <h1 class="chapter-title" id="chapterTitle">文明曙光</h1>
+            <div class="chapter-en" id="chapterEn">FIRST LIGHT</div>
+          </div>
+
+          <p class="lede" id="lede">五千年不是一条笔直的线，而是满天星斗。黄河岸边的彩陶、长江下游的玉琮、辽河上游的祭坛，在辽阔大地上各自点亮，又在交流中汇成最初的中国。</p>
+
+          <dl class="facts" id="facts">
+            <div class="fact"><dt>良渚古城</dt><dd>距今约 5300—4300 年，水坝与城址见证早期国家</dd></div>
+            <div class="fact"><dt>仰韶彩陶</dt><dd>距今约 7000—5000 年，鱼纹与花瓣纹流转于陶面</dd></div>
+            <div class="fact"><dt>龙山黑陶</dt><dd>龙山时代，距今约 5000—4000 年，蛋壳陶薄如蝉翼</dd></div>
+          </dl>
+
+          <div class="panel-foot">
+            <button class="link-btn" id="footSource" type="button"><span>查看史料与数据口径 →</span></button>
+          </div>
+        </div>
+        <div class="panel-edge" aria-hidden="true">
+          <span>骑行日志</span>
+          <span id="edgeNo">NO. 01</span>
+        </div>
+      </section>
+
+      <section class="stage" id="stage" aria-label="鹈鹕骑行长卷">
+        <canvas id="sceneCanvas" role="img" aria-label="一只围红围巾的鹈鹕骑着自行车，穿行在晨雾弥漫的芦苇湿地；远处是良渚古城与层叠稻田，天空悬着一轮绘有彩陶纹样的太阳。"></canvas>
+        <div class="stage-grain" aria-hidden="true"></div>
+
+        <div class="stage-top">
+          <span class="stage-chip" id="stageChip">长卷 · 第 01 幕</span>
+          <div class="stage-top-right">
+            <button class="bell-btn" id="bellBtn" type="button" aria-label="按一下车铃" title="按一下车铃">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/>
+                <path d="M10 21h4"/>
+                <path d="M12 2v1"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="stage-nav prev" id="prevBtn" type="button" aria-label="上一站">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 5 8 12l7 7"/>
+          </svg>
+        </button>
+        <button class="stage-nav next" id="nextBtn" type="button" aria-label="下一站">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 5 7 7-7 7"/>
+          </svg>
+        </button>
+        <span class="stage-hint" aria-hidden="true">
+          <span class="hint-desktop">滚轮 / ← → 换乘</span>
+          <span class="hint-mobile">左右滑动换乘</span>
+        </span>
+      </section>
+    </main>
+
+    <footer class="timeline" aria-label="五千年骑行时间轴">
+      <div class="transport">
+        <button class="play-btn" id="playBtn" type="button" aria-label="自动骑行" aria-pressed="false">
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14"/><rect x="13.5" y="5" width="4" height="14"/></svg>
+        </button>
+        <div class="transport-label" aria-hidden="true">
+          <span class="transport-main" id="playLabel">自动骑行</span>
+          <span class="transport-sub">AUTO RIDE</span>
+        </div>
+      </div>
+
+      <div class="route" id="route" aria-label="章节站点">
+        <div class="route-inner">
+          <div class="route-track" aria-hidden="true"><div class="route-progress" id="routeProgress"></div></div>
+          <div class="route-stops" id="routeStops"></div>
+        </div>
+      </div>
+
+      <button class="next-stop" id="nextStopBtn" type="button" aria-label="前往下一站：青铜礼乐">
+        <span class="next-copy">
+          <span class="next-kicker">下一站 · NEXT</span>
+          <span class="next-title" id="nextTitle">青铜礼乐</span>
+        </span>
+        <span class="next-arrow" aria-hidden="true">→</span>
+      </button>
+    </footer>
+  </div>
+
+  <dialog class="source-dialog" id="sourceDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-head">
+      <div>
+        <p class="dialog-kicker">NOTES &amp; SOURCES</p>
+        <h2 class="dialog-title" id="dialogTitle">史料注记</h2>
+      </div>
+      <button class="dialog-close" id="dialogClose" type="button" aria-label="关闭史料注记">×</button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-note">这是一件用想象力串联史实的叙事作品，不是历史学论文。“上下五千年”是中华文明延续性的文化表达；良渚古城等考古发现，为五千多年文明史提供了实证。年代与数据采用通行说法，史前部分为约数。</p>
+
+      <h3 class="dialog-subtitle">十站依据</h3>
+      <ol class="source-list">
+        <li><strong>文明曙光：</strong>良渚文化距今约 5300—4300 年，良渚古城遗址于 2019 年列入《世界遗产名录》；仰韶文化距今约 7000—5000 年；龙山时代距今约 5000—4000 年，以蛋壳黑陶著称。</li>
+        <li><strong>青铜礼乐：</strong>甲骨文是约三千年前的成熟文字体系；后母戊鼎重 832.84 千克；殷墟为商代晚期都城遗址，2006 年列入《世界遗产名录》。</li>
+        <li><strong>百家争鸣：</strong>孔子生卒年取前 551—前 479 年；《诗经》收诗 305 篇；春秋战国时期铁器与牛耕逐步推广。</li>
+        <li><strong>六合同风：</strong>前 221 年秦统一六国，推行郡县制；前 138 年张骞奉命出使西域；105 年蔡伦改进造纸工艺。</li>
+        <li><strong>长安月明：</strong>唐长安城面积通行说法约 84 平方公里（计入大明宫约 87 平方公里）；现存唐诗近 5 万首；画面题句“长安一片月”出自李白《子夜吴歌·秋歌》。</li>
+        <li><strong>宋元华章：</strong>北宋毕昇于 1041—1048 年间发明泥活字；1024 年官办交子发行；宋代指南针广泛用于航海。</li>
+        <li><strong>宫阙远帆：</strong>紫禁城于 1420 年建成；郑和于 1405—1433 年七次远航；《永乐大典》于 1408 年成书，约 3.7 亿字、11095 册。</li>
+        <li><strong>山河觉醒：</strong>1840 年鸦片战争爆发；1911 年辛亥革命推翻帝制；1949 年中华人民共和国成立。画面题句“红日初升，其道大光”出自梁启超《少年中国说》（1900）。</li>
+        <li><strong>复兴征程：</strong>1971 年恢复联合国合法席位；1978 年开启改革开放；2001 年加入世界贸易组织；2008 年举办北京奥运会。</li>
+        <li><strong>今日中国：</strong>2020 年底，现行标准下 9899 万农村贫困人口全部脱贫、832 个贫困县全部摘帽；天宫空间站于 2022 年全面建成；C919 于 2023 年商业首航；嫦娥六号于 2024 年实现月球背面采样返回；截至 2025 年底，全国高铁营业里程超过 5 万公里。</li>
+      </ol>
+
+      <h3 class="dialog-subtitle">主要公开来源</h3>
+      <ul class="source-links">
+        <li><a href="http://www.ncha.gov.cn/art/2025/4/23/art_723_195505.html" target="_blank" rel="noopener noreferrer">国家文物局 · 五千年中国看良渚（2025-04）</a></li>
+        <li><a href="https://www.chnmuseum.cn/Portals/0/web/zt/20180101rggbhsh/detail.html?id=10" target="_blank" rel="noopener noreferrer">中国国家博物馆 · 后母戊鼎</a></li>
+        <li><a href="https://no.china-embassy.gov.cn/zjsg_0/sgyw_134107/202306/t20230614_11097221.htm" target="_blank" rel="noopener noreferrer">中国脱贫攻坚战取得全面胜利（2021-02）</a></li>
+        <li><a href="https://www.chinanews.com.cn/cj/2025/07-09/10444949.shtml" target="_blank" rel="noopener noreferrer">中国新闻网 · 数个“第一”！中国创新取得重大突破（2025-07）</a></li>
+        <li><a href="https://m.gmw.cn/2026-01/05/content_1304291034.htm" target="_blank" rel="noopener noreferrer">光明网 · 16.5万公里！其中高铁超5万公里（2026-01）</a></li>
+      </ul>
+
+      <p class="dialog-footnote">数据截止：2025 年末。作品中的人物、鹈鹕、单车与场景均为原创绘制；年代、数据如有更新，以权威发布为准。</p>
+    </div>
+  </dialog>
+
+  <p class="sr-only" id="a11yStatus" aria-live="polite" aria-atomic="true"></p>
+
+  <noscript>
+    <div style="position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:32px;background:#ece2cf;color:#1c211c;font-family:serif;text-align:center;">
+      这场五千年的骑行需要 JavaScript 才能出发，请在浏览器中启用后重试。
+    </div>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="scenes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

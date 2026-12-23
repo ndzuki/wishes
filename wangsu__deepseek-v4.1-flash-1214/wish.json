@@ -1,0 +1,95 @@
+{
+  "title": "鹈鹕千里 · 五千年骑行志",
+  "kind": "交互式叙事长卷",
+  "summary": "十站、十幕原创 Canvas 插画：一只围红围巾的鹈鹕骑着单车，从约公元前 3000 年的文明曙光，经过商周、秦汉、唐、宋元、明清、近代与改革开放，一直骑到今天的中国。",
+  "channel": "wangsu",
+  "model": "deepseek-v4.1-flash-1214",
+  "generatedAt": "2026-12-23T14:40:43+08:00",
+  "archivedAt": "2026-12-23T15:55:13+08:00",
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/wangsu__deepseek-v4.1-flash-1214__20261223-144043",
+    "readExistingWorks": false,
+    "dependencies": [],
+    "notes": "全程在仓库外的隔离工作区从零制作。readExistingWorks=false 指未把已有作品作为参照，未打开任何已有作品的源码、截图或 wish.json；归档前按仓库流程读取根 README.md 的索引表以追加本作品，开发早期一次本机冒烟误连已被占用的另一端口，仅返回页面标题后超时，未查看其源码、截图或文案。运行时零第三方依赖、零外部网络请求；测试期安装的 playwright-core 仅位于会话临时目录，不进入归档。",
+    "testTooling": [
+      "playwright-core@1.66.1（会话临时目录）",
+      "Chrome for Testing 151.0.7922.34（无头）"
+    ]
+  },
+  "evidence": {
+    "channelAndModel": {
+      "provider": "wangsu",
+      "model": "deepseek-v4.1-flash-1214",
+      "source": "DSH 会话元数据 modelSelection.lastUsed"
+    },
+    "independentReview": {
+      "verdict": "acceptable-with-caveats",
+      "reviewerSessionId": "dc0b0137-96bd-447e-9683-2000cc70679d",
+      "mustFixBeforePush": [],
+      "hardFailures": [],
+      "unqualified": [],
+      "postReviewFixes": "弹窗关闭按钮与面板来源入口触控尺寸、双色焦点环、README 字面精度、龙山时代口径；复核后改动未再派发第 2 轮独立复核，由 22 项自测与归档门禁覆盖。"
+    }
+  },
+  "allowlist": [
+    {
+      "token": "自动骑行",
+      "reason": "自然中文 UI 文案（播放按钮标签），同主题或同类互动页面容易独立采用，非复制证据"
+    },
+    {
+      "token": "暂停自动骑行",
+      "reason": "上一条播放按钮的可访问名称变体，属通用中文交互文案"
+    },
+    {
+      "token": "暂停骑行",
+      "reason": "自然中文 UI 文案，属通用中文交互文案"
+    },
+    {
+      "token": "document.documentElement.style.setProperty",
+      "reason": "标准 DOM API 调用链，用于写入 CSS 自定义属性，属通用代码写法"
+    },
+    {
+      "token": "e.target.closest",
+      "reason": "标准 DOM API 调用链，用于判断事件目标是否位于按钮内"
+    },
+    {
+      "token": "removeAttribute",
+      "reason": "标准 DOM API 方法名，用于移除 aria-current/open 属性"
+    },
+    {
+      "token": "新石器时代晚期",
+      "reason": "通行考古年代分期术语，史前第一站必然使用的标准表述"
+    },
+    {
+      "token": "文明曙光",
+      "reason": "本作第一幕标题，也是常见的文明史叙事用语；同主题独立创作容易采用"
+    },
+    {
+      "token": "良渚古城",
+      "reason": "世界遗产与考古遗址专名"
+    },
+    {
+      "token": "仰韶彩陶",
+      "reason": "中国新石器时代考古文化的通行专名"
+    },
+    {
+      "token": "丝绸之路",
+      "reason": "历史专名，本作秦汉与唐两站的事实标签"
+    },
+    {
+      "token": "活字印刷",
+      "reason": "中国技术史通行专名"
+    },
+    {
+      "token": "郑和下西洋",
+      "reason": "明代历史事件通行专名"
+    }
+  ],
+  "stats": {
+    "chapters": 10,
+    "facts": 30,
+    "screenshots": 6,
+    "runtimeDependencies": 0,
+    "sourceFiles": ["index.html", "styles.css", "data.js", "scenes.js", "app.js", "favicon.svg"]
+  }
+}
