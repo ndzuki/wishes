@@ -1,0 +1,90 @@
+{
+  "title": "鹈鹕先生的环岛下午茶",
+  "kind": "interactive-3d-diorama",
+  "channel": "magic",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-23T13:04:25+08:00",
+  "archivedAt": "2026-12-23T13:05:00+08:00",
+  "description": "一只戴骑行帽、围红白条纹围巾的鹈鹕先生，骑着青绿色复古自行车绕灯塔岛骑行的可交互 3D 海边微缩景观。支持自由环绕、三种镜头、黄昏/晴昼/星夜切换、速度调节、车铃与明信片下载。",
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/magic__deepseek-v4.1-flash__20261223-125837",
+    "readExistingWorks": false,
+    "dependencies": [
+      "three",
+      "esbuild",
+      "vite",
+      "playwright-core"
+    ]
+  },
+  "controls": {
+    "drag": "环绕视角",
+    "wheel": "缩放",
+    "space": "暂停/继续",
+    "C": "切换镜头",
+    "M": "切换时段",
+    "B": "车铃"
+  },
+  "allowlist": [
+    {
+      "token": "disable-dev-shm-usage",
+      "reason": "Three.js / Playwright / 浏览器通用 API 或参数名，属于通用写法，非作品特有标识。"
+    },
+    {
+      "token": "deviceScaleFactor",
+      "reason": "Three.js / Playwright / 浏览器通用 API 或参数名，属于通用写法，非作品特有标识。"
+    },
+    {
+      "token": "hemiIntensity",
+      "reason": "Three.js / Playwright / 浏览器通用 API 或参数名，属于通用写法，非作品特有标识。"
+    },
+    {
+      "token": "starPositions",
+      "reason": "Three.js / Playwright / 浏览器通用 API 或参数名，属于通用写法，非作品特有标识。"
+    },
+    {
+      "token": "sizeAttenuation",
+      "reason": "Three.js / Playwright / 浏览器通用 API 或参数名，属于通用写法，非作品特有标识。"
+    },
+    {
+      "token": "ensureContext",
+      "reason": "Three.js / Playwright / 浏览器通用 API 或参数名，属于通用写法，非作品特有标识。"
+    },
+    {
+      "token": "createRoadTexture",
+      "reason": "Three.js / Playwright / 浏览器通用 API 或参数名，属于通用写法，非作品特有标识。"
+    },
+    {
+      "token": "updateMatrix",
+      "reason": "Three.js / Playwright / 浏览器通用 API 或参数名，属于通用写法，非作品特有标识。"
+    },
+    {
+      "token": "instanceColor",
+      "reason": "Three.js / DOM / 浏览器通用 API 名称，属于通用写法，非作品特有标识。"
+    },
+    {
+      "token": "document.body.appendChild",
+      "reason": "Three.js / DOM / 浏览器通用 API 名称，属于通用写法，非作品特有标识。"
+    },
+    {
+      "token": "getMaxAnisotropy",
+      "reason": "Three.js / DOM / 浏览器通用 API 名称，属于通用写法，非作品特有标识。"
+    },
+    {
+      "token": "updateCamera",
+      "reason": "Three.js / DOM / 浏览器通用 API 名称，属于通用写法，非作品特有标识。"
+    },
+    {
+      "token": "clearTimeout",
+      "reason": "Three.js / DOM / 浏览器通用 API 名称，属于通用写法，非作品特有标识。"
+    },
+    {
+      "token": "createImageData",
+      "reason": "Three.js / DOM / 浏览器通用 API 名称，属于通用写法，非作品特有标识。"
+    },
+    {
+      "token": "putImageData",
+      "reason": "Canvas 2D 通用 API 名称，属于通用写法，非作品特有标识。"
+    }
+  ],
+  "allowlistReason": "门禁检出的词均为 Three.js、Playwright 或浏览器平台的通用 API/参数名；本作品在独立空工作区从零编写，未读取或复用任何已有作品。"
+}

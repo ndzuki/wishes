@@ -24,6 +24,7 @@
 |---|---|---|---|---|---|---|
 | [`magic__deepseek-v4.1-flash`](./magic__deepseek-v4.1-flash) | magic | deepseek-v4.1-flash | [NIGHT CITY RIDER · 赛博鹈鹕霓虹飙车](./magic__deepseek-v4.1-flash/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
 | [`magic__deepseek-v4.1-flash-2`](./magic__deepseek-v4.1-flash-2) | magic | deepseek-v4.1-flash | [鹈鹕公路狂怒 · PELICAN ROAD FURY](./magic__deepseek-v4.1-flash-2/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-23 |
+| [`magic__deepseek-v4.1-flash-3`](./magic__deepseek-v4.1-flash-3) | magic | deepseek-v4.1-flash | [鹈鹕先生的环岛下午茶 · 3D 海边微缩景观](./magic__deepseek-v4.1-flash-3/README.zh.md) | 交互式 3D 微缩景观 | 否 | 2026-12-23 |
 | [`magic__gemini-4-neon`](./magic__gemini-4-neon) | magic | gemini-4-neon | [NEON BEAK: CYBER DRIFT · 霓虹喙：赛博狂飙](./magic__gemini-4-neon/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
 | [`magic__gemini-3.1-pro-preview`](./magic__gemini-3.1-pro-preview) | magic | gemini-3.1-pro-preview | [狂暴鹈鹕：公路浩劫 · Ruthless Pelican: Highway Havoc](./magic__gemini-3.1-pro-preview/README.zh.md) | 2D Canvas 网页游戏 | 否 | 2026-12-22 |
 | [`pi__gemini-4-neon`](./pi__gemini-4-neon) | pi | gemini-4-neon | [鹈鹕飞轮 3D · Pelican Metro Rush](./pi__gemini-4-neon/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |

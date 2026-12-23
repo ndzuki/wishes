@@ -1,0 +1,21 @@
+{
+  "name": "pelican-seaside-ride",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A handcrafted 3D seaside diorama of a pelican riding a bicycle around a lighthouse island.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node scripts/build.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "shot": "node scripts/screenshot.mjs"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.55.0",
+    "vite": "^7.0.0"
+  }
+}
