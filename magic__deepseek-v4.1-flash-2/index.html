@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>鹈鹕公路狂怒 · PELICAN ROAD FURY</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312100e'/%3E%3Cpath d='M6 22h20l-4-7H11z' fill='%23ffb347'/%3E%3Ccircle cx='19' cy='10' r='4' fill='%23fff3dc'/%3E%3Cpath d='M22 10l7 2-7 2z' fill='%23ff7a2a'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+      <div id="vignette" class="vignette"></div>
+      <div id="hurt-flash" class="hurt-flash"></div>
+
+      <!-- ======= HUD ======= -->
+      <div id="hud" class="hud hidden">
+        <div class="hud-top">
+          <div class="hud-left">
+            <div class="stat-block rank-block">
+              <div class="stat-value"><span id="rank-num">1</span><span class="stat-sub">/<span id="rank-total">6</span></span></div>
+              <div class="stat-label">名次 POSITION</div>
+            </div>
+            <div class="stat-block lap-block">
+              <div class="stat-value"><span id="lap-current">1</span><span class="stat-sub">/<span id="lap-total">3</span></span></div>
+              <div class="stat-label">圈数 LAP</div>
+            </div>
+          </div>
+          <div class="hud-center">
+            <div class="stat-block time-block">
+              <div class="stat-value mono" id="race-time">0:00.00</div>
+              <div class="stat-label">用时 TIME</div>
+            </div>
+            <div class="stat-block best-block">
+              <div class="stat-value mono" id="best-lap">--:--.--</div>
+              <div class="stat-label">最快圈 BEST</div>
+            </div>
+          </div>
+          <div class="hud-right">
+            <button id="mute-btn" class="icon-btn" title="静音 (M)">♪</button>
+            <button id="pause-btn" class="icon-btn" title="暂停 (P)">❚❚</button>
+          </div>
+        </div>
+
+        <div id="popups" class="popups"></div>
+        <div id="combo" class="combo"></div>
+        <div id="center-msg" class="center-msg"></div>
+        <div id="countdown" class="countdown"></div>
+
+        <div class="hud-bottom">
+          <div class="speedo">
+            <div class="speed-readout"><span id="speed">0</span><small>KM/H</small></div>
+            <div class="speed-bar"><div id="speed-fill"></div></div>
+            <div class="speed-tags"><span>0</span><span>120</span><span>240</span></div>
+          </div>
+          <div class="vitals">
+            <div class="vital health">
+              <div class="vital-label"><span>体力 HP</span><b id="health-num">100</b></div>
+              <div class="vital-bar"><div id="health-fill"></div></div>
+            </div>
+            <div class="vital stamina">
+              <div class="vital-label"><span>力气 STAMINA</span></div>
+              <div class="vital-bar"><div id="stamina-fill"></div></div>
+            </div>
+            <div class="vital nitro">
+              <div class="vital-label"><span>氮气 NITRO</span></div>
+              <div class="vital-bar"><div id="nitro-fill"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="standings" class="standings"></div>
+        <div id="finish-banner" class="finish-banner hidden"></div>
+      </div>
+
+      <!-- ======= 触屏按键 ======= -->
+      <div id="touch-controls" class="touch-controls">
+        <div class="touch-cluster touch-steer">
+          <button data-action="left" class="tbtn">◀</button>
+          <button data-action="right" class="tbtn">▶</button>
+        </div>
+        <div class="touch-cluster touch-action">
+          <button data-action="punch" class="tbtn tbtn-hit">拳</button>
+          <button data-action="kick" class="tbtn tbtn-hit">踢</button>
+          <button data-action="boost" class="tbtn tbtn-nitro">氮</button>
+          <button data-action="brake" class="tbtn">刹</button>
+          <button data-action="throttle" class="tbtn tbtn-go">油</button>
+        </div>
+      </div>
+
+      <!-- ======= 主菜单 ======= -->
+      <div id="menu" class="overlay menu">
+        <div class="menu-inner">
+          <div class="title-block">
+            <div class="title-kicker">PELICAN ROAD FURY · 3 LAPS · NO RULES</div>
+            <h1 class="title">鹈鹕公路<em>狂怒</em></h1>
+            <p class="tagline">骑上铁马，伸长脖子，在海岸线上把对手踹进海里。<br />暴力摩托风格 · 3D 网页竞速乱斗</p>
+          </div>
+          <div class="menu-panel">
+            <div class="panel-label">选择难度 DIFFICULTY</div>
+            <div class="difficulty" id="difficulty">
+              <button data-diff="rookie" class="diff">
+                <b>新手</b><span>对手较慢 · 少挨揍</span>
+              </button>
+              <button data-diff="street" class="diff active">
+                <b>街头</b><span>标准速度 · 会还手</span>
+              </button>
+              <button data-diff="outlaw" class="diff">
+                <b>亡命</b><span>对手更快 · 专踢后脑</span>
+              </button>
+            </div>
+            <button id="start-btn" class="start-btn">发动引擎 <kbd>Enter</kbd></button>
+            <div class="controls-help">
+              <div><kbd>W</kbd>/<kbd>↑</kbd> 油门</div>
+              <div><kbd>S</kbd>/<kbd>↓</kbd> 刹车</div>
+              <div><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> 转向</div>
+              <div><kbd>J</kbd> 出拳 · <kbd>K</kbd> 飞踢</div>
+              <div><kbd>Shift</kbd> 氮气</div>
+              <div><kbd>P</kbd> 暂停 · <kbd>M</kbd> 静音 · <kbd>R</kbd> 重开</div>
+            </div>
+          </div>
+        </div>
+        <div class="menu-foot">建议使用键盘游玩；触屏设备会显示虚拟按键。游戏内所有模型与音效均为程序化生成。</div>
+      </div>
+
+      <!-- ======= 赛果 ======= -->
+      <div id="results" class="overlay results hidden">
+        <div class="results-inner">
+          <div class="title-kicker" id="results-kicker">RACE COMPLETE</div>
+          <h2 class="results-title" id="results-title">赛果</h2>
+          <div class="results-sub" id="results-sub"></div>
+          <div class="podium" id="podium"></div>
+          <table class="results-table" id="results-table"></table>
+          <div class="results-stats" id="results-stats"></div>
+          <div class="results-actions">
+            <button id="again-btn" class="start-btn">再战一场 <kbd>R</kbd></button>
+            <button id="menu-btn" class="ghost-btn">返回菜单</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======= 暂停 ======= -->
+      <div id="pause" class="overlay pause hidden">
+        <div class="pause-inner">
+          <h2>已暂停</h2>
+          <p>按 <kbd>P</kbd> 继续</p>
+          <div class="pause-actions">
+            <button id="resume-btn" class="start-btn">继续比赛</button>
+            <button id="pause-restart-btn" class="ghost-btn">重新开始</button>
+            <button id="pause-menu-btn" class="ghost-btn">返回菜单</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="loading" class="loading">正在铺设海岸公路…</div>
+    </div>
+    <script type="module" src="./bundle.js"></script>
+  </body>
+</html>

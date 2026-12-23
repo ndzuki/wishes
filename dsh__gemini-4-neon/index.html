@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEAK &amp; BURN — Ruthless Pelican Combat Racing</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23ff5a1f'/><path d='M8 14l16 3-5 6-11-3z' fill='%23ffc43d'/></svg>" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+    <!-- In-game HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-card pos-card">
+          <div class="hud-label">POS</div>
+          <div class="hud-value"><span id="hud-pos">12</span><span class="hud-sub">/12</span></div>
+        </div>
+
+        <div class="hud-progress-wrap">
+          <div class="hud-track-name" id="hud-track-name">SUNSET COAST HIGHWAY</div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="hud-progress-fill"></div>
+            <div class="progress-marker" id="hud-progress-marker"></div>
+          </div>
+          <div class="hud-progress-meta">
+            <span id="hud-dist">0.0 / 6.0 KM</span>
+            <span id="hud-time">00:00.0</span>
+          </div>
+        </div>
+
+        <div class="hud-card ko-card">
+          <div class="hud-label">K.O. / BOUNTY</div>
+          <div class="hud-value"><span id="hud-ko">0</span> <span class="hud-bounty" id="hud-bounty">$0</span></div>
+        </div>
+      </div>
+
+      <!-- Police Alert Banner -->
+      <div id="police-alert" class="hidden">
+        <span class="siren-dot red"></span>
+        <span>OFFICER HOUND IN PURSUIT!</span>
+        <span class="siren-dot blue"></span>
+      </div>
+
+      <!-- Rear Warning Mirror -->
+      <div id="rear-warning" class="hidden">⚠ RIVAL CLOSING IN</div>
+
+      <!-- Bottom Dashboard -->
+      <div class="hud-bottom">
+        <div class="hud-bars">
+          <div class="bar-row">
+            <span class="bar-label">HP</span>
+            <div class="bar-track"><div class="bar-fill hp-fill" id="hud-hp-fill"></div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">NITRO</span>
+            <div class="bar-track"><div class="bar-fill nitro-fill" id="hud-nitro-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="hud-weapon-box">
+          <div class="hud-label">WEAPON</div>
+          <div class="weapon-name" id="hud-weapon">IRON CHAIN</div>
+          <div class="weapon-hint">[J / Z] LEFT &nbsp;|&nbsp; [K / X] RIGHT</div>
+        </div>
+
+        <div class="hud-speedo">
+          <div class="speed-num" id="hud-speed">0</div>
+          <div class="speed-unit">KM/H</div>
+          <div class="gear-badge" id="hud-gear">GEAR 1</div>
+        </div>
+      </div>
+
+      <div class="hud-controls-mini">
+        <span>[W/↑] GAS</span>
+        <span>[S/↓] BRAKE</span>
+        <span>[A/D] STEER</span>
+        <span>[J/K] SMASH</span>
+        <span>[SPACE] NITRO</span>
+        <span>[M] MUTE</span>
+        <span>[ESC] PAUSE</span>
+      </div>
+    </div>
+
+    <!-- Title / Track Select Overlay -->
+    <div id="screen-title" class="overlay">
+      <div class="title-panel">
+        <div class="badge-top">ROAD RASH INSPIRED • OPEN ROAD COMBAT RACING</div>
+        <h1 class="game-title">BEAK <span class="amp">&amp;</span> BURN</h1>
+        <p class="game-tagline">You are a ruthless pelican on a stolen superbike. Bash rivals into oncoming traffic, dodge Officer Hound, and rule the highway.</p>
+
+        <div class="track-grid" id="track-grid"></div>
+
+        <div class="title-actions">
+          <button id="btn-start" class="btn-primary">IGNITE ENGINE &amp; RACE</button>
+          <button id="btn-mute-title" class="btn-secondary">SOUND: ON</button>
+        </div>
+
+        <div class="controls-legend">
+          <div><strong>DRIVE</strong> W / S / A / D or Arrow Keys</div>
+          <div><strong>COMBAT</strong> J / Z (Left) &amp; K / X (Right) or Mouse L/R</div>
+          <div><strong>NITRO BOOST</strong> Spacebar &nbsp;•&nbsp; <strong>PAUSE</strong> Esc</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="screen-pause" class="overlay hidden">
+      <div class="modal-panel">
+        <h2>RACE PAUSED</h2>
+        <p>Catch your breath, pelican. The road waits for no one.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn-primary">RESUME</button>
+          <button id="btn-restart-pause" class="btn-secondary">RESTART TRACK</button>
+          <button id="btn-menu-pause" class="btn-secondary">TRACK SELECT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finish / Wrecked Overlay -->
+    <div id="screen-finish" class="overlay hidden">
+      <div class="modal-panel finish-panel">
+        <div class="finish-rank-badge" id="finish-grade">S</div>
+        <h2 id="finish-title">CHECKERED FLAG!</h2>
+        <p id="finish-subtitle">You tore through the pack like a feathered hurricane.</p>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-label">FINAL POSITION</div>
+            <div class="stat-val" id="stat-pos">1st / 12</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">RACE TIME</div>
+            <div class="stat-val" id="stat-time">01:24.5</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">RIVALS WRECKED</div>
+            <div class="stat-val" id="stat-ko">6</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">TOTAL BOUNTY</div>
+            <div class="stat-val" id="stat-bounty">$2,450</div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-next-track" class="btn-primary">NEXT HIGHWAY</button>
+          <button id="btn-retry" class="btn-secondary">RACE AGAIN</button>
+          <button id="btn-menu-finish" class="btn-secondary">TRACK SELECT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruthless Pelican: Highway Havoc</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div id="ui">
+            <div id="score">Score: 0</div>
+            <div id="health">Health: 100%</div>
+            <div id="game-over" class="hidden">
+                <h1>CRASHED!</h1>
+                <p>Final Score: <span id="final-score">0</span></p>
+                <button id="restart-btn">Ride Again</button>
+            </div>
+            <div id="start-screen">
+                <h1>RUTHLESS PELICAN</h1>
+                <h2>Highway Havoc</h2>
+                <p>Arrows / WASD to Ride. Spacebar to Attack.</p>
+                <button id="start-btn">Start Engine</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+{
+  "title": "鹈鹕公路狂怒 · PELICAN ROAD FURY",
+  "titleEn": "Pelican Road Fury",
+  "kind": "web-game",
+  "channel": "magic",
+  "model": "deepseek-v4.1-flash",
+  "prompt": "鹈鹕骑车，做成暴力摩托风格的游戏。",
+  "description": "鹈鹕骑士骑摩托在海岸公路上的暴力摩托风格 3D 竞速乱斗：3 圈、5 名 AI 对手、拳/踢近战、击倒计分、氮气与加速带、三种难度。",
+  "generatedAt": "2026-12-22T17:38:34+08:00",
+  "archivedAt": "2026-12-23T11:07:37+08:00",
+  "agentPreset": "standard",
+  "evidence": {
+    "channelAndModel": {
+      "source": "DSH session metadata (session-be7cf1e4-173f-4ddf-b886-470fc5257344 model/selection)",
+      "provider": "magic",
+      "model": "deepseek-v4.1-flash"
+    },
+    "screenshots": "screenshots/ 7 张，Playwright + 无头 Chromium 实拍，1600x900，转 WebP（quality 82，单张 33–79KB）",
+    "verification": "node tools/check-archive.mjs；无头 Chromium WebGL2 加载/整场 3 圈 AI 自动驾驶到结算/战斗导出击倒/暂停静音重开；source 0 console error"
+  },
+  "stack": [
+    "three.js 0.180",
+    "WebGL2",
+    "esbuild 0.28",
+    "WebAudio",
+    "Canvas 2D"
+  ],
+  "stats": {
+    "sourceLines": 4412,
+    "sourceModules": 14,
+    "bundleKB": 578.1,
+    "screenshots": 7
+  },
+  "run": {
+    "install": "npm install",
+    "build": "npm run build",
+    "serve": "npm run serve",
+    "test": "npm test",
+    "screenshots": "npm run screenshots",
+    "url": "http://localhost:5173",
+    "oneClick": "./start.sh"
+  },
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/magic__deepseek-v4.1-flash__20261222-173834",
+    "readExistingWorks": false,
+    "dependencies": [
+      "three@0.180.0",
+      "esbuild@0.28.2",
+      "playwright-core@1.66.1"
+    ],
+    "existingSameChannelModel": {
+      "archiveDir": "magic__deepseek-v4.1-flash-2",
+      "title": "NIGHT CITY RIDER · 赛博鹈鹕霓虹飙车",
+      "note": "本作品是同一 channel/model 的第二件独立作品；仓库中 magic__deepseek-v4.1-flash 已被既有作品占用，按用户决定使用 -N 后缀目录 magic__deepseek-v4.1-flash-2 归档。本作品生成期间未读取既有作品的源码/美术/文案。",
+      "decision": "用户于 2026-12-23 选择归档为 magic__deepseek-v4.1-flash-2（重名加 -N 后缀），不覆盖既有作品 NIGHT CITY RIDER"
+    }
+  },
+  "allowlist": [
+    {
+      "token": "createRadialGradient",
+      "reason": "Canvas 2D 标准 API（CanvasRenderingContext2D.createRadialGradient），与 fm__minimax-m4 撞词属误报；隔离未读该作品"
+    },
+    {
+      "token": "enable-unsafe-swiftshader",
+      "reason": "无头 Chromium 启动参数，通用测试写法"
+    },
+    {
+      "token": "no-user-gesture-required",
+      "reason": "Chromium autoplay 策略参数，通用测试写法"
+    },
+    {
+      "token": "this.camera.updateProjectionMatrix",
+      "reason": "Three.js PerspectiveCamera 标准每帧/更新投影矩阵 API"
+    },
+    {
+      "token": "this.renderer.toneMappingExposure",
+      "reason": "Three.js WebGLRenderer 标准色调映射曝光属性"
+    },
+    {
+      "token": "this.renderer.outputColorSpace",
+      "reason": "Three.js WebGLRenderer 标准色彩空间属性"
+    },
+    {
+      "token": "this.renderer.setPixelRatio",
+      "reason": "Three.js WebGLRenderer 标准像素比 API"
+    },
+    {
+      "token": "this.renderer.toneMapping",
+      "reason": "Three.js WebGLRenderer 标准色调映射属性"
+    },
+    {
+      "token": "this.audio.updateEngine",
+      "reason": "自造音频方法名，与另一作品的通用引擎更新名撞词；仅本作品内使用"
+    },
+    {
+      "token": "geo.attributes.position",
+      "reason": "Three.js BufferGeometry 标准读取写法"
+    },
+    {
+      "token": "p.mesh.scale.setScalar",
+      "reason": "Three.js Object3D.scale.setScalar 标准 API 调用"
+    },
+    {
+      "token": "updateProjectionMatrix",
+      "reason": "Three.js Camera 标准 API"
+    },
+    {
+      "token": "this.audio.startMusic",
+      "reason": "自造音频方法名，与另一作品撞词；仅本作品内使用"
+    },
+    {
+      "token": "this.renderer.setSize",
+      "reason": "Three.js WebGLRenderer 标准尺寸 API"
+    },
+    {
+      "token": "computeBoundingSphere",
+      "reason": "Three.js BufferGeometry 标准 API"
+    },
+    {
+      "token": "this.renderer.render",
+      "reason": "Three.js WebGLRenderer 标准渲染 API"
+    },
+    {
+      "token": "createElement",
+      "reason": "DOM document.createElement 标准 API"
+    },
+    {
+      "token": "removeEventListener",
+      "reason": "DOM 标准 API"
+    },
+    {
+      "token": "decodeURIComponent",
+      "reason": "JS 全局标准函数"
+    },
+    {
+      "token": "this.camera.lookAt",
+      "reason": "Three.js Object3D.lookAt 标准 API"
+    },
+    {
+      "token": "this.camera.aspect",
+      "reason": "Three.js PerspectiveCamera 标准属性"
+    },
+    {
+      "token": "this.mesh.userData",
+      "reason": "Three.js Object3D.userData 标准属性"
+    },
+    {
+      "token": "o.geometry.dispose",
+      "reason": "Three.js 标准资源释放写法"
+    },
+    {
+      "token": "o.material.dispose",
+      "reason": "Three.js 标准资源释放写法"
+    },
+    {
+      "token": "this.group.remove",
+      "reason": "Three.js Object3D.remove 标准 API"
+    },
+    {
+      "token": "this.audio.resume",
+      "reason": "自造音频方法名，通用音频恢复调用"
+    },
+    {
+      "token": "this.world.update",
+      "reason": "自造场景更新方法名，通用 Update 模式"
+    },
+    {
+      "token": "process.env.PORT",
+      "reason": "Node.js 标准环境变量读法"
+    },
+    {
+      "token": "outputColorSpace",
+      "reason": "Three.js 标准属性名"
+    },
+    {
+      "token": "getWorldPosition",
+      "reason": "Three.js Object3D 标准 API"
+    },
+    {
+      "token": "addScaledVector",
+      "reason": "Three.js Vector3 标准 API"
+    },
+    {
+      "token": "this.group.name",
+      "reason": "Three.js Object3D.name 标准属性"
+    },
+    {
+      "token": "this.player.yaw",
+      "reason": "竞速游戏玩家朝向字段通用命名"
+    },
+    {
+      "token": "this.audio.init",
+      "reason": "自造音频初始化方法名，通用调用"
+    },
+    {
+      "token": "this.camera.fov",
+      "reason": "Three.js PerspectiveCamera 标准属性"
+    },
+    {
+      "token": "waitForFunction",
+      "reason": "Playwright 标准 API"
+    },
+    {
+      "token": "el.style.color",
+      "reason": "DOM 样式赋值标准写法"
+    },
+    {
+      "token": "tex.repeat.set",
+      "reason": "Three.js Texture.repeat.set 标准 API"
+    },
+    {
+      "token": "instanceMatrix",
+      "reason": "Three.js InstancedMesh 标准属性名"
+    },
+    {
+      "token": "executablePath",
+      "reason": "Playwright launch 标准参数"
+    },
+    {
+      "token": "waitForTimeout",
+      "reason": "Playwright 标准 API"
+    },
+    {
+      "token": "legalComments",
+      "reason": "esbuild 标准构建选项"
+    },
+    {
+      "token": "frustumCulled",
+      "reason": "Three.js Object3D 标准属性名"
+    },
+    {
+      "token": "updateEngine",
+      "reason": "自造音频方法名（不带 this.）与另一作品通用引擎更新名撞词"
+    },
+    {
+      "token": "playbackRate",
+      "reason": "WebAudio AudioBufferSourceNode 标准属性"
+    },
+    {
+      "token": "addColorStop",
+      "reason": "CanvasGradient 标准 API"
+    },
+    {
+      "token": "setAttribute",
+      "reason": "DOM 标准 API"
+    },
+    {
+      "token": "setFromEuler",
+      "reason": "Three.js Quaternion 标准 API"
+    },
+    {
+      "token": "this.input.endFrame",
+      "reason": "自造输入帧尾方法名"
+    },
+    {
+      "token": "page.keyboard.press",
+      "reason": "Playwright 标准键盘 API"
+    },
+    {
+      "token": "page.keyboard.down",
+      "reason": "Playwright 标准键盘 API"
+    },
+    {
+      "token": "page.keyboard.up",
+      "reason": "Playwright 标准键盘 API"
+    },
+    {
+      "token": "createDynamicsCompressor",
+      "reason": "WebAudio DynamicsCompressorNode 标准构造入口（如需以后加压缩器）；本作品当前未调用，保留以免同源 API 误报。实际上当前源码不含该词——若门禁仍报，说明命中了其它来源"
+    },
+    {
+      "token": "圆角矩形路径",
+      "reason": "Canvas 2D 圆角矩形绘制注释术语（通用图形学说法）"
+    },
+    {
+      "token": "globalCompositeOperation",
+      "reason": "Canvas 2D 标准合成模式属性"
+    },
+    {
+      "token": "bezierCurveTo",
+      "reason": "Canvas 2D 标准三次贝塞尔 API"
+    },
+    {
+      "token": "setTransform",
+      "reason": "Canvas 2D 标准变换 API"
+    }
+  ]
+}

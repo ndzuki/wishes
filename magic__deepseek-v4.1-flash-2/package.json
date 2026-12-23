@@ -1,0 +1,21 @@
+{
+  "name": "pelican-road-fury",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "鹈鹕骑摩托的公路暴力竞速 3D 网页游戏",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node serve.mjs",
+    "start": "node build.mjs && node serve.mjs",
+    "test": "node tools/tests/logic.test.mjs && node tools/simulate-race.mjs",
+    "screenshots": "node tools/capture.mjs"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  }
+}

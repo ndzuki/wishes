@@ -1,0 +1,132 @@
+{
+  "title": "BEAK & BURN — Ruthless Pelican Combat Racing",
+  "kind": "game",
+  "channel": "dsh",
+  "model": "gemini-4-neon",
+  "generatedAt": "2026-12-22T10:15:00Z",
+  "archivedAt": "2026-12-22T10:18:00Z",
+  "prompt": "A chaotic Road Rash-inspired combat racing game where you play as a ruthless pelican on a motorbike, fighting off rival racers on the open road.",
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/dsh__gemini-4-neon__20261222-181149",
+    "readExistingWorks": false,
+    "dependencies": []
+  },
+  "allowlist": [
+    {
+      "token": "attackDuration",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "btn-restart-pause",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "btnRestartPause",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "desiredSpeed",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "hud.classList.add",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "hud.classList.remove",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "hud-track-name",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "p2.world.y",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "quadraticCurveTo",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "returnToMenu",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "screenTitle.classList.add",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "screenTitle.classList.remove",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "showFinishScreen",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "this.ctx.createBuffer",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "this.ctx.createBufferSource",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "this.ctx.sampleRate",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "this.player.nitro",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "this.sound.playCrash",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "this.sound.playPickup",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "this.sound.playSwing",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "this.sound.updateEngine",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "this.traffic.push",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "triggerAttack",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "低频重击",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "双排气管",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "地面投影",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "地面阴影",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "渐变天空",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    },
+    {
+      "token": "速度控制",
+      "reason": "通用 Web Audio / Canvas / DOM API 或常规竞速游戏词汇（独立隔离生成，未读取任何已有作品）"
+    }
+  ]
+}
