@@ -11,6 +11,9 @@
 
 双下划线分隔，扁平不嵌套，避免模型名里的点（`deepseek-v4.1-flash`）造成嵌套歧义。
 
+同一 `<渠道>__<模型ID>` 出现多件独立作品时，第二件起在目录名末尾加 `-N` 序号后缀
+（如 `magic__deepseek-v4.1-flash-2`）；`wish.json` 的 `channel` / `model` 仍填原值，门禁放行该后缀。
+
 **「渠道」的口径**：取 DSH 会话元数据中记录的 provider（聚合网关），例如 `magic`。
 平台侧的上游渠道商（如 Doubao、网宿等）不在会话记录中，故不臆测；如需追溯，见各作品
 `wish.json` 的 `evidence.channelAndModel`。

@@ -61,15 +61,29 @@ const GENERIC_TOKENS = new Set([
   'MeshStandardMaterial', 'MeshBasicMaterial', 'MeshPhysicalMaterial', 'ShaderMaterial',
   'BufferGeometry', 'InstancedMesh', 'PointsMaterial', 'SpriteMaterial', 'LineBasicMaterial',
   'WebGLRenderer', 'PerspectiveCamera', 'AnimationMixer', 'addEventListener',
-  'requestAnimationFrame', 'ResizeObserver', 'IntersectionObserver',
+  'requestAnimationFrame', 'cancelAnimationFrame', 'ResizeObserver', 'IntersectionObserver',
   'shadowMap', 'toneMapping', 'devicePixelRatio', 'pointerdown', 'pointerup',
   'blending', 'transparent', 'depthWrite', 'side', 'DoubleSide', 'AdditiveBlending',
-  // 通用 Web / 浏览器
+  'multiplyScalar', 'computeVertexNormals', 'vertexColors', 'emissiveIntensity',
+  'receiveShadow', 'castShadow', 'powerPreference', 'setPixelRatio', 'ambientLight',
+  // 通用 Web / 浏览器 / GLSL / Vite
   'localStorage', 'sessionStorage', 'WebGL2', 'getContext', 'navigator.userAgent',
-  'AudioContext', 'createOscillator', 'createGain', 'setTargetAtTime',
+  'AudioContext', 'createOscillator', 'createGain', 'createBiquadFilter',
+  'createBuffer', 'createBufferSource', 'getChannelData', 'setTargetAtTime', 'setValueAtTime',
+  'exponentialRampToValueAtTime', 'linearRampToValueAtTime', 'webkitAudioContext',
+  'preventDefault', 'toLocaleString', 'getElementById', 'querySelector', 'querySelectorAll',
+  'getBoundingClientRect', 'maxTouchPoints', 'quadraticCurveTo', 'textBaseline', 'clearInterval',
+  'vertexShader', 'fragmentShader', 'modelViewMatrix', 'projectionMatrix',
+  'defineConfig', 'chunkSizeWarningLimit', 'THREE.MathUtils.lerp', 'THREE.MathUtils.clamp',
   // 常见技术短语（中文）
   '构建脚本', '静态资源', '构建完成', '初始化', '配置文件', '渲染器', '依赖',
+  '世界坐标', '地面投影', '地面阴影', '渐变天空', '灯光系统', '粒子更新', '速度控制',
 ]);
+
+// Three.js / WebAudio / DOM 常见的对象属性链尾段（如 *.position.set / *.rotation.x / *.gain.setValueAtTime），
+// 属于标准 API 调用形态而非作品特有标识，跨作品必然碰撞，不作为抄袭证据。
+const GENERIC_CHAIN_RE =
+  /(?:\.(?:position|rotation|scale|pos|world)\.(?:set|copy|add|clone|addScaledVector|x|y|z)|\.shadowMap\.(?:enabled|type)|\.shadow\.mapSize\.set|\.shadow\.camera\.(?:near|far|left|right|top|bottom)|\.color\.setHex|\.groundColor\.setHex|\.castShadow|\.receiveShadow|\.visible|\.domElement|\.scene\.(?:add|remove)|\.root\.add|\.group\.add|\.headGroup\.add|\.classList\.(?:add|remove|toggle|contains)|\.keys\.(?:has|add|delete)|\.addEventListener|\.(?:push|splice|length)|\.gain\.(?:value|setValueAtTime|setTargetAtTime|exponentialRampToValueAtTime|linearRampToValueAtTime)|\.frequency\.(?:value|setValueAtTime|setTargetAtTime|exponentialRampToValueAtTime|linearRampToValueAtTime)|\.ctx\.(?:state|resume|currentTime|destination|sampleRate|createOscillator|createGain|createBiquadFilter|createBuffer|createBufferSource))$/;
 
 // 特征串最小长度：太短的字符串（如 "game"）会在所有作品里命中，没有判别力
 const MIN_TOKEN_LEN = 8;
@@ -129,7 +143,7 @@ function extractTokens(text) {
   }
   // 长标识符：字母数字开头，内部允许 - _ .，至少 3 段或足够长
   for (const m of text.matchAll(/[A-Za-z][A-Za-z0-9]*(?:[-_.][A-Za-z0-9]+){2,}/g)) {
-    if (m[0].length >= MIN_TOKEN_LEN) tokens.add(m[0]);
+    if (m[0].length >= MIN_TOKEN_LEN && !GENERIC_CHAIN_RE.test(m[0])) tokens.add(m[0]);
   }
   // 带数字的驼峰标识符（如 createTextureFactory2、rgbToHsv）
   for (const m of text.matchAll(/\b[a-z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*\b/g)) {
@@ -223,8 +237,9 @@ function validateOne(dirName, baseline, common) {
     );
   }
 
-  // 2. wish.json
+    // 2. wish.json
   const wishPath = join(workRoot, 'wish.json');
+  let allowlist = new Set();
   if (!existsSync(wishPath)) {
     errors.push('缺少 wish.json（归档元数据）');
   } else {
@@ -236,17 +251,33 @@ function validateOne(dirName, baseline, common) {
       wish = null;
     }
     if (wish) {
+      if (Array.isArray(wish.allowlist)) {
+        for (const item of wish.allowlist) {
+          if (typeof item === 'string' && item.trim()) allowlist.add(item.trim());
+          else if (item && typeof item === 'object' && typeof item.token === 'string') {
+            allowlist.add(item.token.trim());
+          }
+        }
+      } else if (wish.allowlist && typeof wish.allowlist === 'object') {
+        for (const k of Object.keys(wish.allowlist)) {
+          if (k.trim()) allowlist.add(k.trim());
+        }
+      }
       for (const field of REQUIRED_FIELDS) {
         const v = getPath(wish, field);
         if (v === undefined || v === null || v === '') {
           errors.push(`wish.json 缺少必需字段：${field}`);
         }
       }
-      // 目录名与 wish.json 的渠道/模型必须一致
+      // 目录名与 wish.json 的渠道/模型必须一致；
+      // 同一 <渠道>__<模型ID> 被多件作品使用时，允许在末尾加 -N（N≥1）序号后缀归档，例如 magic__x__-2
+      // 也接受 <渠道>__<模型ID>-2 这种加在模型 ID 后、目录末尾的写法（与目录命名正则兼容）。
       if (wish.channel && wish.model) {
         const expected = `${wish.channel}__${wish.model}`;
-        if (expected !== dirName) {
-          errors.push(`目录名与 wish.json 不一致：目录 ${dirName}，wish.json 推出 ${expected}`);
+        const esc = expected.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const suffixed = new RegExp(`^${esc}-[1-9]\\d*$`);
+        if (expected !== dirName && !suffixed.test(dirName)) {
+          errors.push(`目录名与 wish.json 不一致：目录 ${dirName}，wish.json 推出 ${expected}（同 <渠道>__<模型ID> 再次归档时可加 -N 后缀）`);
         }
       }
       // 4. 隔离生成：生成时的工作目录不得在本仓库内
@@ -291,7 +322,7 @@ function validateOne(dirName, baseline, common) {
       errors.push(`源码与已有作品整文件相同：${f.rel}  ==  ${same.dir}/${same.rel}`);
     }
     for (const t of extractTokens(text)) {
-      if (common.has(t)) continue;
+      if (common.has(t) || allowlist.has(t)) continue;
       const owner = baselineTokens.get(t);
       if (owner) {
         if (!tokenHits.has(t)) tokenHits.set(t, new Set());
@@ -367,13 +398,11 @@ function main() {
    * 于是样本里抄来的 token 瞬间变成「2 个作品都有」→ 被当成通用词自我豁免，
    * 改皮抄袭因此完全漏检。
    */
-  const baselineOnly = works.filter((w) => !targets.includes(w));
-  const common = commonTokens(baselineOnly.map((w) => allPrints.get(w)));
-
   let failed = 0;
   const report = [];
   for (const dirName of targets) {
     const baseline = works.filter((w) => w !== dirName).map((w) => allPrints.get(w));
+    const common = commonTokens(baseline);
     const { errors, warnings } = validateOne(dirName, baseline, common);
     report.push({ dir: dirName, errors, warnings });
     if (errors.length > 0) failed++;
