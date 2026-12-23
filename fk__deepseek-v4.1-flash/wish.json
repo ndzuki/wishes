@@ -1,0 +1,34 @@
+{
+  "title": "骑行五千年 · 鹈鹕与中华文明",
+  "kind": "交互式历史长卷",
+  "channel": "fk",
+  "model": "deepseek-v4.1-flash",
+  "entry": "index.html",
+  "generatedAt": "2026-12-23T06:40:11Z",
+  "archivedAt": "2026-12-23T07:14:40Z",
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/fk__deepseek-v4.1-flash__20261223-144011",
+    "readExistingWorks": false,
+    "dependencies": [],
+    "isolationNote": "作品在仓库外的隔离工作区中从零生成。只查看了仓库根 README 索引与 tools/ 脚本，未读取任何既有作品的源码、截图或 wish.json。"
+  },
+  "evidence": {
+    "channelAndModel": "DSH 会话元数据 model/selection: provider=fk, model=ep-20261203172852-7wf5r（显示名 deepseek-v4.1-flash）；归档按 provider=fk、模型显示名 deepseek-v4.1-flash 命名。"
+  },
+  "screenshots": [
+    "screenshots/01-intro.webp",
+    "screenshots/02-dawn.webp",
+    "screenshots/03-bronze.webp",
+    "screenshots/04-han.webp",
+    "screenshots/05-wei.webp",
+    "screenshots/06-tang.webp",
+    "screenshots/07-song.webp",
+    "screenshots/08-ming.webp",
+    "screenshots/09-modern.webp",
+    "screenshots/10-newchina.webp",
+    "screenshots/11-reform.webp",
+    "screenshots/12-today.webp",
+    "screenshots/13-mobile-intro.webp",
+    "screenshots/14-mobile-today.webp"
+  ]
+}

@@ -33,6 +33,7 @@
 | [`google__gemini-4-neon`](./google__gemini-4-neon) | google | gemini-4-neon | [鹈鹕环岛冲刺 3D · Pelican Grand Prix 3D](./google__gemini-4-neon/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
 | [`dsh__gemini-4-neon`](./dsh__gemini-4-neon) | dsh | gemini-4-neon | [BEAK & BURN · 暴走鹈鹕公路狂飙](./dsh__gemini-4-neon/README.zh.md) | 2.5D Canvas 网页游戏 | 否 | 2026-12-22 |
 | [`fm__minimax-m4`](./fm__minimax-m4) | fm | minimax-m4 | [鹈鹕飙车 · 海岸公路啄踢乱斗](./fm__minimax-m4/README.zh.md) | 2D Canvas 网页游戏 | 否 | 2026-12-22 |
+| [`fk__deepseek-v4.1-flash`](./fk__deepseek-v4.1-flash) | fk | deepseek-v4.1-flash | [骑行五千年 · 鹈鹕与中华文明](./fk__deepseek-v4.1-flash/README.zh.md) | 交互式历史长卷 | 否 | 2026-12-23 |
 
 ## 每个作品的约定结构
 
