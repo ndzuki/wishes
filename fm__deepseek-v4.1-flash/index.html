@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07110f">
+  <meta name="description" content="一只鹈鹕，一辆单车，七个时代。以手绘长卷从文明曙光、商周青铜、秦汉一统、大唐长安、宋元智造、远航觉醒，一路骑进今日中国。">
+  <title>鹈鹕骑行五千年 · 从文明曙光到今日中国</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b7372a'/%3E%3Cpath d='M12 44c5-15 14-24 26-25 5-.4 8 2 9 6l8 1.5-7.5 5c-.7 9-7 15-16 15h-7l-2 7h-6l1-7c-3-1-5-2-5.5-2.5z' fill='%23f7ead2'/%3E%3Ccircle cx='40' cy='27' r='1.7' fill='%23241c16'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="stage" role="img" aria-label="鹈鹕骑行长卷画面" aria-describedby="controlHint"></canvas>
+
+    <div class="backdrop backdrop-left" aria-hidden="true"></div>
+    <div class="backdrop backdrop-bottom" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="frame" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand" aria-label="鹈鹕骑行五千年">
+        <span class="seal" aria-hidden="true">骑</span>
+        <span class="brand-text">
+          <span class="brand-title">鹈鹕骑行五千年</span>
+          <span class="brand-sub">PELICAN THROUGH FIVE MILLENNIA</span>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button class="glass-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="声景" title="开启或关闭五声音阶声景（M）">
+          <svg class="icon-when-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9.5v5h3.2l4.3 3.8V5.7L7.2 9.5H4Z"/>
+            <path d="M15.2 8.6a5 5 0 0 1 0 6.8M18 6a8.6 8.6 0 0 1 0 12"/>
+          </svg>
+          <svg class="icon-when-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9.5v5h3.2l4.3 3.8V5.7L7.2 9.5H4Z"/>
+            <path d="m15.5 9.5 5 5m0-5-5 5"/>
+          </svg>
+          <span class="btn-label">声景</span>
+        </button>
+        <button class="glass-btn" id="exportBtn" type="button" aria-label="下载当前画面明信片" title="把当前这一帧留成明信片（E）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 8.5h3l1.2-2h7.6L17 8.5h3v10H4z"/>
+            <circle cx="12" cy="13" r="3.2"/>
+          </svg>
+          <span class="btn-label">留影</span>
+        </button>
+        <button class="glass-btn" id="fullBtn" type="button" aria-pressed="false" aria-label="全屏" title="进入或退出全屏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>
+          </svg>
+          <span class="btn-label">全屏</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="intro" id="intro" aria-labelledby="eraTitle">
+      <div class="intro-kicker reveal">
+        <span class="kicker-line" aria-hidden="true"></span>
+        <span id="eraCount">第一程</span>
+        <span class="kicker-dot" aria-hidden="true">·</span>
+        <span id="eraDate">约公元前3000年</span>
+      </div>
+      <div class="title-row">
+        <h1 id="eraTitle">文明曙光</h1>
+        <span class="era-seal reveal" id="eraSeal" aria-hidden="true">壹</span>
+      </div>
+      <p class="era-en reveal" id="eraEn">DAWN OF CIVILIZATION</p>
+      <p class="era-body reveal" id="eraBody">五千年前，良渚的玉琮、仰韶的彩陶、红山的玉龙，在黄河、长江与辽河之间次第亮起。</p>
+      <ul class="tags reveal" id="eraTags" aria-label="时代关键词">
+        <li class="tag">良渚玉琮</li>
+        <li class="tag">仰韶彩陶</li>
+        <li class="tag">稻粟农耕</li>
+      </ul>
+    </section>
+
+    <div class="hint" id="hint" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"/>
+      </svg>
+      <span class="hint-desktop">拖动画面 · 滚轮或方向键换乘时代</span>
+      <span class="hint-mobile">左右滑动画面 · 换乘时代</span>
+    </div>
+
+    <footer class="journey" aria-label="五千年时间轴">
+      <button class="play-btn" id="playBtn" type="button" aria-label="暂停自动漫游" aria-pressed="true" title="自动漫游（空格）">
+        <svg class="icon-when-on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="7" y="5" width="3.6" height="14" rx="1.1"/>
+          <rect x="13.4" y="5" width="3.6" height="14" rx="1.1"/>
+        </svg>
+        <svg class="icon-when-off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8.5 5.8v12.4c0 .9 1 1.4 1.7.9l9-6.2c.7-.5.7-1.4 0-1.8l-9-6.2c-.7-.5-1.7 0-1.7.9Z"/>
+        </svg>
+      </button>
+      <div class="track-wrap">
+        <div class="track-area" id="track">
+          <div class="track-rail" aria-hidden="true"></div>
+          <div class="track-fill" id="trackFill" aria-hidden="true"></div>
+          <div class="track-wheel" id="trackWheel" aria-hidden="true"></div>
+          <div class="stops" id="stops" role="group" aria-label="选择时代"></div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="live" aria-live="polite"></div>
+    <p class="sr-only" id="controlHint">操作提示：点击底部时间轴，或在画面上左右拖动、使用滚轮与方向键换乘时代；Home 与 End 跳到首尾；空格开始或暂停自动漫游；M 开关声景；E 留影；F 全屏。</p>
+
+    <noscript>
+      <div class="noscript">
+        <h2>鹈鹕骑行五千年</h2>
+        <p>这只骑车的鹈鹕需要 JavaScript 才能展开长卷。七程依次是：文明曙光、青铜礼乐、山河一统、唐风万里、宋元智造、远航与觉醒、今日中国。</p>
+      </div>
+    </noscript>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

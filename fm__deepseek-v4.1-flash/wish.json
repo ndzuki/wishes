@@ -1,0 +1,167 @@
+{
+  "title": "鹈鹕骑行五千年 · 从文明曙光到今日中国",
+  "subtitle": "一只鹈鹕，一辆单车，七段可交互的手绘长卷",
+  "kind": "2D Canvas 交互式网页长卷",
+  "channel": "fm",
+  "model": "deepseek-v4.1-flash",
+  "generatedAt": "2026-12-23T14:45:22+08:00",
+  "archivedAt": "2026-12-23T16:08:09+08:00",
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/fm__deepseek-v4.1-flash__20261223-144522",
+    "readExistingWorks": false,
+    "dependencies": [],
+    "note": "由 tools/wish-work.sh new 在仓库外空工作区从零生成；未打开任何既有作品的源码、截图或 wish.json。运行时零第三方依赖；仅验收阶段使用本机 Chrome 与全局 Playwright，不随作品分发。"
+  },
+  "runtime": {
+    "entry": "index.html",
+    "preview": "node server.mjs",
+    "dependencies": 0,
+    "networkRequired": false,
+    "build": "none"
+  },
+  "features": [
+    "七幕手绘长卷：文明曙光 / 青铜礼乐 / 山河一统 / 唐风万里 / 宋元智造 / 远航与觉醒 / 今日中国",
+    "程序化矢量鹈鹕骑车动画：轮辐、链轮、双腿踩踏、喉囊、围巾、花篮与小鱼尾",
+    "连续时间轴：点击、拖动/触屏滑动、滚轮、方向键、Home/End 与自动漫游",
+    "每程独立调式的 WebAudio 生成式五声音阶声景，可开关并在换乘时清磬",
+    "1600×1000 留影明信片 PNG 导出",
+    "响应式桌面/移动构图、减弱动态支持、键盘操作与无障碍语义"
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01-dawn.webp",
+      "era": "文明曙光",
+      "size": "1440x900"
+    },
+    {
+      "file": "screenshots/02-bronze.webp",
+      "era": "青铜礼乐",
+      "size": "1440x900"
+    },
+    {
+      "file": "screenshots/03-unified.webp",
+      "era": "山河一统",
+      "size": "1440x900"
+    },
+    {
+      "file": "screenshots/04-tang.webp",
+      "era": "唐风万里",
+      "size": "1440x900"
+    },
+    {
+      "file": "screenshots/05-songyuan.webp",
+      "era": "宋元智造",
+      "size": "1440x900"
+    },
+    {
+      "file": "screenshots/06-voyage.webp",
+      "era": "远航与觉醒",
+      "size": "1440x900"
+    },
+    {
+      "file": "screenshots/07-today.webp",
+      "era": "今日中国",
+      "size": "1440x900"
+    },
+    {
+      "file": "screenshots/08-mobile-dawn.webp",
+      "era": "文明曙光 · 手机竖屏",
+      "size": "780x1688"
+    },
+    {
+      "file": "screenshots/09-postcard.webp",
+      "era": "留影明信片",
+      "size": "1600x1000"
+    },
+    {
+      "file": "screenshots/10-mobile-today.webp",
+      "era": "今日中国 · 手机竖屏",
+      "size": "780x1688"
+    }
+  ],
+  "evidence": {
+    "channelAndModel": "DSH 会话元数据（session-78d2680a-3228-47db-a63b-f1c23ca64b94）：provider=fm，model=deepseek-v4.1-flash。未臆测上游渠道商。",
+    "isolation": "作品由 tools/wish-work.sh new fm deepseek-v4.1-flash 在 ~/.cache/wishes/work 下的仓库外空目录中从零制作。开工前只读取仓库根 AGENTS.md、README.md 索引与 tools/wish-work.sh、tools/check-archive.mjs；未打开任何既有作品的 src/、screenshots/ 或 wish.json。",
+    "environment": "Node v26.13.1；Google Chrome 159.0.8154.112（headless）；本机全局 Playwright 仅用于测试，不是作品依赖。",
+    "testCommands": {
+      "static": "node tests/static-check.mjs",
+      "browser": "PLAYWRIGHT_MODULE=/path/to/playwright/index.js CHROME_PATH=/usr/bin/google-chrome-stable node tests/browser-smoke.mjs"
+    },
+    "testResults": {
+      "date": "2026-12-23",
+      "static": "52/52 passed",
+      "browser": "48/48 passed",
+      "viewportMatrix": "11 视口：1920x1080、1366x768、1024x768、844x390、740x360、768x1024、390x844、360x780、667x375、640x360、568x320；无溢出、标题/印章不重叠、品牌/顶栏按钮不重叠、正文/可见标签不压底部时间轴",
+      "postcard": "真实下载 PNG，1600x1000，约 1.8 MB",
+      "fpsSample": "60.3 fps @ 1280x800 DPR=1 headless Chrome（单次 3 秒 rAF 计数，仅作参考）",
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "audioContext": "快速开/关声景后旧 AudioContext 全部 closed（测试内计数跟踪）",
+      "wheelModes": "deltaMode=1（行）与 deltaMode=2（页）合成滚轮事件各换一程",
+      "finalEraHold": "最后一程停留中 Space 暂停/恢复不跳回第一程"
+    },
+    "knownLimits": [
+      "只在 Chromium 159 桌面与模拟移动视口验证，未在 Safari、Firefox、真机 iOS/Android 实测；滚轮 deltaMode 归一化已做合成事件测试，但未在真实 Firefox 验收。",
+      "声景验证了开关、跨时代切换、快速重开后旧 AudioContext 全部关闭且无控制台错误，但无头环境未做人耳审听和长时间混音电平测试。",
+      "历史年份为通行分期与约数，画面为写意创作而非考古复原。"
+    ],
+    "independentReview": {
+      "status": "passed-after-recheck",
+      "initialVerdict": "CHANGES REQUIRED",
+      "firstRoundFindings": [
+        "阻断：归档副本落后于工作区，快速开关声景的 AudioContext 泄漏修复未同步到归档。",
+        "重要：667x375、640x360 等小屏横屏手机会裁掉鹈鹕头部并使文字压住车身。",
+        "次要：滚轮未归一化 deltaMode、最后一程停留中暂停再恢复会跳回第一程、文档口径与测试覆盖不一致、减弱动态下信息入场动画、操作提示对读屏不可见、桌旗圆章类似 ©、明信片主体被压暗等。"
+      ],
+      "resolution": "已逐项修正并加入自动测试：同步归档、重构 Soundscape.disable()、统一矮横屏 JS/CSS 布局并新增 11 视口矩阵、滚轮 deltaMode 归一化、区分最后一程停留恢复与终点重播、补全文档与测试、减弱动态停用 WAAPI 动画、增加 aria-describedby 操作提示、桌旗改回纹方章、明信片主体提亮。待复核者二次确认。",
+      "secondRound": {
+        "reviewer": "independent verifier (read-only subagent)",
+        "verdict": "PASS",
+        "evidence": [
+          "diff -qr：归档与工作区仅差 README.WORKSPACE.md 与 .wish-work 两个生命周期文件。",
+          "归档目录门禁通过；静态自检 52/52；浏览器冒烟 48/48（BASE_URL 指向归档副本）。",
+          "快速开/关声景共创建 5 个 AudioContext，最终 open=0、全部 closed。",
+          "deltaMode=1 与 deltaMode=2 合成滚轮各正确换一程；最后一程 hold 中途暂停/恢复后仍在 era 6。",
+          "11 视口矩阵通过（含 667x375、640x360、568x320）；10 张截图与 allowlist 26 项口径与实物一致。"
+        ],
+        "residualMinor": "抵达最后一程后的前 0.25 秒内若恰好暂停再恢复，会按停在终点后重播处理而从第一程开始；超过 0.25 秒的中途暂停再恢复会继续剩余停留。",
+        "notRechecked": "真机 iOS/Android、Safari/Firefox、人耳听感、长时间混音电平、暗色/强光显示与触屏手感。"
+      }
+    }
+  },
+  "allowlist": {
+    "__note__": "本作品在仓库外隔离工作区从零手写，未读取或复制任何既有作品。allowlist 仅登记两类门禁误报：① 浏览器/WebAudio/Playwright 的标准 API 与通用数学命名；② 同一中华文明通史题材下自然重合的通行历史分期/时代主题词。",
+    "easeInOutCubic": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "delay.delayTime.value": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "nf.Q.value": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "filter.Q.value": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "this.ctx.suspend": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "cancelScheduledValues": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "约公元前": "中华文明通史题材的通行历史分期/时代主题词或命题核心表述；在隔离工作区独立写作时自然重合，未复制既有作品文案。",
+    "青铜礼乐": "中华文明通史题材的通行历史分期/时代主题词或命题核心表述；在隔离工作区独立写作时自然重合，未复制既有作品文案。",
+    "今日中国": "中华文明通史题材的通行历史分期/时代主题词或命题核心表述；在隔离工作区独立写作时自然重合，未复制既有作品文案。",
+    "prefers-reduced-motion": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "documentElement": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "createObjectURL": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "revokeObjectURL": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "setPointerCapture": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "page.mouse.down": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "page.mouse.up": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "getAttribute": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "waitForEvent": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "dispatchEvent": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "document.documentElement.style.setProperty": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "removeAttribute": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "setViewportSize": "浏览器、WebAudio 或 Playwright 的标准 API/通用数学命名，跨项目必然重复，非作品特有标识。",
+    "仰韶彩陶": "中华文明通史题材的通行历史分期/时代主题词或命题核心表述；在隔离工作区独立写作时自然重合，未复制既有作品文案。",
+    "文明曙光": "中华文明通史题材的通行历史分期/时代主题词或命题核心表述；在隔离工作区独立写作时自然重合，未复制既有作品文案。",
+    "新石器时代晚期": "中华文明通史题材的通行历史分期/时代主题词或命题核心表述；在隔离工作区独立写作时自然重合，未复制既有作品文案。",
+    "郑和下西洋": "中华文明通史题材的通行历史分期/时代主题词或命题核心表述；在隔离工作区独立写作时自然重合，未复制既有作品文案。"
+  },
+  "archiveGate": {
+    "command": "node tools/check-archive.mjs fm__deepseek-v4.1-flash",
+    "status": "passed",
+    "allowlistTokens": 26,
+    "note": "按最终归档时的门禁基线，allowlist 共 26 项误报：均为 WebAudio/DOM/Playwright 标准 API、通用数学命名或中华文明通史题材词；均为自然重合，非复制证据，逐项理由见 allowlist。门禁基线会随仓库新增作品变化。"
+  }
+}

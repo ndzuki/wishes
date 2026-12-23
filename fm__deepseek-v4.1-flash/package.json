@@ -1,0 +1,13 @@
+{
+  "name": "pelican-five-millennia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "鹈鹕骑行五千年 —— 从文明曙光到今日中国的交互式手绘长卷",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/static-check.mjs",
+    "test:browser": "node tests/browser-smoke.mjs",
+    "check": "node tests/static-check.mjs"
+  }
+}
