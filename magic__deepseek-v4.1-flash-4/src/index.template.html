@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1b2352" />
+  <title>鹈鹕骑行记 · 3D 海滨黄昏</title>
+  <meta name="description" content="一只戴着红围巾的鹈鹕，在黄昏的海滨木栈道上骑着复古单车，车篮里还装着两条鱼。" />
+  <style>/*__STYLE__*/</style>
+</head>
+<body>
+  <div id="app">
+    <div id="stage" aria-label="3D 场景：鹈鹕在黄昏的海滨栈道上骑自行车"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="title-card">
+      <div class="eyebrow">Seaside Dusk · Handcrafted in 3D</div>
+      <h1>鹈鹕骑行记 <span class="badge">3D</span></h1>
+      <p>黄昏 · 海滨木栈道 · 车篮里有两条鱼</p>
+    </header>
+
+    <div class="hud" aria-live="off">
+      <div class="hud-item">
+        <span class="hud-label">时速</span>
+        <span id="speedValue">10.8</span>
+        <span class="hud-unit">km/h</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">踏频</span>
+        <span id="cadenceValue">48</span>
+        <span class="hud-unit">rpm</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="pauseBtn" type="button" aria-pressed="false" title="暂停 / 继续（空格）">
+        <svg class="icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg>
+        <svg class="icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="display:none"><path d="M4 2.4c0-.8.9-1.3 1.6-.9l7.6 5.6c.6.4.6 1.4 0 1.8l-7.6 5.6c-.7.4-1.6-.1-1.6-.9V2.4Z"/></svg>
+        <span class="btn-label">暂停骑行</span>
+      </button>
+      <button class="btn" id="orbitBtn" type="button" aria-pressed="true" title="自动环绕镜头（O）">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.7-4"/><path d="M13.6 1.8v3.2h-3.2"/></svg>
+        <span class="btn-label">环绕中</span>
+      </button>
+      <button class="btn" id="bellBtn" type="button" title="按响车铃（B）">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a4 4 0 0 1 8 0c0 2.4.8 3.4 1.4 4H2.6C3.2 10.4 4 9.4 4 7Z"/><path d="M6.6 13.2a1.5 1.5 0 0 0 2.8 0"/><path d="M8 1.4v1.2"/></svg>
+        <span class="btn-label">叮铃</span>
+      </button>
+    </div>
+
+    <div class="hint">拖拽旋转视角 · 滚轮缩放 · 空格暂停 · B 响铃</div>
+
+    <div id="loading">
+      <div class="loader" aria-hidden="true"></div>
+      <p>正在搭建黄昏栈道…</p>
+    </div>
+
+    <div id="fallback" hidden>
+      <h2>没能画出来</h2>
+      <p>这个 3D 场景需要 WebGL 支持。换一个支持硬件加速的现代浏览器再试试吧。</p>
+    </div>
+  </div>
+  <script>/*__SCRIPT__*/</script>
+</body>
+</html>
