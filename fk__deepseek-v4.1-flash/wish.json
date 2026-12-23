@@ -15,6 +15,36 @@
   "evidence": {
     "channelAndModel": "DSH 会话元数据 model/selection: provider=fk, model=ep-20261203172852-7wf5r（显示名 deepseek-v4.1-flash）；归档按 provider=fk、模型显示名 deepseek-v4.1-flash 命名。"
   },
+  "allowlist": [
+    {
+      "token": "暂停自动骑行",
+      "reason": "通用无障碍按钮标签：暂停自动骑行模式；与既有作品仅措辞巧合"
+    },
+    {
+      "token": "自动骑行",
+      "reason": "通用交互文案：自动推进模式的名称；与既有作品仅措辞巧合"
+    },
+    {
+      "token": "easeInOutCubic",
+      "reason": "通用缓动函数命名：easeInOutCubic 标准缓动公式"
+    },
+    {
+      "token": "setPointerCapture",
+      "reason": "浏览器 Pointer Events 标准 API：元素捕获指针"
+    },
+    {
+      "token": "良渚古城",
+      "reason": "通用中国考古学历史名词：良渚古城遗址"
+    },
+    {
+      "token": "丝绸之路",
+      "reason": "通用历史地理名词"
+    },
+    {
+      "token": "活字印刷",
+      "reason": "通用中国科技史名词"
+    }
+  ],
   "screenshots": [
     "screenshots/01-intro.webp",
     "screenshots/02-dawn.webp",
