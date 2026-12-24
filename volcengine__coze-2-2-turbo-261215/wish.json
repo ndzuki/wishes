@@ -1,0 +1,97 @@
+{
+  "title": "鹈鹕追风 · Pelican Coast",
+  "kind": "interactive-3d-ride",
+  "channel": "volcengine",
+  "model": "coze-2-2-turbo-261215",
+  "generatedAt": "2026-12-24T18:31:44+08:00",
+  "archivedAt": "2026-12-24T19:48:04+08:00",
+  "summary": "一只戴头盔的鹈鹕骑着红色自行车，沿着黄昏海岸无限前行。包含踩踏与转向联动、三种镜头、小鱼收集、合成车铃、环境声和手机触控。",
+  "evidence": {
+    "channelAndModel": "当前会话 model/selection 事件：provider=volcengine，model=coze-2-2-turbo-261215"
+  },
+  "controls": {
+    "keyboard": [
+      "W / ↑ 加速",
+      "S / ↓ 刹车",
+      "A D / ← → 转向",
+      "Space 车铃",
+      "C 切换视角",
+      "M 静音",
+      "H 隐藏界面"
+    ],
+    "touch": [
+      "左右方向按钮转向",
+      "慢 / 快按钮控制速度",
+      "车铃与视角按钮"
+    ]
+  },
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/volcengine__coze-2-2-turbo-261215__20261224-183144",
+    "readExistingWorks": false,
+    "dependencies": [
+      "three@0.180.0"
+    ],
+    "assetSources": "全部模型、界面、粒子与 Canvas 纹理均由本作品代码程序化生成；未使用外部模型、图片或音频素材。",
+    "notes": "开发阶段未打开任何已有作品的 src、screenshots 或 wish.json。完成后仅读取根 README 作品索引以更新归档行，该次索引读取由会话审计记录为 exposure。",
+    "audit": {
+      "schemaVersion": 1,
+      "auditedAt": "2026-12-24T11:48:04.998Z",
+      "sessionId": "35bde204-d45d-40f6-bba6-98b86291182f",
+      "log": {
+        "path": "/home/nd/.dsh/sessions/--home-nd-src-repos-github.com-ndzuki-wishes--/session-35bde204-d45d-40f6-bba6-98b86291182f/session.v4.jsonl.zstd",
+        "sha256": "21da3fa1a7626afb91edf09f94c762c665c8499f467e60e65460a3f0c6859e96"
+      },
+      "work": {
+        "dir": "/home/nd/.cache/wishes/work/volcengine__coze-2-2-turbo-261215__20261224-183144",
+        "target": "volcengine__coze-2-2-turbo-261215"
+      },
+      "readExistingWorks": false,
+      "exposure": {
+        "rootReadmeIndex": true,
+        "oldWorkMetadata": false,
+        "gateTokenNames": true,
+        "gateExplain": false,
+        "localPreviewPorts": [
+          "4187",
+          "4188"
+        ]
+      },
+      "violations": []
+    },
+    "exposure": {
+      "rootReadmeIndex": true,
+      "oldWorkMetadata": false,
+      "gateTokenNames": true,
+      "gateExplain": false,
+      "localPreviewPorts": [
+        "4187",
+        "4188"
+      ]
+    }
+  },
+  "verification": {
+    "syntaxCheck": "npm run check 通过",
+    "browser": "Chromium / Playwright，WebGL2，SwiftShader",
+    "viewports": [
+      "1440×900",
+      "390×844（DSF 2 截图）",
+      "844×390 横屏"
+    ],
+    "interactions": [
+      "W 加速、D 转向、S 刹车",
+      "鱼群碰撞与计数",
+      "C 切换镜头",
+      "车铃按钮",
+      "手机触控转向",
+      "横屏仪表与按钮无重叠、页面无横向溢出"
+    ],
+    "consoleErrors": 0,
+    "notManuallyVerified": "未在实体手机与真实扬声器上进行人工验收；自动化环境为静音无头浏览器。"
+  },
+  "screenshots": [
+    "screenshots/desktop.webp",
+    "screenshots/rear-view.webp",
+    "screenshots/mobile.webp",
+    "screenshots/mobile-landscape.webp"
+  ]
+}

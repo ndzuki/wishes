@@ -1,0 +1,18 @@
+{
+  "name": "pelican-coast-ride",
+  "version": "1.0.0",
+  "private": true,
+  "description": "一只鹈鹕的 3D 海岸骑行：程序化模型、无尽海岸线、鱼干收集与合成车铃。",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "vendor": "node scripts/sync-three.mjs",
+    "check": "node --check src/main.js && node --check src/pelican.js && node --check src/world.js && node --check src/sound.js && node --check src/kit.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}

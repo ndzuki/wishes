@@ -36,6 +36,7 @@
 | [`fk__deepseek-v4.1-flash`](./fk__deepseek-v4.1-flash) | fk | deepseek-v4.1-flash | [骑行五千年 · 鹈鹕与中华文明](./fk__deepseek-v4.1-flash/README.zh.md) | 交互式历史长卷 | 否 | 2026-12-23 |
 | [`fm__deepseek-v4.1-flash`](./fm__deepseek-v4.1-flash) | fm | deepseek-v4.1-flash | [鹈鹕骑行五千年 · 从文明曙光到今日中国](./fm__deepseek-v4.1-flash/README.zh.md) | 2D Canvas 交互式网页长卷 | 否 | 2026-12-23 |
 | [`wangsu__deepseek-v4.1-flash-1214`](./wangsu__deepseek-v4.1-flash-1214) | wangsu | deepseek-v4.1-flash-1214 | [鹈鹕千里 · 五千年骑行志](./wangsu__deepseek-v4.1-flash-1214/README.zh.md) | 交互式叙事长卷（Canvas） | 否 | 2026-12-23 |
+| [`volcengine__coze-2-2-turbo-261215`](./volcengine__coze-2-2-turbo-261215) | volcengine | coze-2-2-turbo-261215 | [鹈鹕追风 · Pelican Coast](./volcengine__coze-2-2-turbo-261215/README.zh.md) | 交互式 3D 骑行小游戏 | 否 | 2026-12-24 |
 
 ## 每个作品的约定结构
 
