@@ -55,12 +55,13 @@
 本仓库收录的是「模型在不给参照的情况下从零做出来的东西」。
 一旦模型读到了仓库里别人的作品，这个前提就不成立了。
 
-完整约束见 **[AGENTS.md](./AGENTS.md)**，四条要求：
+完整约束见 **[AGENTS.md](./AGENTS.md)**，五条要求：
 
 1. **隔离生成** —— 在仓库外的空目录开工，做完才归档（这是唯一有物理保证的一条）
 2. **禁止参照** —— 即使看到了，也不得复用源码 / 结构 / 美术 / 文案
 3. **如实填 `provenance`** —— `generatedIn`、`readExistingWorks`、`dependencies`
 4. **过门禁** —— `node tools/check-archive.mjs` 必须退出码 0
+5. **会话审计** —— `wish-work.sh archive` 自动扫描会话日志，发现读取旧作即阻断
 
 ### 工作区生命周期（避免临时目录无限增长）
 
@@ -69,7 +70,7 @@
 ```bash
 ./tools/wish-work.sh new magic deepseek-v4.1-flash   # 建隔离工作区
 ./tools/wish-work.sh list                            # 看有哪些、归档没归档
-./tools/wish-work.sh archive <工作区名> <归档目录名>    # 复制 + 门禁校验 + 记录时间
+./tools/wish-work.sh archive <工作区名> <归档目录名>    # 会话审计 + 复制 + 门禁校验 + 记录时间
 ./tools/wish-work.sh close <工作区名>                 # 证明一致后删除工作区
 ./tools/wish-work.sh gc [--apply]                    # 批量回收（默认演练）
 ```
