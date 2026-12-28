@@ -1,0 +1,595 @@
+{
+  "startedAt": "2026-12-22T07:57:37.482Z",
+  "port": 37279,
+  "checks": [
+    {
+      "id": "AC1-game-object",
+      "pass": true,
+      "details": {
+        "game": true,
+        "started": false,
+        "paused": false,
+        "player": {
+          "x": 0,
+          "y": 0,
+          "z": -10,
+          "yaw": 0,
+          "inVehicle": true
+        },
+        "vehicle": {
+          "speed": 0,
+          "x": 0,
+          "y": 0,
+          "z": -10,
+          "yaw": 0,
+          "type": "CYBER-BIKE MK.IV"
+        },
+        "mission": null,
+        "drones": [],
+        "projectiles": 0,
+        "credits": 0,
+        "wanted": 0,
+        "hp": 100,
+        "hudVisible": false,
+        "startHidden": false,
+        "canvasCount": 2
+      }
+    },
+    {
+      "id": "AC1-start-button",
+      "pass": true,
+      "details": {
+        "game": true,
+        "started": true,
+        "paused": false,
+        "player": {
+          "x": 0,
+          "y": 0,
+          "z": -10,
+          "yaw": 0,
+          "inVehicle": true
+        },
+        "vehicle": {
+          "speed": 0,
+          "x": 0,
+          "y": 0,
+          "z": -10,
+          "yaw": 0,
+          "type": "CYBER-BIKE MK.IV"
+        },
+        "mission": null,
+        "drones": [],
+        "projectiles": 0,
+        "credits": 0,
+        "wanted": 0,
+        "hp": 100,
+        "hudVisible": true,
+        "startHidden": true,
+        "canvasCount": 2
+      }
+    },
+    {
+      "id": "AC2-keyboard-drive",
+      "pass": true,
+      "details": {
+        "distance": 97.18013023982554,
+        "before": {
+          "speed": 0,
+          "x": 0,
+          "y": 0,
+          "z": -10,
+          "yaw": 0,
+          "type": "CYBER-BIKE MK.IV"
+        },
+        "after": {
+          "speed": 45.25483399593904,
+          "x": 31.50762601332775,
+          "y": 10.849319999999995,
+          "z": 81.93066526700287,
+          "yaw": 0.875,
+          "type": "CYBER-BIKE MK.IV"
+        }
+      }
+    },
+    {
+      "id": "AC2-dismount",
+      "pass": true,
+      "details": {
+        "x": 40.55588035855024,
+        "y": 6.301239999999991,
+        "z": 85.85383960500828,
+        "yaw": 0.875,
+        "inVehicle": false
+      }
+    },
+    {
+      "id": "AC2-jump",
+      "pass": true,
+      "details": {
+        "x": 40.55588035855024,
+        "y": 8.20623999999999,
+        "z": 85.85383960500828,
+        "yaw": 0.875,
+        "inVehicle": false
+      }
+    },
+    {
+      "id": "AC2-remount",
+      "pass": true,
+      "details": {
+        "x": 37.36243753255781,
+        "y": 1.367679999999987,
+        "z": 86.31376556462651,
+        "yaw": 0.875,
+        "inVehicle": true
+      }
+    },
+    {
+      "id": "AC3-takedown-started",
+      "pass": true,
+      "details": {
+        "type": "takedown",
+        "progress": 0,
+        "goal": 3
+      }
+    },
+    {
+      "id": "AC3-projectiles-hit",
+      "pass": true,
+      "details": {
+        "attempts": 6,
+        "hitCount": 6,
+        "killCount": 3
+      }
+    },
+    {
+      "id": "AC3-takedown-progress-and-reward",
+      "pass": true,
+      "details": {
+        "missionNow": null,
+        "savedMission": {
+          "type": "takedown",
+          "progress": 3,
+          "goal": 3,
+          "reward": 3000
+        },
+        "creditsBefore": 620,
+        "creditsAfter": 4820,
+        "banners": [
+          "任务完成！获得奖励 ¥ 3000"
+        ],
+        "drones": 0
+      }
+    },
+    {
+      "id": "AC1-no-pageerror",
+      "pass": true,
+      "details": {
+        "pageErrors": [],
+        "consoleErrors": [],
+        "failedRequests": []
+      }
+    }
+  ],
+  "states": [
+    {
+      "label": "loaded",
+      "game": true,
+      "started": false,
+      "paused": false,
+      "player": {
+        "x": 0,
+        "y": 0,
+        "z": -10,
+        "yaw": 0,
+        "inVehicle": true
+      },
+      "vehicle": {
+        "speed": 0,
+        "x": 0,
+        "y": 0,
+        "z": -10,
+        "yaw": 0,
+        "type": "CYBER-BIKE MK.IV"
+      },
+      "mission": null,
+      "drones": [],
+      "projectiles": 0,
+      "credits": 0,
+      "wanted": 0,
+      "hp": 100,
+      "hudVisible": false,
+      "startHidden": false,
+      "canvasCount": 2
+    },
+    {
+      "label": "after-start-click",
+      "game": true,
+      "started": true,
+      "paused": false,
+      "player": {
+        "x": 0,
+        "y": 0,
+        "z": -10,
+        "yaw": 0,
+        "inVehicle": true
+      },
+      "vehicle": {
+        "speed": 0,
+        "x": 0,
+        "y": 0,
+        "z": -10,
+        "yaw": 0,
+        "type": "CYBER-BIKE MK.IV"
+      },
+      "mission": null,
+      "drones": [],
+      "projectiles": 0,
+      "credits": 0,
+      "wanted": 0,
+      "hp": 100,
+      "hudVisible": true,
+      "startHidden": true,
+      "canvasCount": 2
+    },
+    {
+      "label": "before-drive",
+      "game": true,
+      "started": true,
+      "paused": false,
+      "player": {
+        "x": 0,
+        "y": 0,
+        "z": -10,
+        "yaw": 0,
+        "inVehicle": true
+      },
+      "vehicle": {
+        "speed": 0,
+        "x": 0,
+        "y": 0,
+        "z": -10,
+        "yaw": 0,
+        "type": "CYBER-BIKE MK.IV"
+      },
+      "mission": null,
+      "drones": [],
+      "projectiles": 0,
+      "credits": 0,
+      "wanted": 0,
+      "hp": 100,
+      "hudVisible": true,
+      "startHidden": true,
+      "canvasCount": 2
+    },
+    {
+      "label": "after-real-keyboard-drive",
+      "game": true,
+      "started": true,
+      "paused": false,
+      "player": {
+        "x": 31.50762601332775,
+        "y": 10.849319999999995,
+        "z": 81.93066526700287,
+        "yaw": 0.875,
+        "inVehicle": true
+      },
+      "vehicle": {
+        "speed": 45.25483399593904,
+        "x": 31.50762601332775,
+        "y": 10.849319999999995,
+        "z": 81.93066526700287,
+        "yaw": 0.875,
+        "type": "CYBER-BIKE MK.IV"
+      },
+      "mission": null,
+      "drones": [],
+      "projectiles": 0,
+      "credits": 503,
+      "wanted": 0,
+      "hp": 100,
+      "hudVisible": true,
+      "startHidden": true,
+      "canvasCount": 2
+    },
+    {
+      "label": "after-F-dismount",
+      "game": true,
+      "started": true,
+      "paused": false,
+      "player": {
+        "x": 40.55588035855024,
+        "y": 6.301239999999991,
+        "z": 85.85383960500828,
+        "yaw": 0.875,
+        "inVehicle": false
+      },
+      "vehicle": null,
+      "mission": null,
+      "drones": [],
+      "projectiles": 0,
+      "credits": 575,
+      "wanted": 0,
+      "hp": 100,
+      "hudVisible": true,
+      "startHidden": true,
+      "canvasCount": 2
+    },
+    {
+      "label": "after-space-jump",
+      "game": true,
+      "started": true,
+      "paused": false,
+      "player": {
+        "x": 40.55588035855024,
+        "y": 8.20623999999999,
+        "z": 85.85383960500828,
+        "yaw": 0.875,
+        "inVehicle": false
+      },
+      "vehicle": null,
+      "mission": null,
+      "drones": [],
+      "projectiles": 0,
+      "credits": 575,
+      "wanted": 0,
+      "hp": 100,
+      "hudVisible": true,
+      "startHidden": true,
+      "canvasCount": 2
+    },
+    {
+      "label": "after-F-remount",
+      "game": true,
+      "started": true,
+      "paused": false,
+      "player": {
+        "x": 37.36243753255781,
+        "y": 1.367679999999987,
+        "z": 86.31376556462651,
+        "yaw": 0.875,
+        "inVehicle": true
+      },
+      "vehicle": {
+        "speed": -6.001931390203242,
+        "x": 37.36243753255781,
+        "y": 1.367679999999987,
+        "z": 86.31376556462651,
+        "yaw": 0.875,
+        "type": "CYBER-BIKE MK.IV"
+      },
+      "mission": null,
+      "drones": [],
+      "projectiles": 0,
+      "credits": 620,
+      "wanted": 0,
+      "hp": 100,
+      "hudVisible": true,
+      "startHidden": true,
+      "canvasCount": 2
+    },
+    {
+      "label": "after-M-M-M",
+      "game": true,
+      "started": true,
+      "paused": false,
+      "player": {
+        "x": 35.28784507764323,
+        "y": 0,
+        "z": 84.581215889337,
+        "yaw": 0.875,
+        "inVehicle": true
+      },
+      "vehicle": {
+        "speed": -2.1220031931145575,
+        "x": 35.28784507764323,
+        "y": 0,
+        "z": 84.581215889337,
+        "yaw": 0.875,
+        "type": "CYBER-BIKE MK.IV"
+      },
+      "mission": {
+        "type": "takedown",
+        "progress": 0,
+        "goal": 3
+      },
+      "drones": [
+        {
+          "hp": 2,
+          "x": 12.331729786953224,
+          "y": 3.019011126545283,
+          "z": 72.68553791107948
+        },
+        {
+          "hp": 2,
+          "x": 12.248018952327511,
+          "y": 3.757934289461267,
+          "z": 72.84597646663089
+        },
+        {
+          "hp": 2,
+          "x": 36.479806134048005,
+          "y": 3.983895239692367,
+          "z": 58.47597186187841
+        }
+      ],
+      "projectiles": 0,
+      "credits": 620,
+      "wanted": 2,
+      "hp": 100,
+      "hudVisible": true,
+      "startHidden": true,
+      "canvasCount": 2
+    }
+  ],
+  "shots": [
+    {
+      "attempt": 1,
+      "done": false,
+      "id": 0,
+      "hpBefore": 2,
+      "progressBefore": 0,
+      "drones": 3,
+      "fireCooldown": 0,
+      "targetPresent": true,
+      "hpAfter": 1,
+      "mission": {
+        "type": "takedown",
+        "progress": 0,
+        "goal": 3
+      },
+      "savedMission": {
+        "progress": 0,
+        "goal": 3
+      },
+      "projectiles": 0,
+      "credits": 620,
+      "banners": [],
+      "hit": true,
+      "kill": false
+    },
+    {
+      "attempt": 2,
+      "done": false,
+      "id": 0,
+      "hpBefore": 1,
+      "progressBefore": 0,
+      "drones": 2,
+      "fireCooldown": -0.009999999999999995,
+      "targetPresent": false,
+      "hpAfter": null,
+      "mission": {
+        "type": "takedown",
+        "progress": 1,
+        "goal": 3
+      },
+      "savedMission": {
+        "progress": 1,
+        "goal": 3
+      },
+      "projectiles": 0,
+      "credits": 1020,
+      "banners": [],
+      "hit": true,
+      "kill": true
+    },
+    {
+      "attempt": 3,
+      "done": false,
+      "id": 1,
+      "hpBefore": 2,
+      "progressBefore": 1,
+      "drones": 2,
+      "fireCooldown": -0.009999999999999995,
+      "targetPresent": true,
+      "hpAfter": 1,
+      "mission": {
+        "type": "takedown",
+        "progress": 1,
+        "goal": 3
+      },
+      "savedMission": {
+        "progress": 1,
+        "goal": 3
+      },
+      "projectiles": 0,
+      "credits": 1020,
+      "banners": [],
+      "hit": true,
+      "kill": false
+    },
+    {
+      "attempt": 4,
+      "done": false,
+      "id": 1,
+      "hpBefore": 1,
+      "progressBefore": 1,
+      "drones": 1,
+      "fireCooldown": -0.009999999999999995,
+      "targetPresent": false,
+      "hpAfter": null,
+      "mission": {
+        "type": "takedown",
+        "progress": 2,
+        "goal": 3
+      },
+      "savedMission": {
+        "progress": 2,
+        "goal": 3
+      },
+      "projectiles": 0,
+      "credits": 1420,
+      "banners": [],
+      "hit": true,
+      "kill": true
+    },
+    {
+      "attempt": 5,
+      "done": false,
+      "id": 2,
+      "hpBefore": 2,
+      "progressBefore": 2,
+      "drones": 1,
+      "fireCooldown": -0.009999999999999995,
+      "targetPresent": true,
+      "hpAfter": 1,
+      "mission": {
+        "type": "takedown",
+        "progress": 2,
+        "goal": 3
+      },
+      "savedMission": {
+        "progress": 2,
+        "goal": 3
+      },
+      "projectiles": 0,
+      "credits": 1420,
+      "banners": [],
+      "hit": true,
+      "kill": false
+    },
+    {
+      "attempt": 6,
+      "done": false,
+      "id": 2,
+      "hpBefore": 1,
+      "progressBefore": 2,
+      "drones": 0,
+      "fireCooldown": -0.009999999999999995,
+      "targetPresent": false,
+      "hpAfter": null,
+      "mission": null,
+      "savedMission": {
+        "progress": 3,
+        "goal": 3
+      },
+      "projectiles": 0,
+      "credits": 4820,
+      "banners": [
+        "任务完成！获得奖励 ¥ 3000"
+      ],
+      "hit": true,
+      "kill": true
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "httpStatus": 200,
+  "finalCombat": {
+    "missionNow": null,
+    "savedMission": {
+      "type": "takedown",
+      "progress": 3,
+      "goal": 3,
+      "reward": 3000
+    },
+    "creditsBefore": 620,
+    "creditsAfter": 4820,
+    "banners": [
+      "任务完成！获得奖励 ¥ 3000"
+    ],
+    "drones": 0
+  },
+  "endedAt": "2026-12-22T07:57:56.818Z"
+}

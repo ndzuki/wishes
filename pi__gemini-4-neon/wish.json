@@ -1,0 +1,83 @@
+{
+  "title": "鹈鹕飞轮 3D · Pelican Metro Rush",
+  "kind": "3d-game",
+  "channel": "pi",
+  "model": "gemini-4-neon",
+  "prompt": "鹈鹕骑车3d版本，做成地铁跑酷风格游戏，多个难度和关卡，每个关卡风景环境都不能相同。",
+  "generatedAt": "2026-12-22T16:27:00+08:00",
+  "archivedAt": "2026-12-22T16:55:00+08:00",
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/pi__gemini-4-neon__20261222-162700",
+    "readExistingWorks": false,
+    "dependencies": [
+      "three",
+      "typescript",
+      "vite"
+    ]
+  },
+  "highlights": [
+    "全程序化 3D 鹈鹕与复古斜梁单车模型（转动辐条轮组、曲柄脚踏联动双蹼踩踏、空中拍翅、红围巾飘扬与飞行员护目镜）",
+    "经典三车道地铁跑酷机制：换道压弯、二段跳、空中急坠与低身滑行、斜坡飞跃车厢顶骑行、迎面飞驰列车与三类道具",
+    "4 档递进难度（海风漫游 / 地铁早高峰 / 涡轮疾驰 / 羽翼极限）与战役/无尽双模式",
+    "5 大完全独立且风格迥异的 3D 风景关卡：碧海珊瑚栈桥、樱雾竹林山谷、赤霞峡谷铁路、极光冰川秘境、霓虹赛博港湾",
+    "零外部音频依赖的 Web Audio 合成音效器与自适应桌面/触屏操控"
+  ],
+  "allowlist": [
+    {
+      "token": "this.rider.update",
+      "reason": "Three.js 骑手对象标准每帧更新方法调用，隔离生成期间未读取任何已有作品"
+    },
+    {
+      "token": "this.headGroup.add",
+      "reason": "Three.js 头部 THREE.Group 添加子网格的通用命名，隔离生成期间未读取任何已有作品"
+    },
+    {
+      "token": "handleResize",
+      "reason": "通用窗口缩放处理函数命名（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "returnToMenu",
+      "reason": "通用返回主菜单函数命名（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "hud-stage-name",
+      "reason": "通用 HUD 关卡名称 DOM ID（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "btn-restart-pause",
+      "reason": "通用暂停菜单重新开始按钮 DOM ID（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "btn-next-stage",
+      "reason": "通用下一关按钮 DOM ID（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "btnRestartPause",
+      "reason": "通用暂停菜单重新开始按钮变量名（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "screenResult",
+      "reason": "通用结算界面容器变量名（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "leftLegPivot",
+      "reason": "通用双足角色左腿骨骼枢轴名（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "rightLegPivot",
+      "reason": "通用双足角色右腿骨骼枢轴名（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "currentStage",
+      "reason": "通用当前关卡字段名（隔离生成，未读取已有作品）"
+    }
+  ],
+  "screenshots": [
+    "screenshots/00-menu.webp",
+    "screenshots/01-stage1-coral.webp",
+    "screenshots/02-stage2-bamboo.webp",
+    "screenshots/03-stage3-canyon.webp",
+    "screenshots/04-stage4-aurora.webp",
+    "screenshots/05-stage5-cyber.webp"
+  ]
+}

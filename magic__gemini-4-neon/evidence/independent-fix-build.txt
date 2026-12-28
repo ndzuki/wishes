@@ -1,0 +1,13 @@
+
+> neon-beak-cyber-drift@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 19 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   6.65 kB │ gzip:   2.64 kB
+dist/assets/index-CLb277N4.css   10.25 kB │ gzip:   2.71 kB
+dist/assets/index-DGq4z0jD.js   537.04 kB │ gzip: 138.04 kB
+✓ built in 638ms

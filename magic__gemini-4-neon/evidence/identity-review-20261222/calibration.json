@@ -1,0 +1,130 @@
+{
+  "knownGood": 3,
+  "knownFake": 5,
+  "falsePositive": 0,
+  "falseNegative": 0,
+  "mutations": [
+    {
+      "mutation": "delete-one-assistant",
+      "detected": true,
+      "issues": [
+        "assistantCount: expected 27, actual 26",
+        "responseIdCount: expected 27, actual 26",
+        "distinctResponseIds: expected 27, actual 26"
+      ]
+    },
+    {
+      "mutation": "duplicate-one-assistant",
+      "detected": true,
+      "issues": [
+        "assistantCount: expected 27, actual 28",
+        "responseIdCount: expected 27, actual 28",
+        "duplicate responseIds"
+      ]
+    },
+    {
+      "mutation": "stale-source-frozen-155",
+      "detected": true,
+      "issues": [
+        "assistantCount: expected 27, actual 18",
+        "responseIdCount: expected 27, actual 18",
+        "distinctResponseIds: expected 27, actual 18",
+        "replayBlocks: expected 65, actual 47",
+        "blocksWithThoughtSignature: expected 24, actual 17"
+      ]
+    },
+    {
+      "mutation": "wrong-key-prefix",
+      "detected": true,
+      "issues": [
+        "fingerprint mismatch"
+      ]
+    }
+  ],
+  "mutationDetected": 4,
+  "mutationTotal": 4,
+  "goodCases": [
+    {
+      "name": "real-full-session",
+      "route": [
+        true,
+        []
+      ],
+      "counts": [
+        true,
+        []
+      ]
+    },
+    {
+      "name": "synthetic-clean",
+      "route": [
+        true,
+        []
+      ],
+      "counts": [
+        true,
+        []
+      ]
+    },
+    {
+      "name": "explicit-official-baseurl",
+      "route": [
+        true,
+        []
+      ],
+      "counts": [
+        true,
+        []
+      ]
+    }
+  ],
+  "badCases": [
+    {
+      "name": "baseurl-pivox-override",
+      "route": [
+        false,
+        [
+          "google baseURL override=https://www.pivoxapi.com/v1"
+        ]
+      ]
+    },
+    {
+      "name": "one-message-pi",
+      "route": [
+        false,
+        [
+          "providers={'google': 26, 'pi': 1}",
+          "models={'gemini-4-neon': 26, 'gemini-4-carbon': 1}"
+        ]
+      ]
+    },
+    {
+      "name": "one-message-openai-api",
+      "route": [
+        false,
+        [
+          "apis={'google-generative-ai': 26, 'openai-completions': 1}"
+        ]
+      ]
+    },
+    {
+      "name": "missing-google-key",
+      "route": [
+        false,
+        [
+          "GOOGLE_API_KEY missing from credentials"
+        ]
+      ]
+    },
+    {
+      "name": "one-message-wrong-model",
+      "route": [
+        false,
+        [
+          "models={'gemini-4-neon': 26, 'gemini-4-carbon': 1}"
+        ]
+      ]
+    }
+  ],
+  "notes": "Fixture-based adversarial calibration, not a statistical FP/FN rate. Good cases include the real full session; bad cases include a pivox baseURL override and one-message provider/api/model mutations; stale-source mutation uses the author's 155-line snapshot vs the full 221-line session."
+}

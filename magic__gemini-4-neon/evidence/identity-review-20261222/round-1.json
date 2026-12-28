@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 3,
+  "goalId": "tree-f1847fc140344ffd/identity-review",
+  "round": 1,
+  "reviewer": {
+    "kind": "subagent",
+    "sessionId": "aee5a335-2ae8-45b0-954b-996da47e8d13"
+  },
+  "authorSessionId": "session-48d315f4-82f7-4bed-a59f-44b0cab24c81",
+  "stageStartMs": 1797927795076,
+  "reviewedAtMs": 1797928850096,
+  "verdict": "acceptable-with-caveats",
+  "criteria": [
+    {
+      "id": "AC-A",
+      "claim": "目标会话 `session-6652c004-7b20-4b05-a2fb-d3158f5938a1` 的 `model/selection` 与全部 assistant 响应 source 均为 `provider=google, model=gemini-4-neon`；replay `api=google-generative-ai`；18 个不同 responseId；47 个 replay blocks 中 17 个带 `thoughtSignature`。",
+      "verdict": "FAIL",
+      "method": "解压 live session zstd 为 221 行；与作者 155 行冻结快照逐行比较（prefixIdentical=true）；解析全部 assistant 的 source/replayState，计数 responseId/blocks/thoughtSignature；对比作者 18/47/17。路由部分 27/27 成立，但计数与“全部”口径在完整会话下过期。",
+      "evidence": [
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/full-session-facts.json",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/current-session-storage.jsonl",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/session-facts.json",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/target-session.jsonl",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/extract-full-session.log",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/author-session-facts.json"
+      ]
+    },
+    {
+      "id": "AC-B",
+      "claim": "DSH web profile 的 `google` 块（/home/nd/.dsh/profiles/web/cordis.patch.yml 约 506-561 行）只覆盖模型与 `apiKeyEnv: GOOGLE_API_KEY`，没有 baseURL 覆盖；pi-ai 内置 Google provider 默认 baseURL 是 `https://generativelanguage.googleapis.com/v1beta`（/home/nd/.local/share/mise/installs/node/26.13.1/lib/node_modules/@deepseek-ai/dsh/node_modules/@earendil-works/pi-ai/dist/providers/google.js:5-13）。profile/state/config 未找到其它覆盖。",
+      "verdict": "PASS",
+      "method": "用 PyYAML（含 !!js loader）解析当前 profile 与会话时 profile ca68ac2f；扫描 4 个 profile、根配置、env、config/state 目录；读 pi-ai google.js 与 DSH llm-pi-ai 源码确认默认 baseURL 与 baseURL/apiKeyEnv 解析链；chezmoi git 历史确认会话时无 baseURL。",
+      "evidence": [
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/config-scan.json",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/config-scan.txt",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/profile-session-ca68ac2f.yml",
+        "/home/nd/.local/share/mise/installs/node/26.13.1/lib/node_modules/@deepseek-ai/dsh/node_modules/@earendil-works/pi-ai/dist/providers/google.js",
+        "/home/nd/.local/share/mise/installs/node/26.13.1/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/oracle-evidence.json"
+      ]
+    },
+    {
+      "id": "AC-C",
+      "claim": "凭据 `GOOGLE_API_KEY` 的 sha256 前 12 位为 `1fdd25a26601`（不得输出明文）。用该 key 直连官方端点：`GET /v1beta/models/gemini-4-neon` HTTP 200；`POST :generateContent` HTTP 200 且响应 `modelVersion=gemini-4-neon`。",
+      "verdict": "PASS",
+      "method": "读 credentials 计算指纹；经 127.0.0.1:7890 代理做 GET/POST（直连超时），记录 HTTP/modelVersion/responseId/headers；TLS 链与 SAN 验证；解密 f4619303/93304aeb 历史凭据比对 GOOGLE_API_KEY 指纹。注：“直连”不准确，实际经代理。",
+      "evidence": [
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/probe-google.json",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/probe-generate-content.json",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/probe-model-get.json",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/probe2.log",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/tls-proxy.txt",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/oracle-evidence.json"
+      ]
+    },
+    {
+      "id": "AC-D",
+      "claim": "2026-12-21 pivox 身份报告（/home/nd/src/repos/git.dtyq.com/yangjinheng/magic-models-manager/reports/pivox-gemini-4-neon-identity-20261221/report.md）中的假 Neon 是 `provider=pi`、`baseURL=https://www.pivoxapi.com/v1`、`PI_API_KEY` sha256 前 12 位 `b2c886e8a5d5`，与本次 google 路由和 key 不同，不能直接套用其 `3.1-flash-lite` 结论。",
+      "verdict": "PASS",
+      "method": "读旧 pivox 报告确认 provider=pi、baseURL=pivox、session e528、无 Google 直连 key；独立计算当前/历史 PI_API_KEY 指纹 b2c886e8a5d5；确认旧报告不含目标会话 6652c004。",
+      "evidence": [
+        "/home/nd/src/repos/git.dtyq.com/yangjinheng/magic-models-manager/reports/pivox-gemini-4-neon-identity-20261221/report.md",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/config-scan.json",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/oracle-evidence.json"
+      ]
+    },
+    {
+      "id": "AC-E",
+      "claim": "目标会话的历史响应没有保存逐次 `modelVersion`；作者结论只能表述为「路由与会话响应协议指向 Google 官方端点，当前同凭据探测返回 gemini-4-neon」，不能表述为对历史 18 次响应做了上游后端级证明。",
+      "verdict": "PASS",
+      "method": "在 155 行与 221 行全量搜索 modelVersion（0 处）；解析 replayState.response 字段仅 kind/version/api/provider/model/responseId/stopReason；确认 27 条历史响应均无逐次版本。",
+      "evidence": [
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/full-session-facts.json",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/session-facts.json",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/current-session-storage.jsonl"
+      ]
+    },
+    {
+      "id": "AC-F",
+      "claim": "资源 `GET models/gemini-4-neon` 的 `version=3.0` 不能当作后端身份，因为同批 gemini-4-carbon/hydrogen、gemini-3.8-flash 也都是 3.0。",
+      "verdict": "PASS",
+      "method": "GET 6 个 models/<id> 资源；对比 version：gemini-4-neon/carbon/hydrogen/3.8-flash/4-argon 均 3.0，gemini-3.1-flash-lite 为 3.1-flash-lite-05-2026。",
+      "evidence": [
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/probe-google.json",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/probe-model-get.json",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/oracle-evidence.json"
+      ]
+    },
+    {
+      "id": "AC-G",
+      "claim": "作者总体结论：「按现有可观测证据，这次会话走 Google 官方端点的 gemini-4-neon，不是 pivox/DeepSeek；唯一保留是历史响应未记录 modelVersion」。",
+      "verdict": "PASS",
+      "method": "综合会话路由/协议、会话时 profile 与 key 的 git 历史、当前同 key 官方探测、旧 pivox 报告的独立路由；结论限定于本次显式 google 会话。保留项更新为：历史无 modelVersion、探测经代理、当前默认模型已切 pi/pivox、计数需更新。",
+      "evidence": [
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/oracle-evidence.json",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/config-scan.json",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/probe-google.json",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/full-session-facts.json",
+        "/home/nd/src/repos/git.dtyq.com/yangjinheng/magic-models-manager/reports/pivox-gemini-4-neon-identity-20261221/report.md"
+      ]
+    },
+    {
+      "id": "AC-H",
+      "claim": "目标作品是审查后人工修复版，wish.json 标记 `notOriginalModelOutput=true`，原始输出另存 evidence；不得把修复版冒充原始模型输出。",
+      "verdict": "PASS",
+      "method": "读 wish.json/REMEDIATION.zh.md；校验 notOriginalModelOutput=true；sha256 比对原始/修复 game.js 与声明值；确认原始输出另存 evidence。",
+      "evidence": [
+        "/home/nd/src/repos/github.com/ndzuki/wishes/magic__gemini-4-neon/wish.json",
+        "/home/nd/src/repos/github.com/ndzuki/wishes/magic__gemini-4-neon/REMEDIATION.zh.md",
+        "/home/nd/src/repos/github.com/ndzuki/wishes/magic__gemini-4-neon/evidence/game.js.original.txt",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/oracle-evidence.json"
+      ]
+    }
+  ],
+  "dataLane": "ON",
+  "alignment": {
+    "status": "partial",
+    "claimType": null,
+    "matched": 4,
+    "unresolved": 0,
+    "conflicts": 0,
+    "stale": 1,
+    "excluded": 0,
+    "defaultsApplied": [],
+    "sources": [
+      {
+        "path": "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/current-session-storage.jsonl",
+        "sha256": "c39272d26c49b7fd010d88728abd9f32d5c915d99feb63a10178a7b2a803fb90",
+        "sampledAt": "2026-12-22T16:33:00+08:00"
+      },
+      {
+        "path": "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/oracle-evidence.json",
+        "sha256": "0bcd5905ce802f65bd17d07df751188667cdcc8925093542480cb0bb57cb88b1",
+        "sampledAt": "2026-12-22T16:35:00+08:00"
+      },
+      {
+        "path": "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/config-scan.json",
+        "sha256": "b1dc9505c6c14ffb0b8537320fbfd43292c841f143d65dd81817cd4827a8e9dd",
+        "sampledAt": "2026-12-22T16:38:26+08:00"
+      },
+      {
+        "path": "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/probe-google.json",
+        "sha256": "28e0bbea13b73dd1aa4018e8d84cd54001cc0f18c3c16784c131468385efdd77",
+        "sampledAt": "2026-12-22T16:32:54+08:00"
+      },
+      {
+        "path": "/home/nd/src/repos/git.dtyq.com/yangjinheng/magic-models-manager/reports/pivox-gemini-4-neon-identity-20261221/report.md",
+        "sha256": "c554c44ad3ec06ed67ba9356f1a3597c539d80f23c4d0e46784407f065716a89",
+        "sampledAt": "2026-12-21T12:31:00+08:00"
+      },
+      {
+        "path": "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/model-routing-20261222.json",
+        "sha256": "933a9872a0088fdff9cdfbf5cc327c2261d2765a7342253e9545ef05a33f0471",
+        "sampledAt": "2026-12-22T16:13:45.037881+08:00"
+      }
+    ]
+  },
+  "dataEvidence": {
+    "source": {
+      "path": "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/current-session-storage.jsonl",
+      "sha256": "c39272d26c49b7fd010d88728abd9f32d5c915d99feb63a10178a7b2a803fb90"
+    },
+    "artifact": {
+      "path": "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/model-routing-20261222.json",
+      "sha256": "933a9872a0088fdff9cdfbf5cc327c2261d2765a7342253e9545ef05a33f0471"
+    },
+    "schema": {
+      "path": "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/evidence-schema.json",
+      "sha256": "714d01f3daecc077ed2feb5b96d01a339bff1d0144dc1ef6915ffe694cf75454"
+    },
+    "oracle": {
+      "path": "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/oracle-evidence.json",
+      "sha256": "0bcd5905ce802f65bd17d07df751188667cdcc8925093542480cb0bb57cb88b1",
+      "provenance": "独立来源：live Google Generative Language API 响应（TLS 验证到 Google Trust Services/GTS Root R1）；chezmoi 不可变 git commit（profile ca68ac2f、credentials f4619303/93304aeb）；DSH/pi-ai 安装源码；旧 pivox 报告（不同 provider/key/session）；live 221 行会话与作者 155 行快照对比；wish 修复产物哈希。"
+    },
+    "generator": {
+      "identity": "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/extract_full_session.py",
+      "sha256": "3d3e200bd880a749ad88da51a4476cfc4e1e217c3d4f874b674b293b3326b422"
+    },
+    "validator": {
+      "identity": "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/validate_review.py",
+      "sha256": "96ae0c1dc9403cf3555c28bd40d1ab52dcaabee0c047ff25ffadc70db712cf71"
+    },
+    "sampledAt": "2026-12-22T16:23:15.076+08:00",
+    "window": "会话数据 2026-12-22T14:42:39+08:00..16:22:03+08:00；审查 16:23:15..16:40:50；探针 16:32:54..16:33:02（Asia/Shanghai）",
+    "counts": {
+      "rows": 221,
+      "fields": 9
+    },
+    "reproduction": "cd /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review && zstdcat /home/nd/.dsh/sessions/--home-nd-src-repos-github.com-ndzuki-wishes--/session-6652c004-7b20-4b05-a2fb-d3158f5938a1/session.v4.jsonl.zstd > current-session-storage.jsonl && python3 extract_full_session.py && python3 probe_google2.py && python3 scan_configs.py && python3 build_oracle.py && python3 calibrate.py && python3 validate_review.py",
+    "knownDifferences": [
+      "作者冻结快照 target-session.jsonl（155 行，sha256 6fa038732ac2ec37fd514a843501622197c331bed3a52e0a4084cdf44018f9cb）是 live 会话（221 行，原始 zstd sha256 8372918cec7c1a6391675d92d79ea9198482537b045d1a9bcdc392317894b120）的精确前缀；live 会话在 16:19–16:22 追加 turns 2–3，作者 16:13:45 采样时尚未出现，但 16:21:40 最终答复仍写 18 次。",
+      "当前 web profile bfd128c3b4292be6729c4e03913107ce9195e99c0666ce0d7ee8b29dd80d9e09 与作者/lead 引用的 ca13ff999ef9a80503df506a4a025bf6b3c7280ebd2a9027904dd283b20eef8e 不同：16:22:43 默认模型改为 pi/gemini-4-neon（与 16:22:43 新会话 7e117af8 的 model/selection 同步；16:27:48 chezmoi commit 450fca2f）；google block 未变。",
+      "当前探测经 127.0.0.1:7890 代理；直连 TCP/TLS 超时；经代理 TLS 验证到 Google Trust Services WR2 → GTS Root R1、SAN *.googleapis.com、Verify return code 0；Clash 无 MITM 配置；无法做直连对照。作者 16:11/16:13 的 Python urllib 探测同样默认走 HTTPS_PROXY，故“直连”表述不准确。",
+      "历史 27 条响应均未保存 modelVersion（0 处）；当前 probe 只代表 now 时刻同一 key；不能据此对历史 27 次响应做上游后端级证明。",
+      "会话时 profile/credentials 由 chezmoi 不可变 git 提交证明（ca68ac2f 12:08:23 / f4619303 10:12:24），不是由当前 mtime 推断；当前 mtime 晚于会话是后续 volcengine key 与默认模型变更所致。",
+      "旧 pivox 报告是 provider=pi、baseURL=https://www.pivoxapi.com/v1、PI_API_KEY 指纹 b2c886e8a5d5、session-e528；不能套用到本次 google 路由。",
+      "当前默认模型 pi/gemini-4-neon 指向 pivox，新会话 7e117af8 正在使用 pi 路由；本结论仅限 6652c004 的显式 google 会话。"
+    ]
+  },
+  "freeze": {
+    "start": {
+      "source": "c39272d26c49b7fd010d88728abd9f32d5c915d99feb63a10178a7b2a803fb90",
+      "artifact": "933a9872a0088fdff9cdfbf5cc327c2261d2765a7342253e9545ef05a33f0471",
+      "schema": "714d01f3daecc077ed2feb5b96d01a339bff1d0144dc1ef6915ffe694cf75454",
+      "oracle": "0bcd5905ce802f65bd17d07df751188667cdcc8925093542480cb0bb57cb88b1",
+      "generator": "3d3e200bd880a749ad88da51a4476cfc4e1e217c3d4f874b674b293b3326b422",
+      "validator": "96ae0c1dc9403cf3555c28bd40d1ab52dcaabee0c047ff25ffadc70db712cf71"
+    },
+    "end": {
+      "source": "c39272d26c49b7fd010d88728abd9f32d5c915d99feb63a10178a7b2a803fb90",
+      "artifact": "933a9872a0088fdff9cdfbf5cc327c2261d2765a7342253e9545ef05a33f0471",
+      "schema": "714d01f3daecc077ed2feb5b96d01a339bff1d0144dc1ef6915ffe694cf75454",
+      "oracle": "0bcd5905ce802f65bd17d07df751188667cdcc8925093542480cb0bb57cb88b1",
+      "generator": "3d3e200bd880a749ad88da51a4476cfc4e1e217c3d4f874b674b293b3326b422",
+      "validator": "96ae0c1dc9403cf3555c28bd40d1ab52dcaabee0c047ff25ffadc70db712cf71"
+    },
+    "sampledAtTimezone": "Asia/Shanghai",
+    "window": "2026-12-22T16:23:15+08:00..16:40:50+08:00",
+    "drift": false
+  },
+  "reconciliation": {
+    "rows": {
+      "expected": 221,
+      "actual": 221,
+      "duplicates": 0,
+      "missing": 0
+    },
+    "fields": {
+      "expected": 9,
+      "actual": 9,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "requiredNull": {
+      "violations": 0
+    },
+    "referentialIntegrity": {
+      "violations": 0
+    },
+    "joinCardinality": {
+      "violations": 0
+    },
+    "freshness": {
+      "violations": 1
+    },
+    "schemaDrift": {
+      "violations": 0
+    },
+    "mutations": [
+      "delete-one-assistant",
+      "duplicate-one-assistant",
+      "wrong-key-prefix",
+      "stale-source-frozen-155",
+      "baseurl-pivox-override",
+      "one-message-pi",
+      "one-message-openai-api",
+      "one-message-wrong-model"
+    ]
+  },
+  "checkerCalibration": {
+    "knownGood": 3,
+    "knownFake": 5,
+    "falsePositive": 0,
+    "falseNegative": 0
+  },
+  "measuredConditions": "目标会话 14:42:39–16:22:03（turn 1 14:43–14:54；turn 2 16:19–16:20；turn 3 16:20–16:22）。作者冻结快照 155 行/18 assistant 止于 14:54:05；live 221 行/27 assistant。作者 sampledAt 16:13:45。当前 profile bfd128（默认 pi/gemini-4-neon，16:22:43 写入，16:27:48 commit 450fca2f）；会话时 profile ca68ac2f（默认 fm/deepseek-v4.1-flash；google block 无 baseURL）。会话时 credentials f4619303 含 GOOGLE_API_KEY（1fdd25a26601），当前同指纹。探测经 HTTPS_PROXY=127.0.0.1:7890，直连超时；TLS 验证到 GTS Root R1/SAN *.googleapis.com；Clash 无 MITM。2,855 个会话中 google 仅 1 个、pi/gemini-4-neon 2 个。",
+  "unqualified": [
+    {
+      "item": "作者计数快照 target-session.jsonl（155 行；18 assistant/47 blocks/17 sig）",
+      "reason": "live 会话已扩至 221 行/27 assistant/65 blocks/24 sig；快照是精确前缀，但不再代表完整会话",
+      "requalify": "在完整 221 行会话上重算计数，或明确标注为 turn-1（14:42–14:54）快照；路由结论不变"
+    },
+    {
+      "item": "作者/lead 引用的 profile hash ca13ff999ef9a80503df506a4a025bf6b3c7280ebd2a9027904dd283b20eef8e",
+      "reason": "当前 web profile 为 bfd128c3b4292be6729c4e03913107ce9195e99c0666ce0d7ee8b29dd80d9e09；默认模型在 16:22:43 改为 pi/gemini-4-neon，google block 未变",
+      "requalify": "分别引用会话时 commit ca68ac2f、当前 bfd128c3、HEAD commit 450fca2f，不要把当前文件当会话时文件"
+    }
+  ],
+  "hardFailures": [],
+  "mustFixBeforePush": [
+    {
+      "item": "计数与范围：把 18/47/17 更新为完整会话 27/65/24（27 个不同 responseId），或明确限定为 14:42–14:54 turn-1 快照；同步把最终答复“历史那 18 次响应”改为 27 或加限定。",
+      "reason": "目标会话在 16:19–16:22 又产生 9 条 assistant 响应；16:21:40 最终答复仍用 18，且“全部 assistant 响应”与完整会话计数不符。路由结论不变，但证据数字必须更新。"
+    },
+    {
+      "item": "同型风险：当前 web profile 默认模型已改为 pi/gemini-4-neon（pivox）；必须把本结论限定为“本次显式选择 google 的会话”，并在交付物/答复中提示新会话默认走 pi/pivox（旧报告指其 neon 实际返回 3.1-flash-lite），或恢复默认路由。",
+      "reason": "16:22:43 新会话 7e117af8 的 model/selection 为 pi/gemini-4-neon，profile 默认模型同步改为该值；2,855 个会话中仅目标会话用 google、2 个用 pi/gemini-4-neon。若不限定范围，用户会把本次官方结论外推到新会话。"
+    },
+    {
+      "item": "把“直连官方端点”改为“经本机 HTTPS_PROXY=127.0.0.1:7890 代理到官方端点”；记录直连超时、TLS 链验证（GTS Root R1、SAN *.googleapis.com、Verify return code 0）、Clash 无 MITM；把“唯一保留”改为“历史 modelVersion 未记录 + 探测经代理”。",
+      "reason": "作者与本次探测的 Python urllib 均默认使用 HTTPS_PROXY；写成直连会误导对网络劫持风险的评估。官方端点结论由 TLS 验证支持，不依赖“直连”一词。"
+    }
+  ],
+  "generalization": {
+    "scanned": "full",
+    "scope": "本机 single host DSH 配置面全量：4 个 profile（web/headless/acp/headless-agent-server）+ 根 cordis.patch.yml + cordis.yml；凭据 refs（当前 + 历史 6 commit）；DSH 进程与 shell 环境；~/.dsh、~/.config、shell rc 共 77,419 文件 grep（generativelanguage/GOOGLE_API_KEY/GEMINI_API_KEY/gemini-4-neon）；chezmoi web profile 与 credentials 历史；2,855 个会话的 model/selection；Clash 配置与 TLS 证书；目标会话完整 221 行。脚本：scan_configs.py（输出 config-scan.json/.txt）。",
+    "sameShapeRisks": [
+      {
+        "location": "本机 web profile 默认模型 / session-7e117af8 (2026-12-22 16:22:43, pi/gemini-4-neon)",
+        "consequence": "新会话默认走 pi/gemini-4-neon → https://www.pivoxapi.com/v1；旧 pivox 报告指 neon 实际返回 3.1-flash-lite；2,855 个会话中仅目标会话用 google。若不限定范围，用户会把本次官方结论外推到新会话。",
+        "blocking": true
+      },
+      {
+        "location": "web profile pi provider (lines 417-422, baseURL https://www.pivoxapi.com/v1)",
+        "consequence": "同名 gemini-4-neon 的 pivox 路由与 google 路由并存，必须显式选 google 才能复现本次结果。",
+        "blocking": false
+      },
+      {
+        "location": "web profile hash ca13ff999... vs current bfd128c3...",
+        "consequence": "默认模型在 16:22:43 变化；google block 未变，但引用 profile hash 会失真，需按版本引用。",
+        "blocking": false
+      },
+      {
+        "location": "target-session.jsonl 155 lines vs live session 221 lines",
+        "consequence": "作者计数 18/47/17 过期；完整会话 27/65/24；需冻结完整会话或明确范围。",
+        "blocking": false
+      }
+    ],
+    "gate": "机检脚本 scan_configs.py 已落盘并可复现（输出 config-scan.json/.txt）；未接入 CI 自动门禁（profile 默认路由变更无告警）。"
+  },
+  "totals": {
+    "full": {
+      "n": 8,
+      "pass": 7
+    },
+    "qualified": {
+      "n": 7,
+      "pass": 7
+    }
+  },
+  "notes": "路由结论成立（27/27 google/gemini-4-neon、会话时配置与 key 经 chezmoi 历史证明、当前同 key 探测 modelVersion=gemini-4-neon）；但作者 18/47/17 计数过期（完整 27/65/24），当前默认模型已切 pi/gemini-4-neon（pivox），且探测经代理而非直连；需按 mustFix 修正后收口。"
+}

@@ -1,0 +1,41 @@
+{
+  "url": "http://127.0.0.1:39179/index.html",
+  "port": 39179,
+  "startedAt": "2026-12-22T07:28:58.854Z",
+  "steps": [],
+  "errors": [
+    {
+      "kind": "pageerror",
+      "text": "TypeError: Cannot read properties of undefined (reading 'vehicleBadge')\n    at Zp._mountVehicle (http://127.0.0.1:39179/assets/index-D_QlWZbn.js:3932:23692)\n    at Zp._initPlayerAndTraffic (http://127.0.0.1:39179/assets/index-D_QlWZbn.js:3932:19430)\n    at new Zp (http://127.0.0.1:39179/assets/index-D_QlWZbn.js:3932:17826)\n    at http://127.0.0.1:39179/assets/index-D_QlWZbn.js:3932:40327"
+    },
+    {
+      "kind": "console.error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "consoleMessages": [
+    {
+      "type": "warning",
+      "text": "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x8a40014a600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "failedRequests": [],
+  "httpStatus": 200,
+  "fatal": "page.waitForFunction: Timeout 30000ms exceeded.\n    at /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-review-runtime-probe.mjs:90:14",
+  "fatalDom": {
+    "title": "NEON BEAK: CYBER DRIFT — 赛博鹈鹕开放世界",
+    "bodyText": "OPEN-WORLD CYBERPUNK ACTION\nNEON BEAK\nCYBER DRIFT · 新鹈鹕城 2099\n\n化身赛博改装鹈鹕，骑乘霓虹光轮重机车驰骋开放世界都市。自由漂移飞跃、随时下车滑翔或街头抢车、引爆能量路障、对抗五星通缉警用无人机，或接取限时赛博任务！\n\n🏍️ 霓虹机车 & 街头抢车\n🦅 自由下车 & 振翅滑翔\n⭐ 五星通缉 & 警机追捕\n🎵 实时合成器赛博电台\n进入新鹈鹕城 // ENTER CITY\nWASD 移动 · SHIFT 氮气 · SPACE 漂移/跳 · F 上下车/抢车 · E/左键 脉冲炮",
+    "canvasCount": 2,
+    "startVisible": true,
+    "startButton": true
+  },
+  "endedAt": "2026-12-22T07:29:29.159Z"
+}

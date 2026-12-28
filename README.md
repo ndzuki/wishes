@@ -27,16 +27,21 @@
 | [`magic__deepseek-v4.1-flash-3`](./magic__deepseek-v4.1-flash-3) | magic | deepseek-v4.1-flash | [鹈鹕先生的环岛下午茶 · 3D 海边微缩景观](./magic__deepseek-v4.1-flash-3/README.zh.md) | 交互式 3D 微缩景观 | 否 | 2026-12-23 |
 | [`magic__deepseek-v4.1-flash-4`](./magic__deepseek-v4.1-flash-4) | magic | deepseek-v4.1-flash | [鹈鹕骑行记 · 3D 海滨黄昏](./magic__deepseek-v4.1-flash-4/README.zh.md) | 交互式 3D 场景 | 否 | 2026-12-23 |
 | [`magic__gemini-4-neon`](./magic__gemini-4-neon) | magic | gemini-4-neon | [NEON BEAK: CYBER DRIFT · 霓虹喙：赛博狂飙](./magic__gemini-4-neon/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
+| [`magic__gemini-3.8-flash`](./magic__gemini-3.8-flash) | magic | gemini-3.8-flash | [鹈鹕狂飙：暴力机车 · Pelican Road Rash](./magic__gemini-3.8-flash/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
 | [`magic__gemini-3.1-pro-preview`](./magic__gemini-3.1-pro-preview) | magic | gemini-3.1-pro-preview | [狂暴鹈鹕：公路浩劫 · Ruthless Pelican: Highway Havoc](./magic__gemini-3.1-pro-preview/README.zh.md) | 2D Canvas 网页游戏 | 否 | 2026-12-22 |
 | [`pi__gemini-4-neon`](./pi__gemini-4-neon) | pi | gemini-4-neon | [鹈鹕飞轮 3D · Pelican Metro Rush](./pi__gemini-4-neon/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
 | [`google__gemini-3.1-pro-preview`](./google__gemini-3.1-pro-preview) | google | gemini-3.1-pro-preview | [鹈鹕骑车 · Pelican Road Rash](./google__gemini-3.1-pro-preview/README.zh.md) | 2D Canvas 网页游戏 | 否 | 2026-12-22 |
 | [`google__gemini-4-neon`](./google__gemini-4-neon) | google | gemini-4-neon | [鹈鹕环岛冲刺 3D · Pelican Grand Prix 3D](./google__gemini-4-neon/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
+| [`google__gemini-4-carbon`](./google__gemini-4-carbon) | google | gemini-4-carbon | [BEAK RASH 66 · 铁喙狂飙：暴力鹈鹕公路战](./google__gemini-4-carbon/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
+| [`google__gemini-4-hydrogen`](./google__gemini-4-hydrogen) | google | gemini-4-hydrogen | [Pelican Rash · 鹈鹕公路肉搏狂飙](./google__gemini-4-hydrogen/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
 | [`dsh__gemini-4-neon`](./dsh__gemini-4-neon) | dsh | gemini-4-neon | [BEAK & BURN · 暴走鹈鹕公路狂飙](./dsh__gemini-4-neon/README.zh.md) | 2.5D Canvas 网页游戏 | 否 | 2026-12-22 |
+| [`dsh__gemini-4-hydrogen`](./dsh__gemini-4-hydrogen) | dsh | gemini-4-hydrogen | [鹈鹕暴走 3D：公路狂飙 · Pelican Road Rash 3D](./dsh__gemini-4-hydrogen/README.zh.md) | 3D 网页游戏 | 否 | 2026-12-22 |
 | [`fm__minimax-m4`](./fm__minimax-m4) | fm | minimax-m4 | [鹈鹕飙车 · 海岸公路啄踢乱斗](./fm__minimax-m4/README.zh.md) | 2D Canvas 网页游戏 | 否 | 2026-12-22 |
 | [`fk__deepseek-v4.1-flash`](./fk__deepseek-v4.1-flash) | fk | deepseek-v4.1-flash | [骑行五千年 · 鹈鹕与中华文明](./fk__deepseek-v4.1-flash/README.zh.md) | 交互式历史长卷 | 否 | 2026-12-23 |
 | [`fm__deepseek-v4.1-flash`](./fm__deepseek-v4.1-flash) | fm | deepseek-v4.1-flash | [鹈鹕骑行五千年 · 从文明曙光到今日中国](./fm__deepseek-v4.1-flash/README.zh.md) | 2D Canvas 交互式网页长卷 | 否 | 2026-12-23 |
 | [`wangsu__deepseek-v4.1-flash-1214`](./wangsu__deepseek-v4.1-flash-1214) | wangsu | deepseek-v4.1-flash-1214 | [鹈鹕千里 · 五千年骑行志](./wangsu__deepseek-v4.1-flash-1214/README.zh.md) | 交互式叙事长卷（Canvas） | 否 | 2026-12-23 |
 | [`volcengine__coze-2-2-turbo-261215`](./volcengine__coze-2-2-turbo-261215) | volcengine | coze-2-2-turbo-261215 | [鹈鹕追风 · Pelican Coast](./volcengine__coze-2-2-turbo-261215/README.zh.md) | 交互式 3D 骑行小游戏 | 否 | 2026-12-24 |
+| [`xiaosu__MaaS_Ge_4_hydrogen_20261112_ELAS`](./xiaosu__MaaS_Ge_4_hydrogen_20261112_ELAS) | xiaosu | MaaS_Ge_4_hydrogen_20261112_ELAS | [海风长堤 · 鹈鹕骑手 3D](./xiaosu__MaaS_Ge_4_hydrogen_20261112_ELAS/README.zh.md) | 交互式 3D 场景 | 否 | 2026-12-24 |
 
 ## 每个作品的约定结构
 

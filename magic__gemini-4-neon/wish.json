@@ -1,0 +1,51 @@
+{
+  "title": "NEON BEAK: CYBER DRIFT（霓虹喙：赛博狂飙）",
+  "kind": "web-game",
+  "channel": "magic",
+  "model": "gemini-4-neon",
+  "generatedAt": "2026-12-22T14:44:18+08:00",
+  "archivedAt": "2026-12-22T18:45:00+08:00",
+  "archiveStatus": "archived",
+  "createdAt": "2026-12-22",
+  "prompt": "制作一个鹈鹕骑车的超炫酷3d的类似GTA风格游戏，偏赛博风，质量精美一点，有更高的自由可玩性的网页游。禁止查看本地其它鹈鹕作品，不能抄袭。",
+  "summary": "基于 Three.js + UnrealBloomPass 构建的 3D 赛博朋克开放世界 GTA 风格网页游戏。玩家化身赛博改装鹈鹕，骑乘霓虹光轮重机车驰骋新鹈鹕城，支持自由下车振翅滑翔、街头抢车、漂移氮气飞跃、脉冲炮射击、五星通缉警用无人机追捕、涂装消星站、自由任务与 Web Audio 实时合成器电台。",
+  "entry": "index.html",
+  "buildCommand": "npm install && npm run build",
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/magic__gemini-4-neon__20261222-144418",
+    "readExistingWorks": false,
+    "dependencies": ["three", "vite"]
+  },
+  "allowlist": [
+    { "token": "stationIndex", "reason": "GTA 风游戏电台切换索引通用变量名（隔离生成，未读取已有作品）" },
+    { "token": "任务完成", "reason": "任务系统通用中文提示语（隔离生成，未读取已有作品）" },
+    { "token": "氮气尾焰粒子", "reason": "赛车尾焰粒子通用中文注释（隔离生成，未读取已有作品）" },
+    { "token": "this.audio.init", "reason": "音频子系统通用初始化调用（隔离生成，未读取已有作品）" },
+    { "token": "标志性大喉囊", "reason": "鹈鹕外形通用中文描述注释（隔离生成，未读取已有作品）" }
+  ],
+  "channelReview": {
+    "sessionProvider": "google",
+    "status": "pending-owner-decision",
+    "note": "原始会话 seq 3 为 provider=google；本次修复未擅自更改目录名或 channel。"
+  },
+  "postGenerationRemediation": {
+    "status": "independently-verified-acceptable-with-caveats",
+    "remediatedAt": "2026-12-22T15:52:37+08:00",
+    "by": "lead",
+    "notOriginalModelOutput": true,
+    "report": "REMEDIATION.zh.md",
+    "independentReview": {
+      "verdict": "acceptable-with-caveats",
+      "criteriaPassed": "5/5",
+      "report": "evidence/independent-fix-review.md",
+      "machineReadable": "evidence/independent-fix-review.json"
+    },
+    "originalArtifacts": [
+      "evidence/game.js.original.txt",
+      "evidence/wish.original.json",
+      "evidence/README.original.zh.md"
+    ],
+    "originalGameSha256": "8886a4b0bf04d299ff3bcb08d50ff1c250b4d1fb3dad935a2c57dfbfda23e54d",
+    "fixedGameSha256": "85d8f762b149f067b443bce44aab27777a66bb68636d8adf5dd5b425374f2d2a"
+  }
+}

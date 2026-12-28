@@ -1,0 +1,16 @@
+{
+  "recomputedAt": "2026-12-22T16:42:43.940493+08:00",
+  "end": {
+    "source": "c39272d26c49b7fd010d88728abd9f32d5c915d99feb63a10178a7b2a803fb90",
+    "artifact": "933a9872a0088fdff9cdfbf5cc327c2261d2765a7342253e9545ef05a33f0471",
+    "schema": "714d01f3daecc077ed2feb5b96d01a339bff1d0144dc1ef6915ffe694cf75454",
+    "oracle": "0bcd5905ce802f65bd17d07df751188667cdcc8925093542480cb0bb57cb88b1",
+    "generator": "3d3e200bd880a749ad88da51a4476cfc4e1e217c3d4f874b674b293b3326b422",
+    "validator": "96ae0c1dc9403cf3555c28bd40d1ab52dcaabee0c047ff25ffadc70db712cf71"
+  },
+  "matchesFreezeEnd": true,
+  "liveSessionZstdSha256": "8372918cec7c1a6391675d92d79ea9198482537b045d1a9bcdc392317894b120",
+  "liveSessionZstdMtime": "2026-12-22T16:22:03.801855",
+  "profileSha256": "bfd128c3b4292be6729c4e03913107ce9195e99c0666ce0d7ee8b29dd80d9e09",
+  "targetSessionSha256": "6fa038732ac2ec37fd514a843501622197c331bed3a52e0a4084cdf44018f9cb"
+}

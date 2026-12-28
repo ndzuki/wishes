@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>鹈鹕狂飙：暴力机车 (Pelican Road Rash)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0c1017;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    #game-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    /* 暴力摩托街机风 HUD */
+    #hud {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .top-bar {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .dashboard-panel {
+      background: rgba(18, 22, 34, 0.85);
+      backdrop-filter: blur(8px);
+      border: 2px solid #ff4757;
+      border-radius: 12px;
+      padding: 12px 18px;
+      box-shadow: 0 8px 24px rgba(255, 71, 87, 0.25);
+      color: #fff;
+    }
+    .meter-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      color: #a4b0be;
+    }
+    .meter-bar-outer {
+      width: 180px;
+      height: 14px;
+      background: #2f3542;
+      border-radius: 7px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .meter-bar-inner {
+      height: 100%;
+      width: 100%;
+      transition: width 0.15s ease-out;
+    }
+    #hp-bar {
+      background: linear-gradient(90deg, #ff4757, #ff6b81);
+    }
+    #nitro-bar {
+      background: linear-gradient(90deg, #00d2d3, #54a0ff);
+    }
+    .speedometer {
+      text-align: right;
+    }
+    .speed-number {
+      font-size: 42px;
+      font-weight: 900;
+      font-family: "Impact", "Arial Black", sans-serif;
+      color: #f1f2f6;
+      line-height: 1;
+      text-shadow: 0 0 16px rgba(255, 234, 167, 0.6);
+    }
+    .speed-unit {
+      font-size: 13px;
+      font-weight: bold;
+      color: #ffa502;
+    }
+    .score-badge {
+      margin-top: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #2ed573;
+    }
+
+    /* 浮动击打提示飘字 */
+    #float-notice {
+      position: absolute;
+      top: 35%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 26px;
+      font-weight: 900;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.8);
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.25s;
+      pointer-events: none;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* 底部操作指引与触屏虚拟按键 */
+    .controls-hint {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.6);
+      padding: 8px 18px;
+      border-radius: 20px;
+      color: #ced6e0;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+    .key-tag {
+      background: #ff4757;
+      color: #fff;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin: 0 3px;
+    }
+
+    /* 移动端/触屏虚拟手柄 */
+    #touch-controls {
+      display: none;
+      position: absolute;
+      bottom: 24px;
+      left: 0;
+      width: 100%;
+      height: 140px;
+      pointer-events: auto;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+    .touch-btn {
+      width: 64px;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .touch-btn:active {
+      background: rgba(255, 71, 87, 0.7);
+    }
+
+    /* 游戏开始/结束遮罩 */
+    #start-overlay, #gameover-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 16, 23, 0.88);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      color: #fff;
+      text-align: center;
+      padding: 24px;
+    }
+    .game-title {
+      font-size: 46px;
+      font-weight: 900;
+      font-family: "Impact", sans-serif;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #ff9ff3, #feca57, #ff4757);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 20px rgba(255, 71, 87, 0.4);
+    }
+    .game-subtitle {
+      font-size: 16px;
+      color: #ced6e0;
+      margin-bottom: 32px;
+      max-width: 520px;
+      line-height: 1.6;
+    }
+    .action-btn {
+      pointer-events: auto;
+      background: linear-gradient(135deg, #ff4757, #ff6b81);
+      border: none;
+      padding: 14px 44px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 71, 87, 0.5);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .action-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 10px 28px rgba(255, 71, 87, 0.7);
+    }
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <div id="hud">
+    <div class="top-bar">
+      <!-- 状态指示 -->
+      <div class="dashboard-panel">
+        <div class="meter-label">车手生命值 (HP)</div>
+        <div class="meter-bar-outer">
+          <div id="hp-bar" class="meter-bar-inner"></div>
+        </div>
+
+        <div class="meter-label">氮气爆发 (NITRO BOOST)</div>
+        <div class="meter-bar-outer">
+          <div id="nitro-bar" class="meter-bar-inner" style="width: 50%;"></div>
+        </div>
+
+        <div class="score-badge">积分: <span id="score-val">0</span></div>
+      </div>
+
+      <!-- 速度计 -->
+      <div class="dashboard-panel speedometer">
+        <div class="meter-label">狂飙时速 (SPEED)</div>
+        <div class="speed-number"><span id="speed-val">0</span> <span class="speed-unit">KM/H</span></div>
+        <div class="meter-label" style="margin-top:6px;">排名: <span id="rank-val" style="color:#ffa502;">第 1 名</span></div>
+      </div>
+    </div>
+
+    <!-- 浮动文字反馈 -->
+    <div id="float-notice"></div>
+
+    <!-- 键盘控制指引 -->
+    <div class="controls-hint">
+      方向键 <span class="key-tag">↑ 加速</span> <span class="key-tag">↓ 刹车</span> <span class="key-tag">← → 转向</span>
+      | 攻击武器: <span class="key-tag">空格 / J 咸鱼暴击</span> | <span class="key-tag">Shift 氮气加速</span>
+    </div>
+
+    <!-- 触屏虚拟按键 -->
+    <div id="touch-controls">
+      <div style="display:flex; gap:16px;">
+        <button class="touch-btn" id="btn-left">◀</button>
+        <button class="touch-btn" id="btn-right">▶</button>
+      </div>
+      <div style="display:flex; gap:16px;">
+        <button class="touch-btn" id="btn-attack" style="background:#ff4757;">🐟</button>
+        <button class="touch-btn" id="btn-nitro" style="background:#00d2d3;">⚡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 开场封面 -->
+  <div id="start-overlay">
+    <h1 class="game-title">PELICAN ROAD RASH</h1>
+    <h2 style="font-size: 26px; margin-bottom: 12px; color: #ffa502;">鹈鹕狂飙：暴力摩托</h2>
+    <p class="game-subtitle">
+      化身墨镜暴走族大嘴鹈鹕，跨上重型复古机车！在热带海滨公路一路狂飙，挥舞大咸鱼击飞沿途的恶霸对手，收集飞鱼与氮气瓶，成为公路霸主！
+    </p>
+    <button class="action-btn" id="btn-start">发动引擎 狂飙启程！</button>
+  </div>
+
+  <!-- 游戏结束 -->
+  <div id="gameover-overlay" style="display: none;">
+    <h1 class="game-title" style="background: linear-gradient(135deg, #ff4757, #ff6b81); -webkit-background-clip: text;">翻车淘汰！</h1>
+    <p class="game-subtitle" id="final-stats">你的鹈鹕机车在激战中翻车了！</p>
+    <button class="action-btn" id="btn-restart">再次挑战！</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

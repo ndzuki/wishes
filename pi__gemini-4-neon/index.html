@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>鹈鹕飞轮 3D · Pelican Metro Rush</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230284c7'/><circle cx='22' cy='44' r='10' fill='none' stroke='%23fde047' stroke-width='4'/><circle cx='44' cy='44' r='10' fill='none' stroke='%23fde047' stroke-width='4'/><path d='M18 28 Q32 10 48 26 L56 30 Q44 38 30 34 Z' fill='%23fffbeb'/><path d='M42 25 L58 29 Q50 38 40 33 Z' fill='%23f97316'/></svg>" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="canvas-mount" aria-label="3D 游戏视口"></div>
+
+  <!-- 顶部游戏 HUD（运行中显示） -->
+  <header id="hud-bar" class="hud-bar hidden" aria-live="polite">
+    <div class="hud-cluster hud-left">
+      <div class="hud-badge stage-badge">
+        <span class="badge-kicker" id="hud-stage-tag">STAGE 01</span>
+        <strong class="badge-main" id="hud-stage-name">碧海珊瑚栈桥</strong>
+      </div>
+      <div class="hud-badge diff-badge">
+        <span class="badge-kicker">难度</span>
+        <strong class="badge-main" id="hud-diff-label">标准</strong>
+      </div>
+      <div class="hud-hearts" id="hud-hearts" aria-label="剩余护盾生命"></div>
+    </div>
+
+    <div class="hud-cluster hud-center">
+      <div class="progress-shell">
+        <div class="progress-meta">
+          <span id="hud-distance">0 m</span>
+          <span id="hud-goal">/ 750 m</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="hud-progress-fill"></div>
+          <div class="progress-rider" id="hud-progress-rider"></div>
+        </div>
+      </div>
+      <div class="powerup-strip" id="hud-powerups"></div>
+    </div>
+
+    <div class="hud-cluster hud-right">
+      <div class="stat-pill">
+        <span class="stat-label">得分</span>
+        <strong class="stat-value" id="hud-score">0</strong>
+      </div>
+      <div class="stat-pill gold-pill">
+        <span class="stat-label">鲜鱼币</span>
+        <strong class="stat-value" id="hud-coins">0</strong>
+      </div>
+      <div class="stat-pill combo-pill" id="hud-combo-pill">
+        <span class="stat-label">连击</span>
+        <strong class="stat-value" id="hud-combo">x1</strong>
+      </div>
+      <button id="btn-mute" class="icon-btn" type="button" title="音效开关 (M)">🔊</button>
+      <button id="btn-pause" class="icon-btn" type="button" title="暂停 (P / Esc)">⏸</button>
+    </div>
+  </header>
+
+  <!-- 关卡切换与事件横幅 -->
+  <div id="event-banner" class="event-banner hidden" aria-live="assertive">
+    <span class="banner-sub" id="banner-sub">STAGE 01</span>
+    <h2 class="banner-title" id="banner-title">碧海珊瑚栈桥</h2>
+    <p class="banner-desc" id="banner-desc"></p>
+  </div>
+
+  <!-- 速度线与受伤红闪覆盖层 -->
+  <div id="fx-overlay" class="fx-overlay" aria-hidden="true"></div>
+
+  <!-- 主菜单：标题 + 难度选择 + 5大场景卡片 -->
+  <section id="screen-menu" class="overlay-screen">
+    <div class="menu-shell">
+      <div class="menu-hero">
+        <div class="hero-eyebrow">3D SUBWAY-STYLE CYCLING RUNNER · 5 SCENIC BIOMES</div>
+        <h1 class="hero-title">
+          <span class="title-main">鹈鹕飞轮 3D</span>
+          <span class="title-sub">PELICAN METRO RUSH</span>
+        </h1>
+        <p class="hero-tagline">
+          蹬起复古斜梁单车，在五段地貌截然不同的立体轨道间闪转腾挪——跳越地铁厢、俯身滑行钻龙门、收集鲜鱼金币、触发极速冲刺！
+        </p>
+      </div>
+
+      <div class="menu-grid">
+        <!-- 难度面板 -->
+        <div class="panel-card">
+          <div class="panel-heading">
+            <span class="panel-step">01</span>
+            <h2>选择难度</h2>
+          </div>
+          <div class="diff-list" id="menu-diff-list"></div>
+
+          <div class="controls-guide">
+            <div class="guide-title">操作说明</div>
+            <div class="key-grid">
+              <div><kbd>A</kbd><kbd>←</kbd><span>左切车道</span></div>
+              <div><kbd>D</kbd><kbd>→</kbd><span>右切车道</span></div>
+              <div><kbd>W</kbd><kbd>Space</kbd><span>跃起 / 连跳</span></div>
+              <div><kbd>S</kbd><kbd>↓</kbd><span>俯冲 / 滑行</span></div>
+            </div>
+            <p class="touch-note">也支持触屏上下左右滑动操作 · <kbd>P</kbd> 暂停 · <kbd>M</kbd> 静音</p>
+          </div>
+        </div>
+
+        <!-- 关卡面板 -->
+        <div class="panel-card stages-card">
+          <div class="panel-heading">
+            <span class="panel-step">02</span>
+            <h2>选择首发关卡（通关自动无缝驶入下一站）</h2>
+            <span class="best-badge" id="menu-best-score">历史最高：0</span>
+          </div>
+          <div class="stage-grid" id="menu-stage-grid"></div>
+
+          <div class="menu-actions">
+            <button id="btn-start-campaign" class="primary-btn" type="button">
+              <span>蹬车出发</span>
+              <span class="btn-arrow">→</span>
+            </button>
+            <button id="btn-start-endless" class="secondary-btn" type="button">
+              无尽巡游（跨五境循环）
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 暂停面板 -->
+  <section id="screen-pause" class="overlay-screen hidden">
+    <div class="modal-card">
+      <div class="modal-kicker">PAUSED</div>
+      <h2>单车已刹停</h2>
+      <p class="modal-sub" id="pause-stage-info">当前赛道：碧海珊瑚栈桥</p>
+      <div class="modal-actions">
+        <button id="btn-resume" class="primary-btn" type="button">继续骑行</button>
+        <button id="btn-restart-pause" class="secondary-btn" type="button">重开本关</button>
+        <button id="btn-quit-menu" class="ghost-btn" type="button">返回选关菜单</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关卡完成 / 碰撞结算面板 -->
+  <section id="screen-result" class="overlay-screen hidden">
+    <div class="modal-card result-card">
+      <div class="modal-kicker" id="result-kicker">STAGE CLEAR</div>
+      <h2 id="result-title">冲线成功！</h2>
+      <p class="modal-sub" id="result-subtitle"></p>
+
+      <div class="result-stats">
+        <div class="rstat">
+          <span>本局得分</span>
+          <strong id="res-score">0</strong>
+        </div>
+        <div class="rstat">
+          <span>行驶里程</span>
+          <strong id="res-dist">0 m</strong>
+        </div>
+        <div class="rstat">
+          <span>鲜鱼金币</span>
+          <strong id="res-coins">0</strong>
+        </div>
+        <div class="rstat">
+          <span>最高连击</span>
+          <strong id="res-combo">x1</strong>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-next-stage" class="primary-btn hidden" type="button">驶入下一关 →</button>
+        <button id="btn-retry" class="primary-btn" type="button">再来一局</button>
+        <button id="btn-result-menu" class="secondary-btn" type="button">更换关卡 / 难度</button>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "pelican-metro-rush-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "3D Subway-runner style Pelican on Bicycle game with multiple difficulties and 5 completely distinct scenic stages.",
+  "scripts": {
+    "dev": "vite --port 4173",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.172.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

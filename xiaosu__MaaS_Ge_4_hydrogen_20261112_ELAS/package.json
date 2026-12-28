@@ -1,0 +1,18 @@
+{
+  "name": "pelican-coastal-velo-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "海岸长堤上的鹈鹕骑手 3D 交互体验",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "vite": "^7.3.1"
+  }
+}

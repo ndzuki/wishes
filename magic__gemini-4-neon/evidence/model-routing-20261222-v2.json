@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 2,
+  "sampledAt": "2026-12-22T16:45:00+08:00",
+  "supersedes": "model-routing-20261222.json (turn-1 snapshot only; audited artifact hash 933a9872a0088fdff9cdfbf5cc327c2261d2765a7342253e9545ef05a33f0471)",
+  "verdict": "acceptable-with-caveats (independent identity review round-1)",
+  "independentReview": {
+    "report": "evidence/identity-review-20261222/round-1.md",
+    "machineReadable": "evidence/identity-review-20261222/round-1.json",
+    "selfcheck": "evidence/identity-review-20261222/selfcheck.txt",
+    "verdict": "acceptable-with-caveats",
+    "fullCriteria": "7 PASS / 1 FAIL (AC-A stale turn-1 count)",
+    "qualifiedCriteria": "7/7 PASS",
+    "mustFixApplied": [
+      "counts updated from turn-1 18/47/17 to full live session 27/27/65/24",
+      "scope limited to target session explicit google route; current default pi/gemini-4-neon noted",
+      "network path corrected from direct to via local HTTPS proxy with TLS verification"
+    ]
+  },
+  "sessionFacts": {
+    "sessionId": "session-6652c004-7b20-4b05-a2fb-d3158f5938a1",
+    "liveSessionRows": 221,
+    "assistantMessages": 27,
+    "distinctResponseIds": 27,
+    "replayBlocks": 65,
+    "blocksWithThoughtSignature": 24,
+    "modelVersionOccurrences": 0,
+    "providerCounts": {
+      "google": 27
+    },
+    "modelCounts": {
+      "gemini-4-neon": 27
+    },
+    "apiCounts": {
+      "google-generative-ai": 27
+    },
+    "turn1FrozenSnapshot": {
+      "rows": 155,
+      "assistantMessages": 18,
+      "responseIds": 18,
+      "blocks": 47,
+      "blocksWithThoughtSignature": 17
+    },
+    "note": "turn-1 frozen snapshot is an exact prefix of live session; turns 2-3 added at 16:19-16:22."
+  },
+  "routing": {
+    "sessionTimeProfileCommit": "ca68ac2f (2026-12-22T12:08:23+08:00)",
+    "sessionTimeCredentialsCommit": "f4619303 (2026-12-22T10:12:24+08:00)",
+    "googleBlock": "only models + apiKeyEnv: GOOGLE_API_KEY; no baseURL, headers, or api override",
+    "builtinProviderBaseURL": "https://generativelanguage.googleapis.com/v1beta",
+    "builtinProviderSource": "@earendil-works/pi-ai/dist/providers/google.js:5-13",
+    "keyFingerprint": "GOOGLE_API_KEY len=53 sha256[:12]=1fdd25a26601",
+    "currentProfileHash": "bfd128c3b4292be6729c4e03913107ce9195e99c0666ce0d7ee8b29dd80d9e09",
+    "currentDefaultModel": "pi/gemini-4-neon (pivox) since 2026-12-22T16:22:43+08:00; chezmoi commit 450fca2f at 16:27:48",
+    "currentDefaultWarning": "New sessions default to pi/gemini-4-neon -> https://www.pivoxapi.com/v1. Do not extrapolate this google finding to new sessions."
+  },
+  "officialProbe": {
+    "networkPath": "via HTTPS_PROXY=http://127.0.0.1:7890; direct TCP/TLS timed out",
+    "tls": "Google Trust Services WR2 -> GTS Root R1; SAN *.googleapis.com; Verify return code 0 (ok); Clash config has no MITM",
+    "modelGet": {
+      "http": 200,
+      "name": "models/gemini-4-neon",
+      "version": "3.0",
+      "displayName": "Gemini 4 Neon",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536
+    },
+    "generateContent": {
+      "http": 200,
+      "modelVersion": "gemini-4-neon",
+      "responseId": "uTUqa7DmKMq84t4Pw5Ck-QY"
+    },
+    "resourceVersionComparison": {
+      "gemini-4-neon": "3.0",
+      "gemini-4-carbon": "3.0",
+      "gemini-4-hydrogen": "3.0",
+      "gemini-3.8-flash": "3.0",
+      "gemini-4-argon": "3.0",
+      "gemini-3.1-flash-lite": "3.1-flash-lite-05-2026"
+    },
+    "note": "resource version=3.0 is not used as backend identity"
+  },
+  "scope": {
+    "applicableTo": "target session session-6652c004... only, where google was explicitly selected",
+    "notApplicableTo": "new sessions using current default pi/gemini-4-neon (pivox)",
+    "oldPivoxReport": {
+      "provider": "pi",
+      "baseURL": "https://www.pivoxapi.com/v1",
+      "keyFingerprint": "PI_API_KEY sha256[:12]=b2c886e8a5d5",
+      "session": "session-e528...",
+      "conclusion": "gemini-4-neon returned modelVersion 3.1-flash-lite-05-2026; not applicable to this google session"
+    }
+  },
+  "limitations": [
+    "Historical 27 responses did not record modelVersion; current probe is same-key now, not per-response backend proof.",
+    "Probe path is via local proxy; direct connection timed out. TLS verified and no MITM config observed, but egress proxy remains an environmental dependency.",
+    "Current default route is pi/gemini-4-neon (pivox); only the target session used google in the scanned 2,855 sessions."
+  ],
+  "reviewArtifacts": {
+    "calibration.json": "72acaac3e2f5f5fbf9bdc0298664887a1bae1dde25dd787cb1b22381c345fe95",
+    "config-scan.json": "b1dc9505c6c14ffb0b8537320fbfd43292c841f143d65dd81817cd4827a8e9dd",
+    "freeze-end.json": "b87b7280ca8446af6a12ac800d5b757e92dedf2168377e04984032916c4bca96",
+    "freeze-start.json": "eeb42735a6d85c19e84cbf1acf69d74cd4d8466ab11cbe35d673763691041b34",
+    "full-session-facts.json": "c1d907f7b5211c526d9e582244f3e4b1c150068dfaff845125ea33fdefd2f87d",
+    "oracle-evidence.json": "0bcd5905ce802f65bd17d07df751188667cdcc8925093542480cb0bb57cb88b1",
+    "probe-generate-content.json": "6e1e81b85a52cc6adcbb55a3e0a157bc857aeff4384eca9060da06ebfa0f390e",
+    "probe-google.json": "28e0bbea13b73dd1aa4018e8d84cd54001cc0f18c3c16784c131468385efdd77",
+    "probe-model-get.json": "844fae4da1f6fe544f2f8fec422104a7ef6165ffba8d40e2af318a6c6aaa8ac3",
+    "probe2.log": "5ea23902716673833e1de1214e0eea12415df15dacdc6cc6a13c0cb3c7861ac9",
+    "round-1.json": "e1ff27c1cbb14cfc24ebf82b9ea8d8e7fd34d72a96acab5c2764430839f46f29",
+    "round-1.md": "c58bc9e1f8912042f6caede8b948dc20ffa7d55f4b5964e5dcd679a24ee31c7f",
+    "selfcheck.txt": "a4a895ceea442eba8f0677be88f9a2d77a9a5259e26d2ed59933d0ce1075c8d6",
+    "tls-proxy.txt": "277ad79342288c26a16bb3f5f791995f4f93cdba8360bec7ac4a78a6c0a08138"
+  }
+}

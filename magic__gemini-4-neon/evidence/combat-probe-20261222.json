@@ -1,0 +1,187 @@
+{
+  "samples": [
+    {
+      "shot": 1,
+      "aimed": {
+        "dist": 26.599999999999994,
+        "droneY": 3.855205463928619,
+        "playerY": 0,
+        "yaw": 2.661963791028968
+      },
+      "drones": 3,
+      "progress": 0,
+      "projectiles": 0,
+      "wanted": 2
+    },
+    {
+      "shot": 2,
+      "aimed": {
+        "dist": 13.999999999999986,
+        "droneY": 2.633453197792069,
+        "playerY": 0,
+        "yaw": 2.661963791028968
+      },
+      "drones": 3,
+      "progress": 0,
+      "projectiles": 0,
+      "wanted": 2
+    },
+    {
+      "shot": 3,
+      "aimed": {
+        "dist": 12.600000000000012,
+        "droneY": 3.567598024400164,
+        "playerY": 0,
+        "yaw": 2.902537932579954
+      },
+      "drones": 3,
+      "progress": 0,
+      "projectiles": 0,
+      "wanted": 2
+    },
+    {
+      "shot": 4,
+      "aimed": {
+        "dist": 12.600000000000012,
+        "droneY": 3.810307777597223,
+        "playerY": 0,
+        "yaw": 2.902537932579954
+      },
+      "drones": 2,
+      "progress": 1,
+      "projectiles": 0,
+      "wanted": 2
+    },
+    {
+      "shot": 5,
+      "aimed": {
+        "dist": 13.999999999999986,
+        "droneY": 3.3854676990191295,
+        "playerY": 0,
+        "yaw": 2.661963791028968
+      },
+      "drones": 1,
+      "progress": 2,
+      "projectiles": 0,
+      "wanted": 2
+    },
+    {
+      "shot": 6,
+      "aimed": {
+        "dist": 13.999999999999986,
+        "droneY": 2.400800547993293,
+        "playerY": 0,
+        "yaw": 2.661963791028968
+      },
+      "drones": 0,
+      "progress": null,
+      "projectiles": 0,
+      "wanted": 2
+    },
+    {
+      "shot": 7,
+      "aimed": null,
+      "drones": 0,
+      "progress": null,
+      "projectiles": 1,
+      "wanted": 2
+    },
+    {
+      "shot": 8,
+      "aimed": null,
+      "drones": 0,
+      "progress": null,
+      "projectiles": 2,
+      "wanted": 2
+    },
+    {
+      "shot": 9,
+      "aimed": null,
+      "drones": 0,
+      "progress": null,
+      "projectiles": 3,
+      "wanted": 2
+    },
+    {
+      "shot": 10,
+      "aimed": null,
+      "drones": 0,
+      "progress": null,
+      "projectiles": 3,
+      "wanted": 2
+    },
+    {
+      "shot": 11,
+      "aimed": null,
+      "drones": 0,
+      "progress": null,
+      "projectiles": 3,
+      "wanted": 2
+    },
+    {
+      "shot": 12,
+      "aimed": null,
+      "drones": 0,
+      "progress": null,
+      "projectiles": 3,
+      "wanted": 2
+    },
+    {
+      "shot": 13,
+      "aimed": null,
+      "drones": 0,
+      "progress": null,
+      "projectiles": 3,
+      "wanted": 2
+    },
+    {
+      "shot": 14,
+      "aimed": null,
+      "drones": 0,
+      "progress": null,
+      "projectiles": 3,
+      "wanted": 2
+    },
+    {
+      "shot": 15,
+      "aimed": null,
+      "drones": 0,
+      "progress": null,
+      "projectiles": 3,
+      "wanted": 2
+    },
+    {
+      "shot": 16,
+      "aimed": null,
+      "drones": 0,
+      "progress": null,
+      "projectiles": 3,
+      "wanted": 2
+    },
+    {
+      "shot": 17,
+      "aimed": null,
+      "drones": 0,
+      "progress": null,
+      "projectiles": 3,
+      "wanted": 2
+    },
+    {
+      "shot": 18,
+      "aimed": null,
+      "drones": 0,
+      "progress": null,
+      "projectiles": 3,
+      "wanted": 2
+    }
+  ],
+  "errors": [],
+  "final": {
+    "shot": 18,
+    "aimed": null,
+    "drones": 0,
+    "progress": null,
+    "projectiles": 3,
+    "wanted": 2
+  }
+}

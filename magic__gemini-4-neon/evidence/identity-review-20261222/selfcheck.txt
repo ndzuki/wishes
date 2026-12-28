@@ -1,0 +1,241 @@
+PASS round-1.json exists
+PASS round-1.md exists
+PASS round-1.md non-trivial (15028 chars)
+PASS round-1.md states verdict
+PASS JSON syntax valid
+PASS top-level key schemaVersion present
+PASS top-level key goalId present
+PASS top-level key round present
+PASS top-level key reviewer present
+PASS top-level key authorSessionId present
+PASS top-level key stageStartMs present
+PASS top-level key reviewedAtMs present
+PASS top-level key verdict present
+PASS top-level key criteria present
+PASS top-level key dataLane present
+PASS top-level key alignment present
+PASS top-level key dataEvidence present
+PASS top-level key freeze present
+PASS top-level key reconciliation present
+PASS top-level key checkerCalibration present
+PASS top-level key measuredConditions present
+PASS top-level key unqualified present
+PASS top-level key hardFailures present
+PASS top-level key mustFixBeforePush present
+PASS top-level key generalization present
+PASS top-level key totals present
+PASS top-level key notes present
+PASS schemaVersion == 3
+PASS goalId matches
+PASS round == 1
+PASS authorSessionId matches
+PASS reviewer.sessionId == own DSH_SESSION_ID
+PASS reviewer.sessionId != authorSessionId
+PASS reviewer.kind valid
+PASS verdict enum valid
+PASS timestamps int
+PASS reviewedAtMs >= stageStartMs
+PASS no placeholder strings
+PASS criteria count >= 8 (8)
+PASS criterion id unique/non-empty (AC-A)
+PASS AC-A verdict enum
+PASS AC-A claim non-trivial
+PASS AC-A method non-trivial
+PASS AC-A evidence non-empty
+PASS AC-A evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/full-session-facts.json
+PASS AC-A evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/current-session-storage.jsonl
+PASS AC-A evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/session-facts.json
+PASS AC-A evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/target-session.jsonl
+PASS AC-A evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/extract-full-session.log
+PASS AC-A evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/author-session-facts.json
+PASS criterion id unique/non-empty (AC-B)
+PASS AC-B verdict enum
+PASS AC-B claim non-trivial
+PASS AC-B method non-trivial
+PASS AC-B evidence non-empty
+PASS AC-B evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/config-scan.json
+PASS AC-B evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/config-scan.txt
+PASS AC-B evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/profile-session-ca68ac2f.yml
+PASS AC-B evidence exists: /home/nd/.local/share/mise/installs/node/26.13.1/lib/node_modules/@deepseek-ai/dsh/node_modules/@earendil-works/pi-ai/dist/providers/google.js
+PASS AC-B evidence exists: /home/nd/.local/share/mise/installs/node/26.13.1/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js
+PASS AC-B evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/oracle-evidence.json
+PASS criterion id unique/non-empty (AC-C)
+PASS AC-C verdict enum
+PASS AC-C claim non-trivial
+PASS AC-C method non-trivial
+PASS AC-C evidence non-empty
+PASS AC-C evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/probe-google.json
+PASS AC-C evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/probe-generate-content.json
+PASS AC-C evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/probe-model-get.json
+PASS AC-C evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/probe2.log
+PASS AC-C evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/tls-proxy.txt
+PASS AC-C evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/oracle-evidence.json
+PASS criterion id unique/non-empty (AC-D)
+PASS AC-D verdict enum
+PASS AC-D claim non-trivial
+PASS AC-D method non-trivial
+PASS AC-D evidence non-empty
+PASS AC-D evidence exists: /home/nd/src/repos/git.dtyq.com/yangjinheng/magic-models-manager/reports/pivox-gemini-4-neon-identity-20261221/report.md
+PASS AC-D evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/config-scan.json
+PASS AC-D evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/oracle-evidence.json
+PASS criterion id unique/non-empty (AC-E)
+PASS AC-E verdict enum
+PASS AC-E claim non-trivial
+PASS AC-E method non-trivial
+PASS AC-E evidence non-empty
+PASS AC-E evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/full-session-facts.json
+PASS AC-E evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/session-facts.json
+PASS AC-E evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/current-session-storage.jsonl
+PASS criterion id unique/non-empty (AC-F)
+PASS AC-F verdict enum
+PASS AC-F claim non-trivial
+PASS AC-F method non-trivial
+PASS AC-F evidence non-empty
+PASS AC-F evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/probe-google.json
+PASS AC-F evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/probe-model-get.json
+PASS AC-F evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/oracle-evidence.json
+PASS criterion id unique/non-empty (AC-G)
+PASS AC-G verdict enum
+PASS AC-G claim non-trivial
+PASS AC-G method non-trivial
+PASS AC-G evidence non-empty
+PASS AC-G evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/oracle-evidence.json
+PASS AC-G evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/config-scan.json
+PASS AC-G evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/probe-google.json
+PASS AC-G evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/full-session-facts.json
+PASS AC-G evidence exists: /home/nd/src/repos/git.dtyq.com/yangjinheng/magic-models-manager/reports/pivox-gemini-4-neon-identity-20261221/report.md
+PASS criterion id unique/non-empty (AC-H)
+PASS AC-H verdict enum
+PASS AC-H claim non-trivial
+PASS AC-H method non-trivial
+PASS AC-H evidence non-empty
+PASS AC-H evidence exists: /home/nd/src/repos/github.com/ndzuki/wishes/magic__gemini-4-neon/wish.json
+PASS AC-H evidence exists: /home/nd/src/repos/github.com/ndzuki/wishes/magic__gemini-4-neon/REMEDIATION.zh.md
+PASS AC-H evidence exists: /home/nd/src/repos/github.com/ndzuki/wishes/magic__gemini-4-neon/evidence/game.js.original.txt
+PASS AC-H evidence exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/oracle-evidence.json
+PASS at least one FAIL (AC-A stale counts) recorded
+PASS dataLane == ON
+PASS dataEvidence.source.path exists
+PASS dataEvidence.source.sha256 hex64
+PASS dataEvidence.source.sha256 matches file
+PASS dataEvidence.artifact.path exists
+PASS dataEvidence.artifact.sha256 hex64
+PASS dataEvidence.artifact.sha256 matches file
+PASS dataEvidence.schema.path exists
+PASS dataEvidence.schema.sha256 hex64
+PASS dataEvidence.schema.sha256 matches file
+PASS dataEvidence.oracle.path exists
+PASS dataEvidence.oracle.sha256 hex64
+PASS dataEvidence.oracle.sha256 matches file
+PASS dataEvidence.generator.identity non-empty
+PASS dataEvidence.generator.sha256 hex64
+PASS dataEvidence.generator.sha256 matches script
+PASS dataEvidence.validator.identity non-empty
+PASS dataEvidence.validator.sha256 hex64
+PASS dataEvidence.validator.sha256 matches script
+PASS dataEvidence.sampledAt ISO+tz
+PASS dataEvidence.window non-empty
+PASS dataEvidence.counts.rows int>0
+PASS dataEvidence.counts.fields int>0
+PASS dataEvidence.reproduction non-empty
+PASS dataEvidence.knownDifferences >=3
+PASS freeze.start.source hex64
+PASS freeze.start.artifact hex64
+PASS freeze.start.schema hex64
+PASS freeze.start.oracle hex64
+PASS freeze.start.generator hex64
+PASS freeze.start.validator hex64
+PASS freeze.start.source == dataEvidence.source
+PASS freeze.start.artifact == dataEvidence.artifact
+PASS freeze.start.schema == dataEvidence.schema
+PASS freeze.start.oracle == dataEvidence.oracle
+PASS freeze.start.generator == dataEvidence.generator
+PASS freeze.start.validator == dataEvidence.validator
+PASS freeze.end.source hex64
+PASS freeze.end.artifact hex64
+PASS freeze.end.schema hex64
+PASS freeze.end.oracle hex64
+PASS freeze.end.generator hex64
+PASS freeze.end.validator hex64
+PASS freeze.end.source == dataEvidence.source
+PASS freeze.end.artifact == dataEvidence.artifact
+PASS freeze.end.schema == dataEvidence.schema
+PASS freeze.end.oracle == dataEvidence.oracle
+PASS freeze.end.generator == dataEvidence.generator
+PASS freeze.end.validator == dataEvidence.validator
+PASS freeze.start == freeze.end (no drift in review window)
+PASS freeze.drift false
+PASS freeze.sampledAtTimezone non-empty
+PASS freeze.window non-empty
+PASS reconciliation.rows present
+PASS reconciliation.fields present
+PASS reconciliation.requiredNull present
+PASS reconciliation.referentialIntegrity present
+PASS reconciliation.joinCardinality present
+PASS reconciliation.freshness present
+PASS reconciliation.schemaDrift present
+PASS reconciliation.mutations present
+PASS reconciliation rows 221/221 no dup/missing
+PASS reconciliation fields 9/9
+PASS reconciliation freshness violations == 1 (author stale snapshot)
+PASS reconciliation mutations >=4
+PASS alignment is object
+PASS alignment.status enum
+PASS alignment.claimType valid/null
+PASS alignment.matched int
+PASS alignment.unresolved int
+PASS alignment.conflicts int
+PASS alignment.stale int
+PASS alignment.excluded int
+PASS alignment.stale == 1 (stale author snapshot)
+PASS alignment.sources >=3
+PASS alignment source exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/current-session-storage.jsonl
+PASS alignment source sampledAt
+PASS alignment source exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/oracle-evidence.json
+PASS alignment source sampledAt
+PASS alignment source exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/config-scan.json
+PASS alignment source sampledAt
+PASS alignment source exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/probe-google.json
+PASS alignment source sampledAt
+PASS alignment source exists: /home/nd/src/repos/git.dtyq.com/yangjinheng/magic-models-manager/reports/pivox-gemini-4-neon-identity-20261221/report.md
+PASS alignment source sampledAt
+PASS alignment source exists: /tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/model-routing-20261222.json
+PASS alignment source sampledAt
+PASS checkerCalibration.knownGood int
+PASS checkerCalibration.knownFake int
+PASS checkerCalibration.falsePositive int
+PASS checkerCalibration.falseNegative int
+PASS calibration knownGood/knownFake >=1
+PASS calibration FP/FN == 0
+PASS generalization.scanned enum
+PASS scanned=full -> scope non-empty
+PASS scanned=full -> gate non-empty
+PASS blocking sameShapeRisk in mustFix: 本机 web profile 默认模型 / session-7e117af8 (
+PASS mustFix item has reason
+PASS mustFix item has reason
+PASS mustFix item has reason
+PASS totals.full valid
+PASS totals.qualified valid
+PASS hardFailures list
+PASS unqualified non-empty
+PASS measuredConditions non-trivial
+PASS notes non-trivial
+PASS full session counts 27/27/65/24
+PASS all 27 assistant messages google/gemini-4-neon/google-generative-ai
+PASS no historical modelVersion
+PASS frozen snapshot 18/47/17
+PASS probe key fingerprint matches
+PASS probe modelVersion == gemini-4-neon
+PASS probe model resource version == 3.0
+PASS session-time GOOGLE_API_KEY present
+PASS session-time key fingerprint matches
+PASS session-time google block has no baseURL
+PASS frozen snapshot is prefix of current session
+PASS wish notOriginalModelOutput true
+PASS original game hash matches declared
+PASS fixed game hash matches declared
+PASS no API key in review dir (leaks=[])
+PASS no key in round-1.json
+PASS no key in round-1.md
+
+SELF-CHECK PASSED: 239 checks, 0 failures

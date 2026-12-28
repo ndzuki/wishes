@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": ""
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "MAX_TOKENS",
+      "index": 0,
+      "continuationToken": "AVjVB3tbzaUedF18RtgLhS81F95dm87lzLNIVhW0YZpwJeWzdew9hPDjJ+Wx8gvk9pKb/hLvQ4zhEal0pYkDbmtBTvl3jjh/abnKdqvQ2a8DDffCQm/gtj2dIDaTCouxu3R20SbZuXjQjno0fXW5KxklOae8KvIFzOUVx26eeRuPez/ET5sXEuA8EcdabXASlcqeJaZ2VRVD/8hMGBGOwqQVeFFT8HKa6oU5XCtgPdT3HdjUR7j8znVSIYyo/8IOSXmoJC8s+d6xdAfU9NIeWvoh605vqNBHdsGeQ31gNl+WGRNpIgadOObM+TxbMv2oH9b7BmdD0hgHC30S+L0p8+TYeyfMARQRuU9zKKrL"
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 39,
+    "totalTokenCount": 47,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 39
+      }
+    ],
+    "thoughtsTokenCount": 8,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-4-neon",
+  "responseId": "uTUqa7DmKMq84t4Pw5Ck-QY"
+}

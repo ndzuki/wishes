@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON BEAK: CYBER DRIFT — 赛博鹈鹕开放世界</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- 赛博扫描线叠加层 -->
+  <div class="scanlines"></div>
+
+  <!-- 顶部中置动态事件与特技播报 -->
+  <div id="banner-feed"></div>
+
+  <!-- 顶部右侧：通缉星级、信用点、电台、任务 -->
+  <div id="hud-top-right" class="hud-panel hidden">
+    <div class="wanted-bar" id="wanted-bar" title="通缉等级">
+      <span class="star" data-star="1">★</span>
+      <span class="star" data-star="2">★</span>
+      <span class="star" data-star="3">★</span>
+      <span class="star" data-star="4">★</span>
+      <span class="star" data-star="5">★</span>
+    </div>
+    <div class="stat-row">
+      <div class="credits-box">
+        <span class="label">CREDITS</span>
+        <span class="value" id="credits-val">¥ 0</span>
+      </div>
+      <div class="shards-box">
+        <span class="label">SHARDS</span>
+        <span class="value" id="shards-val">0 / 24</span>
+      </div>
+    </div>
+    <div class="radio-box" id="radio-box">
+      <span class="radio-dot"></span>
+      <span class="radio-label">FM 107.7 · SYNTHWAVE</span>
+    </div>
+    <div class="mission-box" id="mission-box">
+      <div class="mission-header">
+        <span class="mission-tag">FREE ROAM</span>
+        <span class="mission-timer" id="mission-timer"></span>
+      </div>
+      <div class="mission-desc" id="mission-desc">自由探索新鹈鹕城 · 按 [M] 接取赛博任务</div>
+      <div class="mission-progress-bar">
+        <div class="mission-progress-fill" id="mission-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 左上角：快捷提示与状态 -->
+  <div id="hud-top-left" class="hud-panel hidden">
+    <div class="brand-mini">NEON BEAK // 2099</div>
+    <div class="zone-name" id="zone-name">NEO-PELICA DOWNTOWN</div>
+    <div class="hp-bar-wrap">
+      <span class="hp-label">SHIELD</span>
+      <div class="hp-track"><div class="hp-fill" id="hp-fill"></div></div>
+    </div>
+    <div class="quick-keys">
+      <span><b>WASD</b> 驾驶/移动</span>
+      <span><b>SHIFT</b> 氮气</span>
+      <span><b>SPACE</b> 漂移/跳跃</span>
+      <span><b>F</b> 上下车/抢车</span>
+      <span><b>E/左键</b> 脉冲炮</span>
+      <span><b>M</b> 任务</span>
+      <span><b>R</b> 电台</span>
+      <span><b>C</b> 视角</span>
+      <span><b>T</b> 天气</span>
+      <span><b>H</b> 帮助</span>
+    </div>
+  </div>
+
+  <!-- 左下角：GTA 风格实时雷达小地图 -->
+  <div id="minimap-wrap" class="hud-panel hidden">
+    <canvas id="minimap" width="180" height="180"></canvas>
+    <div class="minimap-ring"></div>
+    <div class="minimap-legend">
+      <span class="leg-mission">● 任务</span>
+      <span class="leg-spray">● 消星</span>
+      <span class="leg-police">● 警机</span>
+    </div>
+  </div>
+
+  <!-- 右下角：速度表、氮气、载具形态、交互提示 -->
+  <div id="hud-bottom-right" class="hud-panel hidden">
+    <div id="interact-prompt" class="interact-prompt hidden">按 [F] 驾驶赛博载具</div>
+    <div class="vehicle-badge" id="vehicle-badge">CYBER-BIKE MK.IV</div>
+    <div class="speed-cluster">
+      <div class="speed-num" id="speed-val">0</div>
+      <div class="speed-unit">KM/H</div>
+    </div>
+    <div class="nitro-wrap">
+      <span class="nitro-label">NITRO</span>
+      <div class="nitro-track"><div class="nitro-fill" id="nitro-fill"></div></div>
+    </div>
+    <div class="combo-box hidden" id="combo-box">
+      <span class="combo-title" id="combo-title">DRIFT</span>
+      <span class="combo-pts" id="combo-pts">+0</span>
+    </div>
+  </div>
+
+  <!-- 准星（用于脉冲炮瞄准） -->
+  <div id="crosshair" class="hidden"></div>
+
+  <!-- 开始界面 -->
+  <div id="start-screen">
+    <div class="start-card">
+      <div class="start-badge">OPEN-WORLD CYBERPUNK ACTION</div>
+      <h1 class="start-title">NEON BEAK</h1>
+      <div class="start-subtitle">CYBER DRIFT · 新鹈鹕城 2099</div>
+      <p class="start-desc">
+        化身赛博改装鹈鹕，骑乘霓虹光轮重机车驰骋开放世界都市。自由漂移飞跃、随时下车滑翔或街头抢车、引爆能量路障、对抗五星通缉警用无人机，或接取限时赛博任务！
+      </p>
+      <div class="start-features">
+        <div class="feat"><span>🏍️</span> 霓虹机车 & 街头抢车</div>
+        <div class="feat"><span>🦅</span> 自由下车 & 振翅滑翔</div>
+        <div class="feat"><span>⭐</span> 五星通缉 & 警机追捕</div>
+        <div class="feat"><span>🎵</span> 实时合成器赛博电台</div>
+      </div>
+      <button id="btn-start" class="cyber-btn">进入新鹈鹕城 // ENTER CITY</button>
+      <div class="start-hint">WASD 移动 · SHIFT 氮气 · SPACE 漂移/跳 · F 上下车/抢车 · E/左键 脉冲炮</div>
+    </div>
+  </div>
+
+  <!-- 帮助/暂停弹窗 -->
+  <div id="help-modal" class="hidden">
+    <div class="help-card">
+      <h2>操作指南 // CONTROLS</h2>
+      <div class="help-grid">
+        <div><kbd>W A S D</kbd> / <kbd>方向键</kbd></div><div>加速 / 刹车倒车 / 转向（步行时移动）</div>
+        <div><kbd>Shift</kbd></div><div>氮气涡轮加速（步行时冲刺）</div>
+        <div><kbd>Space</kbd></div><div>手刹漂移 / 步行跳跃（空中长按滑翔）</div>
+        <div><kbd>F</kbd></div><div>下车 / 重新上车 / 抢夺附近街头车辆</div>
+        <div><kbd>E</kbd> / <kbd>鼠标左键</kbd></div><div>发射霓虹脉冲炮（击毁无人机与路障）</div>
+        <div><kbd>M</kbd></div><div>接取 / 切换自由任务（快递 / 特技 / 清道夫）</div>
+        <div><kbd>R</kbd></div><div>切换赛博电台频道（含静音）</div>
+        <div><kbd>C</kbd></div><div>切换镜头（第三人称 / 电影低角 / GTA俯视）</div>
+        <div><kbd>T</kbd></div><div>切换天气氛围（霓虹夜雨 / 赛博黄昏 / 酸性紫雾）</div>
+        <div><kbd>X</kbd></div><div>紧急复位载具（卡住时使用）</div>
+      </div>
+      <p class="help-tip">提示：通缉星级过高时，驶入地图上绿色光圈「SPRAY &amp; CLEAR」即可瞬间消星并修复护盾！</p>
+      <button id="btn-close-help" class="cyber-btn">继续游戏 [H / ESC]</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

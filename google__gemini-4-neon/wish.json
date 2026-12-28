@@ -1,0 +1,131 @@
+{
+  "title": "鹈鹕环岛冲刺 3D（Pelican Grand Prix 3D）",
+  "kind": "web-game-3d",
+  "channel": "google",
+  "model": "gemini-4-neon",
+  "generatedAt": "2026-12-22T17:04:00+08:00",
+  "archivedAt": "2026-12-22T17:05:00+08:00",
+  "prompt": "鹈鹕骑车3d版，做成马里奥风格的赛车游戏",
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/google__gemini-4-neon__20261222-165209",
+    "readExistingWorks": false,
+    "dependencies": [
+      "three",
+      "vite"
+    ]
+  },
+  "allowlist": [
+    {
+      "token": "this.ctx.createOscillator",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "this.ctx.createGain",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "this.engineOsc.type",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "this.engineOsc.frequency.value",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "this.engineGain.gain.value",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "this.ctx.createBiquadFilter",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "this.engineOsc.connect",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "this.engineGain.connect",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "this.ctx.destination",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "this.engineOsc.start",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "this.engineGain.gain.setTargetAtTime",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "this.engineOsc.frequency.setTargetAtTime",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "updateEngine",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "target.pos.x",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "target.pos.z",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "btn.classList.add",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "player.pos.x",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "player.pos.z",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "标志性大喉囊",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "this.pos.clone",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "this.pos.x",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "this.pos.z",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "this.pos.y",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "c.mesh.visible",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "computeVertexNormals",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "vertexColors",
+      "reason": "同模型独立编写 Three.js/Web Audio 时的通用惯用写法（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "showFinishScreen",
+      "reason": "通用结算页面展示函数名（隔离生成，未读取已有作品）"
+    },
+    {
+      "token": "roadPositions",
+      "reason": "通用赛道顶点坐标数组命名（隔离生成，未读取已有作品）"
+    }
+  ]
+}

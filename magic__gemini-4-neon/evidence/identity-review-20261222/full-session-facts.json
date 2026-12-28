@@ -1,0 +1,661 @@
+{
+  "frozen": {
+    "path": "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/target-session.jsonl",
+    "sha256": "6fa038732ac2ec37fd514a843501622197c331bed3a52e0a4084cdf44018f9cb",
+    "lines": 155,
+    "assistantCount": 18,
+    "providers": {
+      "google": 18
+    },
+    "models": {
+      "gemini-4-neon": 18
+    },
+    "apis": {
+      "google-generative-ai": 18
+    },
+    "responseIdCount": 18,
+    "distinctResponseIds": 18,
+    "replayBlocks": 47,
+    "blocksWithThoughtSignature": 17,
+    "modelVersionOccurrences": 0,
+    "modelSelections": [
+      {
+        "time": "2026-12-22T14:42:46.395000+08:00",
+        "data": {
+          "provider": "google",
+          "model": "gemini-4-neon"
+        }
+      }
+    ],
+    "turns": [
+      {
+        "type": "turn/start",
+        "time": "2026-12-22T14:43:19.642000+08:00",
+        "data": {
+          "turn": 1
+        }
+      },
+      {
+        "type": "turn/end",
+        "time": "2026-12-22T14:54:05.567000+08:00",
+        "data": {
+          "turn": 1,
+          "reason": {
+            "kind": "completed"
+          }
+        }
+      }
+    ],
+    "userMessages": [
+      {
+        "time": "2026-12-22T14:43:19.723000+08:00",
+        "text": "[{\"type\": \"text\", \"text\": \"制作一个鹈鹕骑车的超炫酷3d的类似GTA风格游戏，偏赛博风，质量精美一点，有更高的自由可玩性的网页游。禁止查看本地其它鹈鹕作品，不能抄袭。\"}]"
+      }
+    ],
+    "assistantRows": [
+      {
+        "time": "2026-12-22T14:43:28.073000+08:00",
+        "turn": 1,
+        "step": 1,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "CRwqa56rMZDO4t4P2OLA6AQ",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:43:56.921000+08:00",
+        "turn": 1,
+        "step": 2,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "Exwqa4HhEeaj694P9Inv6Aw",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:44:18.778000+08:00",
+        "turn": 1,
+        "step": 3,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "MBwqa-zoI6GymNMP6uqK8AM",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:44:32.001000+08:00",
+        "turn": 1,
+        "step": 4,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "Sxwqa4iMGLq14t4Ps4T02QQ",
+        "blocks": 4,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:46:39.337000+08:00",
+        "turn": 1,
+        "step": 5,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "khwqa46pINy8mNMP4fP0eA",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:47:09.627000+08:00",
+        "turn": 1,
+        "step": 6,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "0Rwqa8XLOoTH4t4PnLHtCA",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:47:48.311000+08:00",
+        "turn": 1,
+        "step": 7,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "8Rwqa7rVBZ_O4t4Pste4sQ4",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:48:33.911000+08:00",
+        "turn": 1,
+        "step": 8,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "Fx0qa72TFKyRjuMPjcS6gQE",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:49:58.436000+08:00",
+        "turn": 1,
+        "step": 9,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "RB0qa4KSBfLJ4t4P4KnLyAg",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:50:09.202000+08:00",
+        "turn": 1,
+        "step": 10,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "nB0qa_CDGNzP4t4PneiboQ8",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:50:54.860000+08:00",
+        "turn": 1,
+        "step": 11,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "yB0qa42tBYuj694PpKySqAY",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:52:09.746000+08:00",
+        "turn": 1,
+        "step": 12,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "FB4qa4-LJIez694P9drd8QI",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:52:37.304000+08:00",
+        "turn": 1,
+        "step": 13,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "Hh4qa5OIGL-5694PuZHjoAo",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:52:57.299000+08:00",
+        "turn": 1,
+        "step": 14,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "Ox4qa4uzDNy8mNMP4fP0eA",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:53:15.568000+08:00",
+        "turn": 1,
+        "step": 15,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "TR4qa9SnA73e694PxtS76A0",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:53:28.299000+08:00",
+        "turn": 1,
+        "step": 16,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "YR4qa6PhEaKo4t4PkJ_CyQw",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:53:48.702000+08:00",
+        "turn": 1,
+        "step": 17,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "bR4qa6iBMZv-qfkP6ZKukAo",
+        "blocks": 4,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:54:05.318000+08:00",
+        "turn": 1,
+        "step": 18,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "gh4qa4adM5KxmNMPmMvlsAo",
+        "blocks": 1,
+        "sig": 0
+      }
+    ]
+  },
+  "current": {
+    "path": "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/current-session-storage.jsonl",
+    "sha256": "c39272d26c49b7fd010d88728abd9f32d5c915d99feb63a10178a7b2a803fb90",
+    "lines": 221,
+    "assistantCount": 27,
+    "providers": {
+      "google": 27
+    },
+    "models": {
+      "gemini-4-neon": 27
+    },
+    "apis": {
+      "google-generative-ai": 27
+    },
+    "responseIdCount": 27,
+    "distinctResponseIds": 27,
+    "replayBlocks": 65,
+    "blocksWithThoughtSignature": 24,
+    "modelVersionOccurrences": 0,
+    "modelSelections": [
+      {
+        "time": "2026-12-22T14:42:46.395000+08:00",
+        "data": {
+          "provider": "google",
+          "model": "gemini-4-neon"
+        }
+      }
+    ],
+    "turns": [
+      {
+        "type": "turn/start",
+        "time": "2026-12-22T14:43:19.642000+08:00",
+        "data": {
+          "turn": 1
+        }
+      },
+      {
+        "type": "turn/end",
+        "time": "2026-12-22T14:54:05.567000+08:00",
+        "data": {
+          "turn": 1,
+          "reason": {
+            "kind": "completed"
+          }
+        }
+      },
+      {
+        "type": "turn/start",
+        "time": "2026-12-22T16:19:43.615000+08:00",
+        "data": {
+          "turn": 2
+        }
+      },
+      {
+        "type": "turn/end",
+        "time": "2026-12-22T16:20:14.014000+08:00",
+        "data": {
+          "turn": 2,
+          "reason": {
+            "kind": "completed"
+          }
+        }
+      },
+      {
+        "type": "turn/start",
+        "time": "2026-12-22T16:20:47.150000+08:00",
+        "data": {
+          "turn": 3
+        }
+      },
+      {
+        "type": "turn/end",
+        "time": "2026-12-22T16:22:03.797000+08:00",
+        "data": {
+          "turn": 3,
+          "reason": {
+            "kind": "completed"
+          }
+        }
+      }
+    ],
+    "userMessages": [
+      {
+        "time": "2026-12-22T14:43:19.723000+08:00",
+        "text": "[{\"type\": \"text\", \"text\": \"制作一个鹈鹕骑车的超炫酷3d的类似GTA风格游戏，偏赛博风，质量精美一点，有更高的自由可玩性的网页游。禁止查看本地其它鹈鹕作品，不能抄袭。\"}]"
+      },
+      {
+        "time": "2026-12-22T16:19:43.713000+08:00",
+        "text": "[{\"type\": \"text\", \"text\": \"启动游戏我测试\"}]"
+      },
+      {
+        "time": "2026-12-22T16:20:47.230000+08:00",
+        "text": "[{\"type\": \"text\", \"text\": \"归档\"}]"
+      }
+    ],
+    "assistantRows": [
+      {
+        "time": "2026-12-22T14:43:28.073000+08:00",
+        "turn": 1,
+        "step": 1,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "CRwqa56rMZDO4t4P2OLA6AQ",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:43:56.921000+08:00",
+        "turn": 1,
+        "step": 2,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "Exwqa4HhEeaj694P9Inv6Aw",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:44:18.778000+08:00",
+        "turn": 1,
+        "step": 3,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "MBwqa-zoI6GymNMP6uqK8AM",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:44:32.001000+08:00",
+        "turn": 1,
+        "step": 4,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "Sxwqa4iMGLq14t4Ps4T02QQ",
+        "blocks": 4,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:46:39.337000+08:00",
+        "turn": 1,
+        "step": 5,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "khwqa46pINy8mNMP4fP0eA",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:47:09.627000+08:00",
+        "turn": 1,
+        "step": 6,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "0Rwqa8XLOoTH4t4PnLHtCA",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:47:48.311000+08:00",
+        "turn": 1,
+        "step": 7,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "8Rwqa7rVBZ_O4t4Pste4sQ4",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:48:33.911000+08:00",
+        "turn": 1,
+        "step": 8,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "Fx0qa72TFKyRjuMPjcS6gQE",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:49:58.436000+08:00",
+        "turn": 1,
+        "step": 9,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "RB0qa4KSBfLJ4t4P4KnLyAg",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:50:09.202000+08:00",
+        "turn": 1,
+        "step": 10,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "nB0qa_CDGNzP4t4PneiboQ8",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:50:54.860000+08:00",
+        "turn": 1,
+        "step": 11,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "yB0qa42tBYuj694PpKySqAY",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:52:09.746000+08:00",
+        "turn": 1,
+        "step": 12,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "FB4qa4-LJIez694P9drd8QI",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:52:37.304000+08:00",
+        "turn": 1,
+        "step": 13,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "Hh4qa5OIGL-5694PuZHjoAo",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:52:57.299000+08:00",
+        "turn": 1,
+        "step": 14,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "Ox4qa4uzDNy8mNMP4fP0eA",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:53:15.568000+08:00",
+        "turn": 1,
+        "step": 15,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "TR4qa9SnA73e694PxtS76A0",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:53:28.299000+08:00",
+        "turn": 1,
+        "step": 16,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "YR4qa6PhEaKo4t4PkJ_CyQw",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:53:48.702000+08:00",
+        "turn": 1,
+        "step": 17,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "bR4qa6iBMZv-qfkP6ZKukAo",
+        "blocks": 4,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T14:54:05.318000+08:00",
+        "turn": 1,
+        "step": 18,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "gh4qa4adM5KxmNMPmMvlsAo",
+        "blocks": 1,
+        "sig": 0
+      },
+      {
+        "time": "2026-12-22T16:19:51.669000+08:00",
+        "turn": 2,
+        "step": 1,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "oTIqa-3MNtLY4t4PkY2nmAs",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T16:20:01.399000+08:00",
+        "turn": 2,
+        "step": 2,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "rDIqa9xJjruO4w-g7K7wCQ",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T16:20:13.822000+08:00",
+        "turn": 2,
+        "step": 3,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "uTIqa_DjAvak694PqdCG6Qw",
+        "blocks": 1,
+        "sig": 0
+      },
+      {
+        "time": "2026-12-22T16:21:06.351000+08:00",
+        "turn": 3,
+        "step": 1,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "5DIqa4_lObSz4t4P-OnroAs",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T16:21:14.604000+08:00",
+        "turn": 3,
+        "step": 2,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "9zIqa5-sOtap4t4Pn5bHgQc",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T16:21:21.144000+08:00",
+        "turn": 3,
+        "step": 3,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "_jIqa_ufJabO4t4Pjp6L2AE",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T16:21:34.176000+08:00",
+        "turn": 3,
+        "step": 4,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "AzMqa8rtLYWomNMPltqQ6As",
+        "blocks": 3,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T16:21:54.557000+08:00",
+        "turn": 3,
+        "step": 5,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "FDMqa6vgJ5DO4t4P2OLA6AQ",
+        "blocks": 2,
+        "sig": 1
+      },
+      {
+        "time": "2026-12-22T16:22:03.548000+08:00",
+        "turn": 3,
+        "step": 6,
+        "provider": "google",
+        "model": "gemini-4-neon",
+        "api": "google-generative-ai",
+        "responseId": "JjMqa4DTHeK94t4Ps_OTiAw",
+        "blocks": 1,
+        "sig": 0
+      }
+    ]
+  },
+  "prefixIdentical": true,
+  "delta": {
+    "assistantCount": 9,
+    "responseIdCount": 9,
+    "distinctResponseIds": 9,
+    "replayBlocks": 18,
+    "blocksWithThoughtSignature": 7,
+    "modelVersionOccurrences": 0
+  },
+  "sampledAt": "2026-12-22T16:38:48.859123+08:00"
+}

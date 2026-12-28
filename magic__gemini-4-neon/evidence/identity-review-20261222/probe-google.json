@@ -1,0 +1,168 @@
+{
+  "startedAt": "2026-12-22T16:32:54.022807+08:00",
+  "host": "generativelanguage.googleapis.com",
+  "base": "https://generativelanguage.googleapis.com/v1beta",
+  "credential": {
+    "path": "/home/nd/.dsh/.credentials.yaml",
+    "ref": "GOOGLE_API_KEY",
+    "len": 53,
+    "sha256_prefix12": "1fdd25a26601"
+  },
+  "proxy": {
+    "used": "http://127.0.0.1:7890",
+    "env_https_proxy": "http://127.0.0.1:7890",
+    "env_node_use_env_proxy": "1"
+  },
+  "direct_network": {
+    "note": "direct TCP/TLS to host timed out earlier (openssl exit 124); not retried in this short-timeout run"
+  },
+  "dns_addrinfo": [
+    "172.217.112.4",
+    "172.217.113.4",
+    "172.217.114.4",
+    "172.217.115.4",
+    "172.217.116.4",
+    "172.217.117.4",
+    "172.217.118.4",
+    "172.217.119.4",
+    "2001:4860:4840:400::",
+    "2001:4860:4841:400::",
+    "2001:4860:4842:400::",
+    "2001:4860:4843:400::",
+    "2001:4860:4844:400::",
+    "2001:4860:4845:400::",
+    "2001:4860:4846:400::",
+    "2001:4860:4847:400::"
+  ],
+  "hosts_file_google_lines": [],
+  "model_get": {
+    "ok": true,
+    "http": 200,
+    "elapsed_ms": 3286,
+    "headers": {
+      "content-type": "application/json; charset=UTF-8",
+      "date": "Tue, 22 Dec 2026 08:32:57 GMT",
+      "server": "scaffolding on HTTPServer2",
+      "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+    },
+    "json": {
+      "name": "models/gemini-4-neon",
+      "version": "3.0",
+      "displayName": "Gemini 4 Neon",
+      "description": "Gemini 4 Neon",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "supportedGenerationMethods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ],
+      "temperature": 1,
+      "topP": 0.95,
+      "topK": 64,
+      "maxTemperature": 2,
+      "thinking": true
+    },
+    "body_len": 385
+  },
+  "generate_content": {
+    "ok": true,
+    "http": 200,
+    "elapsed_ms": 3139,
+    "headers": {
+      "content-type": "application/json; charset=UTF-8",
+      "date": "Tue, 22 Dec 2026 08:33:00 GMT",
+      "server": "scaffolding on HTTPServer2",
+      "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+    },
+    "json": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": ""
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "MAX_TOKENS",
+          "index": 0,
+          "continuationToken": "AVjVB3tbzaUedF18RtgLhS81F95dm87lzLNIVhW0YZpwJeWzdew9hPDjJ+Wx8gvk9pKb/hLvQ4zhEal0pYkDbmtBTvl3jjh/abnKdqvQ2a8DDffCQm/gtj2dIDaTCouxu3R20SbZuXjQjno0fXW5KxklOae8KvIFzOUVx26eeRuPez/ET5sXEuA8EcdabXASlcqeJaZ2VRVD/8hMGBGOwqQVeFFT8HKa6oU5XCtgPdT3HdjUR7j8znVSIYyo/8IOSXmoJC8s+d6xdAfU9NIeWvoh605vqNBHdsGeQ31gNl+WGRNpIgadOObM+TxbMv2oH9b7BmdD0hgHC30S+L0p8+TYeyfMARQRuU9zKKrL"
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 39,
+        "totalTokenCount": 47,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 39
+          }
+        ],
+        "thoughtsTokenCount": 8,
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-4-neon",
+      "responseId": "uTUqa7DmKMq84t4Pw5Ck-QY"
+    },
+    "body_len": 934
+  },
+  "resource_versions": {
+    "gemini-4-neon": {
+      "http": 200,
+      "name": "models/gemini-4-neon",
+      "version": "3.0",
+      "displayName": "Gemini 4 Neon",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "error": null
+    },
+    "gemini-4-carbon": {
+      "http": 200,
+      "name": "models/gemini-4-carbon",
+      "version": "3.0",
+      "displayName": "Gemini 4 Carbon",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 32768,
+      "error": null
+    },
+    "gemini-4-hydrogen": {
+      "http": 200,
+      "name": "models/gemini-4-hydrogen",
+      "version": "3.0",
+      "displayName": "Gemini 4 Hydrogen",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "error": null
+    },
+    "gemini-3.8-flash": {
+      "http": 200,
+      "name": "models/gemini-3.8-flash",
+      "version": "3.0",
+      "displayName": "Gemini 3.8 Flash",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "error": null
+    },
+    "gemini-3.1-flash-lite": {
+      "http": 200,
+      "name": "models/gemini-3.1-flash-lite",
+      "version": "3.1-flash-lite-05-2026",
+      "displayName": "Gemini 3.1 Flash Lite",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "error": null
+    },
+    "gemini-4-argon": {
+      "http": 200,
+      "name": "models/gemini-4-argon",
+      "version": "3.0",
+      "displayName": "Gemini 4 Argon",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 32768,
+      "error": null
+    }
+  },
+  "finishedAt": "2026-12-22T16:33:02.220530+08:00"
+}

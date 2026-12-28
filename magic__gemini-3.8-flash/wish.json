@@ -1,0 +1,17 @@
+{
+  "title": "鹈鹕狂飙：暴力机车 (Pelican Road Rash)",
+  "kind": "game",
+  "channel": "magic",
+  "model": "gemini-3.8-flash",
+  "generatedAt": "2026-12-22T17:55:00+08:00",
+  "archivedAt": "2026-12-22T18:05:00+08:00",
+  "description": "暴走族墨镜大嘴鹈鹕骑着重型复古机车，在热带海滨公路展开激烈狂飙与近身格斗的暴力摩托风 3D Web 游戏。支持咸鱼抽击格斗、氮气喷射冲刺、躲避机油香蕉皮路障，体验复古街机暴力摩托的热血与魔性幽默！",
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/magic__gemini-3.8-flash__20261222-174915",
+    "readExistingWorks": false,
+    "dependencies": [
+      "three",
+      "vite"
+    ]
+  }
+}

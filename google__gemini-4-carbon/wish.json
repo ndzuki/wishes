@@ -1,0 +1,58 @@
+{
+  "title": "BEAK RASH 66 · 铁喙狂飙：暴力鹈鹕公路战",
+  "kind": "3D 网页游戏",
+  "channel": "google",
+  "model": "gemini-4-carbon",
+  "prompt": "鹈鹕骑车，做成暴力摩托风格的游戏。",
+  "generatedAt": "2026-12-22T18:06:00+08:00",
+  "archivedAt": "2026-12-22T18:09:00+08:00",
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/google__gemini-4-carbon__20261222-174713",
+    "readExistingWorks": false,
+    "dependencies": ["three", "vite", "typescript"]
+  },
+  "allowlist": [
+    { "token": "osc.frequency.linearRampToValueAtTime", "reason": "标准 Web Audio OscillatorNode API 属性链" },
+    { "token": "this.sunLight.castShadow", "reason": "通用 Three.js DirectionalLight 阴影开关写法" },
+    { "token": "this.sunLight.shadow.mapSize.set", "reason": "通用 Three.js DirectionalLight 阴影贴图尺寸调用" },
+    { "token": "this.hemiLight.color.setHex", "reason": "通用 Three.js HemisphereLight 颜色设置 API" },
+    { "token": "this.hemiLight.groundColor.setHex", "reason": "通用 Three.js HemisphereLight 地面色设置 API" },
+    { "token": "this.rivals.push", "reason": "通用竞速游戏对手数组 push 调用" },
+    { "token": "this.traffic.push", "reason": "通用竞速游戏车流数组 push 调用" },
+    { "token": "this.obstacles.push", "reason": "通用赛道障碍数组 push 调用" },
+    { "token": "this.player.nitro", "reason": "通用竞速游戏玩家氮气属性访问" },
+    { "token": "this.keys.has", "reason": "通用键盘 Set.has 状态查询" },
+    { "token": "this.keys.add", "reason": "通用键盘 Set.add 状态记录" },
+    { "token": "this.keys.delete", "reason": "通用键盘 Set.delete 状态释放" },
+    { "token": "this.canvas.addEventListener", "reason": "标准 DOM Canvas 事件监听" },
+    { "token": "getBoundingClientRect", "reason": "标准 DOM Element.getBoundingClientRect API" },
+    { "token": "maxTouchPoints", "reason": "标准 DOM Navigator.maxTouchPoints API" },
+    { "token": "multiplyScalar", "reason": "标准 Three.js Color/Vector3.multiplyScalar API" },
+    { "token": "engineFilter", "reason": "通用引擎音频滤波器变量名" },
+    { "token": "playPelicanSquawk", "reason": "鹈鹕主题通用音效方法英文直译" },
+    { "token": "ROAD_HALF_WIDTH", "reason": "通用公路半宽常量命名" },
+    { "token": "hud-stage-name", "reason": "通用 HUD 关卡名 DOM ID" },
+    { "token": "hud-progress-fill", "reason": "通用 HUD 进度条填充 DOM ID" },
+    { "token": "btn-next-stage", "reason": "通用下一关按钮 DOM ID" },
+    { "token": "attackCooldown", "reason": "通用动作游戏攻击冷却字段名" },
+    { "token": "currentStage", "reason": "通用当前关卡字段名" },
+    { "token": "handleResize", "reason": "通用窗口缩放回调方法名" },
+    { "token": "featherColor", "reason": "鸟类主题通用羽毛颜色字段名" },
+    { "token": "leftLegPivot", "reason": "通用双足角色左腿骨骼枢轴名" },
+    { "token": "rightLegPivot", "reason": "通用双足角色右腿骨骼枢轴名" },
+    { "token": "roadPositions", "reason": "通用道路顶点缓冲数组名" },
+    { "token": "引擎缸体", "reason": "通用摩托车部位中文名词" },
+    { "token": "氮气尾焰", "reason": "通用赛车尾焰中文名词" },
+    { "token": "世界坐标", "reason": "通用 3D 图形学标准术语" }
+  ],
+  "evidence": {
+    "channelAndModel": "DSH session-edb0ba13-6f17-48d4-b5ed-f8536cbf8027 model/selection seq=3: provider=google, model=gemini-4-carbon",
+    "verification": "tsc --noEmit && vite build 通过；Playwright Headless 实机游玩三张地图、近战夺刃与巡警追击，Console 0 errors"
+  },
+  "stats": {
+    "sourceLines": 3937,
+    "stages": 3,
+    "bikes": 3,
+    "weapons": 5
+  }
+}

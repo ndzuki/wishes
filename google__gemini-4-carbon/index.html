@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BEAK RASH 66 · 铁喙狂飙：暴力鹈鹕公路战</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='50' font-size='48'>🦤</text></svg>" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="road-canvas"></canvas>
+
+    <!-- 顶部街机后视镜 + 赛况栏 -->
+    <div id="hud-top" class="hidden">
+      <div class="hud-stat-box">
+        <div class="stat-label">STAGE</div>
+        <div id="hud-stage-name" class="stat-value">海湾栈道</div>
+      </div>
+
+      <div class="hud-stat-box rank-box">
+        <div class="stat-label">POS</div>
+        <div class="stat-value"><span id="hud-rank">8</span><small>/8</small></div>
+      </div>
+
+      <!-- 真实 3D 后视镜框 -->
+      <div id="mirror-frame">
+        <div class="mirror-bezel">REAR VIEW · 后视警戒</div>
+        <div id="mirror-viewport"></div>
+        <div id="cop-alert-lamp" class="hidden">🚨 铁喙巡警追缉中 🚨</div>
+      </div>
+
+      <div class="hud-stat-box">
+        <div class="stat-label">DIST</div>
+        <div class="stat-value"><span id="hud-dist">4.2</span><small>km</small></div>
+      </div>
+
+      <div class="hud-stat-box">
+        <div class="stat-label">BOUNTY</div>
+        <div class="stat-value gold">$<span id="hud-cash">0</span></div>
+      </div>
+    </div>
+
+    <!-- 中央打击连段/击倒大字提示 -->
+    <div id="center-banner" class="hidden"></div>
+    <div id="damage-flash"></div>
+
+    <!-- 经典暴力摩托风格底部街机仪表台 -->
+    <div id="arcade-dash" class="hidden">
+      <!-- 左侧：玩家鹈鹕状态与大喉囊氮气 -->
+      <div class="dash-panel player-panel">
+        <div class="panel-header">
+          <span class="badge-tag">RIDER</span>
+          <span id="hud-bike-name">锈锚 250</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-title">STAMINA</span>
+          <div class="bar-track"><div id="hud-player-hp" class="bar-fill hp-fill"></div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-title">POUCH N2O</span>
+          <div class="bar-track"><div id="hud-player-nitros" class="bar-fill nitro-fill"></div></div>
+        </div>
+        <div class="pouch-hint" id="hud-pouch-hint">喉囊空置 · 靠近对手抢夺或吞鱼蓄氮</div>
+      </div>
+
+      <!-- 中央：双圆机械转速/时速表 + 赛道进度条 -->
+      <div class="dash-center">
+        <div class="gauge-dial">
+          <div id="hud-speed-num">000</div>
+          <div class="gauge-unit">KM/H</div>
+          <div class="gear-tag">GEAR <span id="hud-gear">1</span></div>
+        </div>
+        <div class="progress-strip">
+          <div class="progress-track">
+            <div id="hud-progress-fill"></div>
+            <div id="hud-progress-pin">🦤</div>
+          </div>
+          <div class="controls-mini">
+            <span>[A/D] 压弯</span>
+            <span>[W/S] 油门/刹</span>
+            <span>[J/Q] 左挥击</span>
+            <span>[L/E] 右挥击</span>
+            <span>[K/F] 猛踹</span>
+            <span>[Space] 喉囊氮气</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：当前武器 & 最近锁定宿敌血条 -->
+      <div class="dash-panel combat-panel">
+        <div class="weapon-slot">
+          <div id="hud-weapon-icon" class="weapon-icon">🪽</div>
+          <div class="weapon-meta">
+            <div id="hud-weapon-name" class="weapon-title">铁翼肉搏</div>
+            <div id="hud-weapon-dur" class="weapon-sub">无限耐久 · 可空手夺刃</div>
+          </div>
+        </div>
+        <div id="rival-box" class="rival-status">
+          <div class="rival-header">
+            <span id="hud-rival-name">附近无对手</span>
+            <span id="hud-rival-tag" class="rival-side">--</span>
+          </div>
+          <div class="bar-track rival-track">
+            <div id="hud-rival-hp" class="bar-fill rival-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 移动端/触屏虚拟按键 -->
+    <div id="touch-controls" class="hidden">
+      <div class="touch-left">
+        <button id="btn-left" class="t-btn">◀</button>
+        <button id="btn-right" class="t-btn">▶</button>
+      </div>
+      <div class="touch-right">
+        <button id="btn-hit-l" class="t-btn atk">左击</button>
+        <button id="btn-kick" class="t-btn kick">踹车</button>
+        <button id="btn-hit-r" class="t-btn atk">右击</button>
+        <button id="btn-nitro" class="t-btn nitro">氮气</button>
+      </div>
+    </div>
+
+    <!-- 主菜单 / 标题画面 -->
+    <div id="menu-screen" class="overlay-screen">
+      <div class="poster-card">
+        <div class="road-sign">ROUTE 66 · PELICAN BRAWL</div>
+        <h1 class="game-logo">BEAK RASH <span>66</span></h1>
+        <p class="subtitle">铁喙狂飙 · 鹈鹕公路格斗竞速</p>
+
+        <div class="stage-picker">
+          <div class="section-title">选择巡回赛段</div>
+          <div id="stage-cards" class="stage-grid"></div>
+        </div>
+
+        <div class="garage-strip">
+          <div class="section-title">黑市鱼港车库 · 赏金 $<span id="menu-cash">0</span></div>
+          <div id="bike-cards" class="bike-grid"></div>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-start-race" class="primary-cta">拧满油门 · 发车开干</button>
+          <button id="btn-toggle-audio" class="secondary-cta">🔊 摇滚引擎：开</button>
+        </div>
+
+        <div class="howto-box">
+          <div><strong>街头法则：</strong>并排贴近敌方飞鸟骑手，用 <b>J / Q（左侧）</b> 或 <b>L / E（右侧）</b> 抡起冰冻旗鱼、管钳、铁链砸翻他们！空手命中持械对手可直接<b>夺取武器塞入喉囊</b>。</div>
+          <div><strong>飞脚与警车：</strong>按 <b>K / F</b> 向最近一侧猛踹，把对手踹进仙人掌或迎面货车！小心后视镜里的<b>黑白警用重机</b>，被警棍抽倒会直接扣缴赏金！</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 结算画面 -->
+    <div id="result-screen" class="overlay-screen hidden">
+      <div class="poster-card result-card">
+        <div id="res-badge" class="road-sign">RACE FINISHED</div>
+        <h2 id="res-title" class="result-heading">冲线战报</h2>
+        <p id="res-flavor" class="result-flavor"></p>
+
+        <div class="stats-grid">
+          <div class="stat-tile"><span>最终名次</span><strong id="res-rank">1st</strong></div>
+          <div class="stat-tile"><span>击坠骑手</span><strong id="res-ko">0</strong></div>
+          <div class="stat-tile"><span>夺取兵器</span><strong id="res-steal">0</strong></div>
+          <div class="stat-tile"><span>本场赏金</span><strong id="res-bounty" class="gold">$0</strong></div>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-next-stage" class="primary-cta">返回车库 / 下一战</button>
+          <button id="btn-retry-stage" class="secondary-cta">再干一局</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

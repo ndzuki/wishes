@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>鹈鹕环岛冲刺 3D · Pelican Grand Prix</title>
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- 赛中 HUD -->
+    <div id="hud" class="hidden">
+      <!-- 左上：名次、圈数、时间 -->
+      <div class="hud-top-left">
+        <div class="rank-badge" id="rank-badge">
+          <span class="rank-num" id="rank-num">1</span><span class="rank-suffix" id="rank-suffix">st</span>
+          <span class="rank-total">/ 4</span>
+        </div>
+        <div class="info-pill">
+          <div class="info-row">
+            <span class="label">圈数</span>
+            <span class="value" id="lap-display">1 / 3</span>
+          </div>
+          <div class="info-row">
+            <span class="label">计时</span>
+            <span class="value mono" id="time-display">00:00.00</span>
+          </div>
+          <div class="info-row">
+            <span class="label">金币</span>
+            <span class="value coin-val">🪙 <span id="coin-display">0</span>/10</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中上：道具槽 -->
+      <div class="hud-top-center">
+        <div class="item-slot" id="item-slot">
+          <div class="item-icon" id="item-icon">—</div>
+          <div class="item-name" id="item-name">空槽</div>
+        </div>
+        <div class="item-hint" id="item-hint">按 E / Enter 使用道具</div>
+      </div>
+
+      <!-- 右上：静音与重置按钮 -->
+      <div class="hud-top-right">
+        <button class="icon-btn" id="btn-mute" title="开关音效 (M)">🔊</button>
+        <button class="icon-btn" id="btn-reset" title="重置回赛道 (R)">↺</button>
+      </div>
+
+      <!-- 中央大字提示（倒计时 / FINAL LAP / 火箭起步 / 逆行） -->
+      <div class="center-banner" id="center-banner"></div>
+      <div class="toast-feed" id="toast-feed"></div>
+
+      <!-- 左下：小地图 -->
+      <div class="hud-bottom-left">
+        <canvas id="minimap-canvas" width="170" height="170"></canvas>
+      </div>
+
+      <!-- 右下：速度表与漂移蓄力 -->
+      <div class="hud-bottom-right">
+        <div class="drift-meter-wrap" id="drift-meter-wrap">
+          <div class="drift-label" id="drift-label">漂移蓄力</div>
+          <div class="drift-bar-bg">
+            <div class="drift-bar-fill" id="drift-bar-fill"></div>
+          </div>
+        </div>
+        <div class="speedometer">
+          <span class="speed-num" id="speed-num">0</span>
+          <span class="speed-unit">KM/H</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 开始界面 -->
+    <div id="start-screen" class="overlay">
+      <div class="title-card">
+        <div class="badge-top">3D KART RACING</div>
+        <h1 class="game-title">
+          <span class="title-accent">鹈鹕</span>环岛冲刺
+        </h1>
+        <p class="subtitle">PELICAN GRAND PRIX 3D</p>
+
+        <div class="lap-selector">
+          <span>比赛圈数：</span>
+          <button class="lap-btn" data-laps="2">2 圈</button>
+          <button class="lap-btn active" data-laps="3">3 圈</button>
+          <button class="lap-btn" data-laps="5">5 圈</button>
+        </div>
+
+        <button id="btn-start" class="primary-btn">开始比赛 🏁</button>
+
+        <div class="controls-grid">
+          <div class="ctrl-item"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或 方向键：油门 / 转向</div>
+          <div class="ctrl-item"><kbd>Shift</kbd> / <kbd>Space</kbd>：跳跃 & 三段蓄力漂移</div>
+          <div class="ctrl-item"><kbd>E</kbd> / <kbd>Enter</kbd>：使用道具</div>
+          <div class="ctrl-item"><kbd>R</kbd> 回正赛道 · <kbd>M</kbd> 静音</div>
+        </div>
+        <p class="pro-tip">💡 技巧：倒计时「2」即将结束时按住油门，可触发<b>火箭起步</b>！</p>
+      </div>
+    </div>
+
+    <!-- 冲线结算界面 -->
+    <div id="finish-screen" class="overlay hidden">
+      <div class="finish-card">
+        <div class="finish-trophy" id="finish-trophy">🏆</div>
+        <h2 class="finish-title" id="finish-title">第 1 名！</h2>
+        <div class="finish-stats">
+          <div class="stat-box">
+            <div class="stat-label">总用时</div>
+            <div class="stat-val mono" id="finish-total-time">00:00.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">最佳单圈</div>
+            <div class="stat-val mono" id="finish-best-lap">00:00.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">收集金币</div>
+            <div class="stat-val" id="finish-coins">0</div>
+          </div>
+        </div>
+        <div class="standings-list" id="standings-list"></div>
+        <button id="btn-restart" class="primary-btn">再来一局 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

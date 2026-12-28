@@ -1,0 +1,1284 @@
+{
+  "scannedAt": "2026-12-22T16:37:17.590588+08:00",
+  "scope": {},
+  "profiles": [
+    {
+      "label": "current-web",
+      "path": "/home/nd/.dsh/profiles/web/cordis.patch.yml",
+      "exists": true,
+      "sha256": "bfd128c3b4292be6729c4e03913107ce9195e99c0666ce0d7ee8b29dd80d9e09",
+      "top_type": "list",
+      "default_model": {
+        "provider": "pi",
+        "model": "gemini-4-neon"
+      },
+      "providers": {
+        "magic": {
+          "api": "openai-completions",
+          "baseURL": "https://gateway.magicrew.io/v1",
+          "apiKeyEnv": "MAGIC_API_KEY",
+          "displayName": "Magic",
+          "headers": null,
+          "has_gemini_4_neon": false,
+          "model_count": 1,
+          "model_ids": null
+        },
+        "ss": {
+          "api": "anthropic-messages",
+          "baseURL": "https://genaiapi.cloudsway.net/v1",
+          "apiKeyEnv": "SS_API_KEY",
+          "displayName": "xiaosu",
+          "headers": null,
+          "has_gemini_4_neon": false,
+          "model_count": 5,
+          "model_ids": null
+        },
+        "pi": {
+          "api": "openai-completions",
+          "baseURL": "https://www.pivoxapi.com/v1",
+          "apiKeyEnv": "PI_API_KEY",
+          "displayName": "pivox",
+          "headers": null,
+          "has_gemini_4_neon": true,
+          "model_count": 6,
+          "model_ids": null
+        },
+        "fk": {
+          "api": "openai-completions",
+          "baseURL": "https://sp5f1mgsbat2jb9scs6t3.apigateway-cn-beijing.volceapi.com/v1",
+          "apiKeyEnv": "FK_API_KEY",
+          "displayName": "volcengine-gateway",
+          "headers": null,
+          "has_gemini_4_neon": false,
+          "model_count": 1,
+          "model_ids": null
+        },
+        "fm": {
+          "api": "openai-completions",
+          "baseURL": "https://model-api.xiaosuai.com/v1",
+          "apiKeyEnv": "FM_API_KEY",
+          "displayName": "fusionmodel",
+          "headers": null,
+          "has_gemini_4_neon": false,
+          "model_count": 2,
+          "model_ids": null
+        },
+        "google": {
+          "api": null,
+          "baseURL": null,
+          "apiKeyEnv": "GOOGLE_API_KEY",
+          "displayName": null,
+          "headers": null,
+          "has_gemini_4_neon": true,
+          "model_count": 5,
+          "model_ids": [
+            "gemini-3.1-flash-lite",
+            "gemini-4-argon",
+            "gemini-4-carbon",
+            "gemini-4-hydrogen",
+            "gemini-4-neon"
+          ]
+        },
+        "volcengine": {
+          "api": "openai-responses",
+          "baseURL": "https://ark.cn-beijing.volces.com/api/v3",
+          "apiKeyEnv": "VOLCENGINE_API_KEY",
+          "displayName": null,
+          "headers": null,
+          "has_gemini_4_neon": false,
+          "model_count": 1,
+          "model_ids": null
+        }
+      },
+      "all_provider_names": [
+        "magic",
+        "ss",
+        "pi",
+        "fk",
+        "fm",
+        "google",
+        "volcengine"
+      ]
+    },
+    {
+      "label": "root",
+      "path": "/home/nd/.dsh/cordis.patch.yml",
+      "exists": true,
+      "sha256": "aa20162625dba8a22a1febc1174d20eb9af1525e50bb445a8a306c58ca06e5dd",
+      "top_type": "list",
+      "default_model": null,
+      "providers": {},
+      "all_provider_names": []
+    },
+    {
+      "label": "profile-web",
+      "path": "/home/nd/.dsh/profiles/web/cordis.patch.yml",
+      "exists": true,
+      "sha256": "bfd128c3b4292be6729c4e03913107ce9195e99c0666ce0d7ee8b29dd80d9e09",
+      "top_type": "list",
+      "default_model": {
+        "provider": "pi",
+        "model": "gemini-4-neon"
+      },
+      "providers": {
+        "magic": {
+          "api": "openai-completions",
+          "baseURL": "https://gateway.magicrew.io/v1",
+          "apiKeyEnv": "MAGIC_API_KEY",
+          "displayName": "Magic",
+          "headers": null,
+          "has_gemini_4_neon": false,
+          "model_count": 1,
+          "model_ids": null
+        },
+        "ss": {
+          "api": "anthropic-messages",
+          "baseURL": "https://genaiapi.cloudsway.net/v1",
+          "apiKeyEnv": "SS_API_KEY",
+          "displayName": "xiaosu",
+          "headers": null,
+          "has_gemini_4_neon": false,
+          "model_count": 5,
+          "model_ids": null
+        },
+        "pi": {
+          "api": "openai-completions",
+          "baseURL": "https://www.pivoxapi.com/v1",
+          "apiKeyEnv": "PI_API_KEY",
+          "displayName": "pivox",
+          "headers": null,
+          "has_gemini_4_neon": true,
+          "model_count": 6,
+          "model_ids": null
+        },
+        "fk": {
+          "api": "openai-completions",
+          "baseURL": "https://sp5f1mgsbat2jb9scs6t3.apigateway-cn-beijing.volceapi.com/v1",
+          "apiKeyEnv": "FK_API_KEY",
+          "displayName": "volcengine-gateway",
+          "headers": null,
+          "has_gemini_4_neon": false,
+          "model_count": 1,
+          "model_ids": null
+        },
+        "fm": {
+          "api": "openai-completions",
+          "baseURL": "https://model-api.xiaosuai.com/v1",
+          "apiKeyEnv": "FM_API_KEY",
+          "displayName": "fusionmodel",
+          "headers": null,
+          "has_gemini_4_neon": false,
+          "model_count": 2,
+          "model_ids": null
+        },
+        "google": {
+          "api": null,
+          "baseURL": null,
+          "apiKeyEnv": "GOOGLE_API_KEY",
+          "displayName": null,
+          "headers": null,
+          "has_gemini_4_neon": true,
+          "model_count": 5,
+          "model_ids": [
+            "gemini-3.1-flash-lite",
+            "gemini-4-argon",
+            "gemini-4-carbon",
+            "gemini-4-hydrogen",
+            "gemini-4-neon"
+          ]
+        },
+        "volcengine": {
+          "api": "openai-responses",
+          "baseURL": "https://ark.cn-beijing.volces.com/api/v3",
+          "apiKeyEnv": "VOLCENGINE_API_KEY",
+          "displayName": null,
+          "headers": null,
+          "has_gemini_4_neon": false,
+          "model_count": 1,
+          "model_ids": null
+        }
+      },
+      "all_provider_names": [
+        "magic",
+        "ss",
+        "pi",
+        "fk",
+        "fm",
+        "google",
+        "volcengine"
+      ]
+    },
+    {
+      "label": "profile-web-root",
+      "path": "/home/nd/.dsh/profiles/web/cordis.yml",
+      "exists": true,
+      "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e",
+      "top_type": "list",
+      "default_model": null,
+      "providers": {},
+      "all_provider_names": []
+    },
+    {
+      "label": "profile-headless",
+      "path": "/home/nd/.dsh/profiles/headless/cordis.patch.yml",
+      "exists": true,
+      "sha256": "8999912c1f77f3b95bc58e82c6f7cc27edb56e8dec10ee5186bc3d2f1dc121e6",
+      "top_type": "list",
+      "default_model": {
+        "provider": "deepseek-official",
+        "model": "deepseek-v4-pro",
+        "reasoningEffort": "high"
+      },
+      "providers": {
+        "bai": {
+          "api": "openai-completions",
+          "baseURL": "https://api.b.ai/v1",
+          "apiKeyEnv": "BAI_API_KEY",
+          "displayName": "BAI",
+          "headers": null,
+          "has_gemini_4_neon": false,
+          "model_count": 3,
+          "model_ids": null
+        }
+      },
+      "all_provider_names": [
+        "bai"
+      ]
+    },
+    {
+      "label": "profile-headless-root",
+      "path": "/home/nd/.dsh/profiles/headless/cordis.yml",
+      "exists": true,
+      "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e",
+      "top_type": "list",
+      "default_model": null,
+      "providers": {},
+      "all_provider_names": []
+    },
+    {
+      "label": "profile-acp",
+      "path": "/home/nd/.dsh/profiles/acp/cordis.patch.yml",
+      "exists": true,
+      "sha256": "b73c40e8c1358d74a62d6697d90302af3ae6b386e157693e0935d9015e54b9ea",
+      "top_type": "list",
+      "default_model": {
+        "provider": "bai",
+        "model": "deepseek-v4.1-flash"
+      },
+      "providers": {
+        "bai": {
+          "api": "openai-completions",
+          "baseURL": "https://api.b.ai/v1",
+          "apiKeyEnv": "BAI_API_KEY",
+          "displayName": "BAI",
+          "headers": null,
+          "has_gemini_4_neon": false,
+          "model_count": 3,
+          "model_ids": null
+        }
+      },
+      "all_provider_names": [
+        "bai"
+      ]
+    },
+    {
+      "label": "profile-acp-root",
+      "path": "/home/nd/.dsh/profiles/acp/cordis.yml",
+      "exists": true,
+      "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e",
+      "top_type": "list",
+      "default_model": null,
+      "providers": {},
+      "all_provider_names": []
+    },
+    {
+      "label": "profile-headless-agent-server",
+      "path": "/home/nd/.dsh/profiles/headless-agent-server/cordis.patch.yml",
+      "exists": true,
+      "sha256": "2311335119a4d5e4703cd6e4f8146953a05bbec320825aeec8df5ba9248d11e8",
+      "top_type": "list",
+      "default_model": null,
+      "providers": {},
+      "all_provider_names": []
+    },
+    {
+      "label": "profile-headless-agent-server-root",
+      "path": "/home/nd/.dsh/profiles/headless-agent-server/cordis.yml",
+      "exists": true,
+      "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e",
+      "top_type": "list",
+      "default_model": null,
+      "providers": {},
+      "all_provider_names": []
+    },
+    {
+      "label": "session-time-web-ca68ac2f",
+      "path": "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/profile-session-ca68ac2f.yml",
+      "exists": true,
+      "sha256": "d7eb842f663efa2a4f90b36e1845661eecf8fe5e865da73cdc38f4f9ee021f00",
+      "top_type": "list",
+      "default_model": {
+        "provider": "fm",
+        "model": "deepseek-v4.1-flash",
+        "reasoningEffort": "max"
+      },
+      "providers": {
+        "magic": {
+          "api": "openai-completions",
+          "baseURL": "https://gateway.magicrew.io/v1",
+          "apiKeyEnv": "MAGIC_API_KEY",
+          "displayName": "Magic",
+          "headers": null,
+          "has_gemini_4_neon": false,
+          "model_count": 1,
+          "model_ids": null
+        },
+        "ss": {
+          "api": "anthropic-messages",
+          "baseURL": "https://genaiapi.cloudsway.net/v1",
+          "apiKeyEnv": "SS_API_KEY",
+          "displayName": "xiaosu",
+          "headers": null,
+          "has_gemini_4_neon": false,
+          "model_count": 5,
+          "model_ids": null
+        },
+        "pi": {
+          "api": "openai-completions",
+          "baseURL": "https://www.pivoxapi.com/v1",
+          "apiKeyEnv": "PI_API_KEY",
+          "displayName": "pivox",
+          "headers": null,
+          "has_gemini_4_neon": true,
+          "model_count": 6,
+          "model_ids": null
+        },
+        "fk": {
+          "api": "openai-completions",
+          "baseURL": "https://sp5f1mgsbat2jb9scs6t3.apigateway-cn-beijing.volceapi.com/v1",
+          "apiKeyEnv": "FK_API_KEY",
+          "displayName": "volcengine",
+          "headers": null,
+          "has_gemini_4_neon": false,
+          "model_count": 2,
+          "model_ids": null
+        },
+        "fm": {
+          "api": "openai-completions",
+          "baseURL": "https://model-api.xiaosuai.com/v1",
+          "apiKeyEnv": "FM_API_KEY",
+          "displayName": "fusionmodel",
+          "headers": null,
+          "has_gemini_4_neon": false,
+          "model_count": 2,
+          "model_ids": null
+        },
+        "google": {
+          "api": null,
+          "baseURL": null,
+          "apiKeyEnv": "GOOGLE_API_KEY",
+          "displayName": null,
+          "headers": null,
+          "has_gemini_4_neon": true,
+          "model_count": 5,
+          "model_ids": [
+            "gemini-3.1-flash-lite",
+            "gemini-4-argon",
+            "gemini-4-carbon",
+            "gemini-4-hydrogen",
+            "gemini-4-neon"
+          ]
+        }
+      },
+      "all_provider_names": [
+        "magic",
+        "ss",
+        "pi",
+        "fk",
+        "fm",
+        "google"
+      ]
+    }
+  ],
+  "history": {
+    "profileCommits": [
+      {
+        "commit": "450fca2f",
+        "date": "2026-12-22 16:27:48 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)"
+      },
+      {
+        "commit": "fa31d402",
+        "date": "2026-12-22 16:22:05 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)"
+      },
+      {
+        "commit": "20415a3f",
+        "date": "2026-12-22 16:14:23 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)"
+      },
+      {
+        "commit": "f9f7e0d1",
+        "date": "2026-12-22 16:02:19 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)"
+      },
+      {
+        "commit": "93304aeb",
+        "date": "2026-12-22 15:07:16 +0800",
+        "subject": "auto(dotfiles): sync 7 file(s)"
+      },
+      {
+        "commit": "072eefed",
+        "date": "2026-12-22 14:51:14 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)"
+      },
+      {
+        "commit": "ca68ac2f",
+        "date": "2026-12-22 12:08:23 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)"
+      },
+      {
+        "commit": "03ed5d60",
+        "date": "2026-12-22 10:33:22 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)"
+      },
+      {
+        "commit": "0cd21387",
+        "date": "2026-12-22 10:20:27 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)"
+      },
+      {
+        "commit": "f4619303",
+        "date": "2026-12-22 10:12:24 +0800",
+        "subject": "auto(dotfiles): sync 2 file(s)"
+      },
+      {
+        "commit": "c54c05ce",
+        "date": "2026-12-21 14:35:30 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)"
+      },
+      {
+        "commit": "53d5bb1d",
+        "date": "2026-12-21 11:13:27 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)"
+      },
+      {
+        "commit": "349f2828",
+        "date": "2026-12-21 11:03:42 +0800",
+        "subject": "auto(dotfiles): sync 2 file(s)"
+      },
+      {
+        "commit": "3b928eac",
+        "date": "2026-12-21 10:35:12 +0800",
+        "subject": "auto(dotfiles): sync 2 file(s)"
+      },
+      {
+        "commit": "15ca5d3e",
+        "date": "2026-12-18 17:36:35 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)"
+      }
+    ],
+    "profileGooglePresence": [
+      {
+        "commit": "450fca2f",
+        "date": "2026-12-22 16:27:48 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)",
+        "google_present": true,
+        "google_baseURL": null,
+        "google_apiKeyEnv": "GOOGLE_API_KEY",
+        "google_keys": [
+          "apiKeyEnv",
+          "models"
+        ],
+        "default_model": {
+          "provider": "pi",
+          "model": "gemini-4-neon"
+        }
+      },
+      {
+        "commit": "fa31d402",
+        "date": "2026-12-22 16:22:05 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)",
+        "google_present": true,
+        "google_baseURL": null,
+        "google_apiKeyEnv": "GOOGLE_API_KEY",
+        "google_keys": [
+          "apiKeyEnv",
+          "models"
+        ],
+        "default_model": {
+          "provider": "fk",
+          "model": "ep-20261203172852-7wf5r"
+        }
+      },
+      {
+        "commit": "20415a3f",
+        "date": "2026-12-22 16:14:23 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)",
+        "google_present": true,
+        "google_baseURL": null,
+        "google_apiKeyEnv": "GOOGLE_API_KEY",
+        "google_keys": [
+          "apiKeyEnv",
+          "models"
+        ],
+        "default_model": {
+          "provider": "fm",
+          "model": "deepseek-v4.1-flash"
+        }
+      },
+      {
+        "commit": "f9f7e0d1",
+        "date": "2026-12-22 16:02:19 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)",
+        "google_present": true,
+        "google_baseURL": null,
+        "google_apiKeyEnv": "GOOGLE_API_KEY",
+        "google_keys": [
+          "apiKeyEnv",
+          "models"
+        ],
+        "default_model": {
+          "provider": "fk",
+          "model": "ep-20261203172852-7wf5r",
+          "reasoningEffort": "max"
+        }
+      },
+      {
+        "commit": "93304aeb",
+        "date": "2026-12-22 15:07:16 +0800",
+        "subject": "auto(dotfiles): sync 7 file(s)",
+        "google_present": true,
+        "google_baseURL": null,
+        "google_apiKeyEnv": "GOOGLE_API_KEY",
+        "google_keys": [
+          "apiKeyEnv",
+          "models"
+        ],
+        "default_model": {
+          "provider": "volcengine",
+          "model": "coze-2-2-turbo-261215"
+        }
+      },
+      {
+        "commit": "072eefed",
+        "date": "2026-12-22 14:51:14 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)",
+        "google_present": true,
+        "google_baseURL": null,
+        "google_apiKeyEnv": "GOOGLE_API_KEY",
+        "google_keys": [
+          "apiKeyEnv",
+          "models"
+        ],
+        "default_model": {
+          "provider": "fm",
+          "model": "deepseek-v4.1-flash"
+        }
+      },
+      {
+        "commit": "ca68ac2f",
+        "date": "2026-12-22 12:08:23 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)",
+        "google_present": true,
+        "google_baseURL": null,
+        "google_apiKeyEnv": "GOOGLE_API_KEY",
+        "google_keys": [
+          "apiKeyEnv",
+          "models"
+        ],
+        "default_model": {
+          "provider": "fm",
+          "model": "deepseek-v4.1-flash",
+          "reasoningEffort": "max"
+        }
+      },
+      {
+        "commit": "03ed5d60",
+        "date": "2026-12-22 10:33:22 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)",
+        "google_present": true,
+        "google_baseURL": null,
+        "google_apiKeyEnv": "GOOGLE_API_KEY",
+        "google_keys": [
+          "apiKeyEnv",
+          "models"
+        ],
+        "default_model": {
+          "provider": "fm",
+          "model": "deepseek-v4.1-flash"
+        }
+      },
+      {
+        "commit": "0cd21387",
+        "date": "2026-12-22 10:20:27 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)",
+        "google_present": true,
+        "google_baseURL": null,
+        "google_apiKeyEnv": "GOOGLE_API_KEY",
+        "google_keys": [
+          "apiKeyEnv",
+          "models"
+        ],
+        "default_model": {
+          "provider": "fk",
+          "model": "ep-20261203172852-7wf5r",
+          "reasoningEffort": "max"
+        }
+      },
+      {
+        "commit": "f4619303",
+        "date": "2026-12-22 10:12:24 +0800",
+        "subject": "auto(dotfiles): sync 2 file(s)",
+        "google_present": true,
+        "google_baseURL": null,
+        "google_apiKeyEnv": "GOOGLE_API_KEY",
+        "google_keys": [
+          "apiKeyEnv",
+          "models"
+        ],
+        "default_model": {
+          "provider": "magic",
+          "model": "deepseek-v4.1-flash",
+          "reasoningEffort": "max"
+        }
+      },
+      {
+        "commit": "c54c05ce",
+        "date": "2026-12-21 14:35:30 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)",
+        "google_present": false,
+        "google_baseURL": null,
+        "google_apiKeyEnv": null,
+        "google_keys": null,
+        "default_model": {
+          "provider": "magic",
+          "model": "deepseek-v4.1-flash",
+          "reasoningEffort": "max"
+        }
+      },
+      {
+        "commit": "53d5bb1d",
+        "date": "2026-12-21 11:13:27 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)",
+        "google_present": false,
+        "google_baseURL": null,
+        "google_apiKeyEnv": null,
+        "google_keys": null,
+        "default_model": {
+          "provider": "ss",
+          "model": "MaaS_Cl_Opus_5.5_20260922_ELAS",
+          "reasoningEffort": "high"
+        }
+      },
+      {
+        "commit": "349f2828",
+        "date": "2026-12-21 11:03:42 +0800",
+        "subject": "auto(dotfiles): sync 2 file(s)",
+        "google_present": false,
+        "google_baseURL": null,
+        "google_apiKeyEnv": null,
+        "google_keys": null,
+        "default_model": {
+          "provider": "pi",
+          "model": "gemini-4-neon"
+        }
+      },
+      {
+        "commit": "3b928eac",
+        "date": "2026-12-21 10:35:12 +0800",
+        "subject": "auto(dotfiles): sync 2 file(s)",
+        "google_present": false,
+        "google_baseURL": null,
+        "google_apiKeyEnv": null,
+        "google_keys": null,
+        "default_model": {
+          "provider": "fk",
+          "model": "ep-20261203172852-7wf5r"
+        }
+      },
+      {
+        "commit": "15ca5d3e",
+        "date": "2026-12-18 17:36:35 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)",
+        "google_present": false,
+        "google_baseURL": null,
+        "google_apiKeyEnv": null,
+        "google_keys": null,
+        "default_model": {
+          "provider": "fk",
+          "model": "ep-20261203172852-7wf5r"
+        }
+      }
+    ],
+    "credentialCommits": [
+      {
+        "commit": "93304aeb",
+        "date": "2026-12-22 15:07:16 +0800",
+        "subject": "auto(dotfiles): sync 7 file(s)"
+      },
+      {
+        "commit": "f4619303",
+        "date": "2026-12-22 10:12:24 +0800",
+        "subject": "auto(dotfiles): sync 2 file(s)"
+      },
+      {
+        "commit": "3b928eac",
+        "date": "2026-12-21 10:35:12 +0800",
+        "subject": "auto(dotfiles): sync 2 file(s)"
+      },
+      {
+        "commit": "589baf36",
+        "date": "2026-12-18 16:18:51 +0800",
+        "subject": "auto(dotfiles): sync 2 file(s)"
+      },
+      {
+        "commit": "6e0f2eb8",
+        "date": "2026-12-17 14:35:13 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)"
+      },
+      {
+        "commit": "08ccf42a",
+        "date": "2026-12-16 17:49:32 +0800",
+        "subject": "auto(dotfiles): sync 2 file(s)"
+      },
+      {
+        "commit": "a6127c52",
+        "date": "2026-12-16 16:50:40 +0800",
+        "subject": "auto(dotfiles): sync 1 file(s)"
+      },
+      {
+        "commit": "f37975b5",
+        "date": "2026-12-16 16:39:43 +0800",
+        "subject": "auto(dotfiles): sync 2 file(s)"
+      },
+      {
+        "commit": "66d18e9d",
+        "date": "2026-12-14 15:02:02 +0800",
+        "subject": "auto(dotfiles): sync 3 file(s)"
+      },
+      {
+        "commit": "a1e91df3",
+        "date": "2026-12-11 17:45:46 +0800",
+        "subject": "auto(dotfiles): sync 2 file(s)"
+      }
+    ]
+  },
+  "credentials": {
+    "historical": [
+      {
+        "commit": "93304aeb",
+        "refs": [
+          {
+            "ref": "MAGIC_API_KEY",
+            "len": 46,
+            "sha256_prefix12": "12b14259bb64"
+          },
+          {
+            "ref": "TEST_MAGIC_API_KEY",
+            "len": 35,
+            "sha256_prefix12": "887ed7fdb0cc"
+          },
+          {
+            "ref": "DEEPSEEK_API_KEY",
+            "len": 35,
+            "sha256_prefix12": "cfeebd014a4a"
+          },
+          {
+            "ref": "DINGTALK_CLIENT_ID",
+            "len": 20,
+            "sha256_prefix12": "30b8fc011d30"
+          },
+          {
+            "ref": "DINGTALK_CLIENT_SECRET",
+            "len": 64,
+            "sha256_prefix12": "2a0408941112"
+          },
+          {
+            "ref": "SS_API_KEY",
+            "len": 20,
+            "sha256_prefix12": "a5cdf98a5c06"
+          },
+          {
+            "ref": "PI_API_KEY",
+            "len": 51,
+            "sha256_prefix12": "b2c886e8a5d5"
+          },
+          {
+            "ref": "FK_API_KEY",
+            "len": 51,
+            "sha256_prefix12": "6ec677a45331"
+          },
+          {
+            "ref": "FM_API_KEY",
+            "len": 64,
+            "sha256_prefix12": "9671a16a1422"
+          },
+          {
+            "ref": "GOOGLE_API_KEY",
+            "len": 53,
+            "sha256_prefix12": "1fdd25a26601"
+          },
+          {
+            "ref": "VOLCENGINE_API_KEY",
+            "len": 36,
+            "sha256_prefix12": "6c2e5fba4e95"
+          }
+        ]
+      },
+      {
+        "commit": "f4619303",
+        "refs": [
+          {
+            "ref": "MAGIC_API_KEY",
+            "len": 46,
+            "sha256_prefix12": "12b14259bb64"
+          },
+          {
+            "ref": "TEST_MAGIC_API_KEY",
+            "len": 35,
+            "sha256_prefix12": "887ed7fdb0cc"
+          },
+          {
+            "ref": "DEEPSEEK_API_KEY",
+            "len": 35,
+            "sha256_prefix12": "cfeebd014a4a"
+          },
+          {
+            "ref": "DINGTALK_CLIENT_ID",
+            "len": 20,
+            "sha256_prefix12": "30b8fc011d30"
+          },
+          {
+            "ref": "DINGTALK_CLIENT_SECRET",
+            "len": 64,
+            "sha256_prefix12": "2a0408941112"
+          },
+          {
+            "ref": "SS_API_KEY",
+            "len": 20,
+            "sha256_prefix12": "a5cdf98a5c06"
+          },
+          {
+            "ref": "PI_API_KEY",
+            "len": 51,
+            "sha256_prefix12": "b2c886e8a5d5"
+          },
+          {
+            "ref": "FK_API_KEY",
+            "len": 51,
+            "sha256_prefix12": "6ec677a45331"
+          },
+          {
+            "ref": "FM_API_KEY",
+            "len": 64,
+            "sha256_prefix12": "9671a16a1422"
+          },
+          {
+            "ref": "GOOGLE_API_KEY",
+            "len": 53,
+            "sha256_prefix12": "1fdd25a26601"
+          }
+        ]
+      },
+      {
+        "commit": "3b928eac",
+        "refs": [
+          {
+            "ref": "MAGIC_API_KEY",
+            "len": 46,
+            "sha256_prefix12": "12b14259bb64"
+          },
+          {
+            "ref": "TEST_MAGIC_API_KEY",
+            "len": 35,
+            "sha256_prefix12": "887ed7fdb0cc"
+          },
+          {
+            "ref": "DEEPSEEK_API_KEY",
+            "len": 35,
+            "sha256_prefix12": "cfeebd014a4a"
+          },
+          {
+            "ref": "DINGTALK_CLIENT_ID",
+            "len": 20,
+            "sha256_prefix12": "30b8fc011d30"
+          },
+          {
+            "ref": "DINGTALK_CLIENT_SECRET",
+            "len": 64,
+            "sha256_prefix12": "2a0408941112"
+          },
+          {
+            "ref": "SS_API_KEY",
+            "len": 20,
+            "sha256_prefix12": "a5cdf98a5c06"
+          },
+          {
+            "ref": "PI_API_KEY",
+            "len": 51,
+            "sha256_prefix12": "b2c886e8a5d5"
+          },
+          {
+            "ref": "FK_API_KEY",
+            "len": 51,
+            "sha256_prefix12": "6ec677a45331"
+          },
+          {
+            "ref": "FM_API_KEY",
+            "len": 64,
+            "sha256_prefix12": "9671a16a1422"
+          }
+        ]
+      },
+      {
+        "commit": "589baf36",
+        "refs": [
+          {
+            "ref": "MAGIC_API_KEY",
+            "len": 46,
+            "sha256_prefix12": "12b14259bb64"
+          },
+          {
+            "ref": "TEST_MAGIC_API_KEY",
+            "len": 35,
+            "sha256_prefix12": "887ed7fdb0cc"
+          },
+          {
+            "ref": "DEEPSEEK_API_KEY",
+            "len": 35,
+            "sha256_prefix12": "cfeebd014a4a"
+          },
+          {
+            "ref": "BAI_API_KEY",
+            "len": 35,
+            "sha256_prefix12": "f402248c8818"
+          },
+          {
+            "ref": "DINGTALK_CLIENT_ID",
+            "len": 20,
+            "sha256_prefix12": "30b8fc011d30"
+          },
+          {
+            "ref": "DINGTALK_CLIENT_SECRET",
+            "len": 64,
+            "sha256_prefix12": "2a0408941112"
+          },
+          {
+            "ref": "SS_API_KEY",
+            "len": 20,
+            "sha256_prefix12": "a5cdf98a5c06"
+          },
+          {
+            "ref": "PI_API_KEY",
+            "len": 51,
+            "sha256_prefix12": "b2c886e8a5d5"
+          },
+          {
+            "ref": "FK_API_KEY",
+            "len": 51,
+            "sha256_prefix12": "6ec677a45331"
+          },
+          {
+            "ref": "FM_API_KEY",
+            "len": 64,
+            "sha256_prefix12": "9671a16a1422"
+          }
+        ]
+      },
+      {
+        "commit": "6e0f2eb8",
+        "refs": [
+          {
+            "ref": "MAGIC_API_KEY",
+            "len": 46,
+            "sha256_prefix12": "12b14259bb64"
+          },
+          {
+            "ref": "TEST_MAGIC_API_KEY",
+            "len": 35,
+            "sha256_prefix12": "887ed7fdb0cc"
+          },
+          {
+            "ref": "DEEPSEEK_API_KEY",
+            "len": 35,
+            "sha256_prefix12": "cfeebd014a4a"
+          },
+          {
+            "ref": "BAI_API_KEY",
+            "len": 35,
+            "sha256_prefix12": "f402248c8818"
+          },
+          {
+            "ref": "DINGTALK_CLIENT_ID",
+            "len": 20,
+            "sha256_prefix12": "30b8fc011d30"
+          },
+          {
+            "ref": "DINGTALK_CLIENT_SECRET",
+            "len": 64,
+            "sha256_prefix12": "2a0408941112"
+          },
+          {
+            "ref": "SS_API_KEY",
+            "len": 20,
+            "sha256_prefix12": "a5cdf98a5c06"
+          },
+          {
+            "ref": "PI_API_KEY",
+            "len": 51,
+            "sha256_prefix12": "b2c886e8a5d5"
+          },
+          {
+            "ref": "FK_API_KEY",
+            "len": 51,
+            "sha256_prefix12": "6ec677a45331"
+          }
+        ]
+      },
+      {
+        "commit": "08ccf42a",
+        "refs": [
+          {
+            "ref": "MAGIC_API_KEY",
+            "len": 46,
+            "sha256_prefix12": "12b14259bb64"
+          },
+          {
+            "ref": "TEST_MAGIC_API_KEY",
+            "len": 35,
+            "sha256_prefix12": "887ed7fdb0cc"
+          },
+          {
+            "ref": "DEEPSEEK_API_KEY",
+            "len": 35,
+            "sha256_prefix12": "cfeebd014a4a"
+          },
+          {
+            "ref": "BAI_API_KEY",
+            "len": 35,
+            "sha256_prefix12": "f402248c8818"
+          },
+          {
+            "ref": "DINGTALK_CLIENT_ID",
+            "len": 20,
+            "sha256_prefix12": "30b8fc011d30"
+          },
+          {
+            "ref": "DINGTALK_CLIENT_SECRET",
+            "len": 64,
+            "sha256_prefix12": "2a0408941112"
+          },
+          {
+            "ref": "SS_API_KEY",
+            "len": 20,
+            "sha256_prefix12": "a5cdf98a5c06"
+          },
+          {
+            "ref": "PI_API_KEY",
+            "len": 51,
+            "sha256_prefix12": "2294287d4a93"
+          },
+          {
+            "ref": "FK_API_KEY",
+            "len": 51,
+            "sha256_prefix12": "6ec677a45331"
+          }
+        ]
+      }
+    ],
+    "currentFile": {
+      "path": "/home/nd/.dsh/.credentials.yaml",
+      "sha256": "a77144fb7589e1981f81273a96d46030f6768ddd61dbe72c64c2584e76766c22",
+      "refs": [
+        {
+          "ref": "MAGIC_API_KEY",
+          "len": 46,
+          "sha256_prefix12": "12b14259bb64"
+        },
+        {
+          "ref": "TEST_MAGIC_API_KEY",
+          "len": 35,
+          "sha256_prefix12": "887ed7fdb0cc"
+        },
+        {
+          "ref": "DEEPSEEK_API_KEY",
+          "len": 35,
+          "sha256_prefix12": "cfeebd014a4a"
+        },
+        {
+          "ref": "DINGTALK_CLIENT_ID",
+          "len": 20,
+          "sha256_prefix12": "30b8fc011d30"
+        },
+        {
+          "ref": "DINGTALK_CLIENT_SECRET",
+          "len": 64,
+          "sha256_prefix12": "2a0408941112"
+        },
+        {
+          "ref": "SS_API_KEY",
+          "len": 20,
+          "sha256_prefix12": "a5cdf98a5c06"
+        },
+        {
+          "ref": "PI_API_KEY",
+          "len": 51,
+          "sha256_prefix12": "b2c886e8a5d5"
+        },
+        {
+          "ref": "FK_API_KEY",
+          "len": 51,
+          "sha256_prefix12": "6ec677a45331"
+        },
+        {
+          "ref": "FM_API_KEY",
+          "len": 64,
+          "sha256_prefix12": "9671a16a1422"
+        },
+        {
+          "ref": "GOOGLE_API_KEY",
+          "len": 53,
+          "sha256_prefix12": "1fdd25a26601"
+        },
+        {
+          "ref": "VOLCENGINE_API_KEY",
+          "len": 36,
+          "sha256_prefix12": "6c2e5fba4e95"
+        }
+      ]
+    },
+    "currentEncryptedSha256": "3af2d0e59461f532db898aeb6929642a706025d1385fe0343db2f1ffd8aff476"
+  },
+  "env": {
+    "shell": {
+      "NODE_USE_ENV_PROXY": "1",
+      "NO_PROXY": "localhost,127.0.0.1,::1,teamshare.work,api.deepseek.com,[::1]",
+      "HTTPS_PROXY": "http://127.0.0.1:7890",
+      "HTTP_PROXY": "http://127.0.0.1:7890"
+    },
+    "dshProcess": {
+      "NODE_USE_ENV_PROXY": "1",
+      "NO_PROXY": "localhost,127.0.0.1,::1,teamshare.work,api.deepseek.com",
+      "HTTPS_PROXY": "http://127.0.0.1:7890",
+      "HTTP_PROXY": "http://127.0.0.1:7890"
+    }
+  },
+  "configGrep": {
+    "scannedFiles": 77419,
+    "matches": [
+      {
+        "path": "/home/nd/.dsh/profiles/web/cordis.patch.yml",
+        "line": 421,
+        "text": "- id: gemini-4-neon"
+      },
+      {
+        "path": "/home/nd/.dsh/profiles/web/cordis.patch.yml",
+        "line": 422,
+        "text": "name: gemini-4-neon"
+      },
+      {
+        "path": "/home/nd/.dsh/profiles/web/cordis.patch.yml",
+        "line": 548,
+        "text": "- id: gemini-4-neon"
+      },
+      {
+        "path": "/home/nd/.dsh/profiles/web/cordis.patch.yml",
+        "line": 561,
+        "text": "apiKeyEnv: GOOGLE_API_KEY"
+      },
+      {
+        "path": "/home/nd/.dsh/profiles/web/cordis.patch.yml",
+        "line": 584,
+        "text": "model: gemini-4-neon"
+      },
+      {
+        "path": "/home/nd/.config/microsoft-edge/Default/Extensions/oikmahiipjniocckomdccmplodldodja/11.9.0_0/s.js",
+        "line": 1,
+        "text": "(()=>{\"use strict\";var e,n,t,s,i,r={1707:(e,n,t)=>{t.d(n,{O:()=>i});t(17840),t(48983);const s={\"\":\"自动识别\",\"中文(简体)\":\"中文\"};function i(e,n=\"中文\",t=\"\"){return`https://fanyi.qq.com/#hcfy_text=${encodeURIComponent(e)}&hcfy_from=${s[t]||t}&hcfy_to=${s[n]||n}`}},3161:(e,n,t)=>{t.d(n,{W:()=>s});t(61412),t(9188"
+      },
+      {
+        "path": "/home/nd/.config/microsoft-edge/Default/Extensions/oikmahiipjniocckomdccmplodldodja/11.9.0_0/9.js",
+        "line": 1,
+        "text": "(globalThis.webpackChunkbrowser_extension=globalThis.webpackChunkbrowser_extension||[]).push([[9],{715:(e,t,n)=>{\"use strict\";n.d(t,{e:()=>m});n(64727),n(81045),n(84915);var o=n(34047),r=n(72431),s=n(16224),a=n(20843),i=n(58635),c=n(5090);function l(e){return e.startsWith(\"doubao-seed-translation\")}"
+      },
+      {
+        "path": "/home/nd/.config/microsoft-edge/Default/Extensions/oikmahiipjniocckomdccmplodldodja/11.9.0_0/b.js",
+        "line": 2,
+        "text": "(()=>{var e={20:(e,t,n)=>{\"use strict\";var r=n(5613),o=n(9944),a=n(4977),i=n(3770),s=n(6002),c=n(2331),u=n(4412),l=n(8500),f=n(9475),d=n(850),p=n(1942),h=!p&&!f(\"map\",function(){}),m=!p&&!h&&d(\"map\",TypeError),y=p||h||m,g=c(function(){var e=this.iterator,t=i(o(this.next,e));if(!(this.done=!!t.done))"
+      },
+      {
+        "path": "/home/nd/.config/microsoft-edge/Default/Service Worker/ScriptCache/0b3d59c1b2221f76_1",
+        "line": 9691,
+        "text": "\u0002\u0006\b\u0000\u0002\u0000\u0003\u0000\u0002\u0000\u0004He\u0003\u0000\u0004\u0000\u0011\u0000\u0002\u0000MQ\u0002@\u000b\u0000\u0000\u001b\u0007\u0000\u0000\u0000\u0000\u0000\u0000\u00010Q\u001e\u0003H\u0007\u001f`>\u0000\u0000\u0000\u0001\b\u0007\u000f\u001e\u0004FE\u0001`\u0000\u0000\u0000\u0000\"\u0007m\u0011\"\u0003\u0018\u0007\u0001`\u0004\u0000\u0000\u0000\u0001DPo\u001e\u001cݛ8\u0000\u0000\u0000https://generativelanguage.googleapis.com/v1beta/models/\u0007q\u0006\u0001$PgfҚ\u0015\u0000\u0000\u0000streamGenerateContent\u0000\u0000\u0000\u0001\u001cPe@?\u000f\u0000\u0000\u0000generateContent\u0000j\b\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0013\u0000\u000b\u0003B\u0000\u0013\u0001B\u0000\u000b\u0004\u0006\u0013\u0002\u0004\u0013\u0003B\u0000\u0000`\u0001,\u0007M\u0001dqA\u0004\u0000\u0000\u0000\u0000\u0000\u0000\u0000Z\u000e\u0000N\u000e\u0000\u0004i\u0007`@\u00044\u0001`\u0000\u0000\u0000\u0000\u0007\u0002\u0004He\u0002\u0000\u0003\u0000\u000b\u0000\u0002\u0000@\u0011\u0001@\u000b\u0000\u0000\u001c\u0007\u0000"
+      },
+      {
+        "path": "/home/nd/.config/microsoft-edge/Default/Service Worker/ScriptCache/0b3d59c1b2221f76_0",
+        "line": 2,
+        "text": "(()=>{var e={20:(e,t,n)=>{\"use strict\";var r=n(5613),o=n(9944),a=n(4977),i=n(3770),s=n(6002),c=n(2331),u=n(4412),l=n(8500),f=n(9475),d=n(850),p=n(1942),h=!p&&!f(\"map\",function(){}),m=!p&&!h&&d(\"map\",TypeError),y=p||h||m,g=c(function(){var e=this.iterator,t=i(o(this.next,e));if(!(this.done=!!t.done))"
+      }
+    ],
+    "truncated": false
+  },
+  "otherSessions": {
+    "sessionsScanned": 2855,
+    "modelSelectionByProvider": {
+      "fm": 128,
+      "fk": 28,
+      "ss": 60,
+      "bai": 224,
+      "deepseek-official": 48,
+      "deepseek-account": 90,
+      "magic": 1192,
+      "deepseek_magic": 18,
+      "openai": 11,
+      "hb": 43,
+      "magic_test": 2,
+      "anthropic": 9,
+      "volcengine": 6,
+      "pi": 8,
+      "claude_bai": 2,
+      "google": 1
+    },
+    "googleSessions": [
+      {
+        "session": "session-6652c004-7b20-4b05-a2fb-d3158f5938a1",
+        "time": 1797921766395,
+        "data": {
+          "provider": "google",
+          "model": "gemini-4-neon"
+        }
+      }
+    ],
+    "piNeonSessions": [
+      {
+        "session": "session-03abd9eb-bd38-43f4-a5e1-1758842ad6ea",
+        "time": 1797821685914,
+        "data": {
+          "provider": "pi",
+          "model": "gemini-4-neon"
+        }
+      },
+      {
+        "session": "session-7e117af8-b1bd-4f9e-bce6-d44e61b813f8",
+        "time": 1797927763196,
+        "data": {
+          "provider": "pi",
+          "model": "gemini-4-neon"
+        }
+      }
+    ]
+  },
+  "proxy": {
+    "config": "/home/nd/.local/share/io.github.clash-verge-rev.clash-verge-rev/clash-verge.yaml",
+    "mode": "mode: rule",
+    "mixed_port": "mixed-port: 7890",
+    "enhanced_mode": "enhanced-mode: fake-ip",
+    "google_rule_lines": [
+      "- DOMAIN-SUFFIX,generativelanguage.googleapis.com,openAI"
+    ],
+    "mitm_lines": [],
+    "tls_verify": "openssl s_client via proxy Verify return code: 0 (ok); chain to GTS Root R1; SAN *.googleapis.com (see tls-proxy.txt)"
+  },
+  "finishedAt": "2026-12-22T16:38:26.880748+08:00"
+}

@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 3,
+  "goalId": "tree-6cda1c9e3f478503/independent-fix",
+  "round": 2,
+  "reviewer": {
+    "kind": "subagent",
+    "sessionId": "f92252b7-04ed-454f-bf98-9e6fc07cb625"
+  },
+  "authorSessionId": "session-6652c004-7b20-4b05-a2fb-d3158f5938a1",
+  "stageStartMs": 1797926098000,
+  "reviewedAtMs": 1797926348728,
+  "verdict": "acceptable-with-caveats",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "claim": "未修改的归档源码可独立构建，生产包启动后 window.__neonBeakGame 存在，开始按钮可进入，无 pageerror",
+      "verdict": "PASS",
+      "method": "复制当前归档到独立审查目录并执行 npm run build（exit 0，19 modules）；自建随机端口 HTTP 服务和 Chromium 1234，真实点击开始按钮。游戏对象存在，started 从 false 变 true，HUD 显示，pageerror/console error/requestfailed 均为空",
+      "evidence": [
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-fix-build.txt",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-fix-runtime.json",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-fix-01-loaded.png",
+        "/home/nd/src/repos/github.com/ndzuki/wishes/magic__gemini-4-neon/src/game.js"
+      ]
+    },
+    {
+      "id": "AC-2",
+      "claim": "真实键盘可驾驶、上下车；任务和射击路径不是空壳",
+      "verdict": "PASS",
+      "method": "W+Shift 与 A 真实键控后水平位移 97.18m、速度约 45.25；F 下车、Space 跳跃、落地后 F 重新上车均成功；M 三次进入 takedown，E 实际发射弹丸并参与命中和结算",
+      "evidence": [
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-fix-runtime.json",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-fix-02-driving.png",
+        "/home/nd/src/repos/github.com/ndzuki/wishes/magic__gemini-4-neon/src/game.js"
+      ]
+    },
+    {
+      "id": "AC-3",
+      "claim": "无人机高度调整后，脉冲炮可击毁无人机并推进/完成 takedown，不能只直接调用任务 progress",
+      "verdict": "PASS",
+      "method": "仅设置无人机/载具位置和朝向作为确定性 setup，未调用开火函数、未修改 hp 或 mission.progress；按 E 六次，六次命中、三架各 2 hp 均被击毁。真实碰撞代码执行 d.hp--、splice 和 mission.progress++；保存的任务对象达到 3/3，mission 随后为 null，出现 3000 奖励横幅，credits 620→4820",
+      "evidence": [
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-fix-runtime.json",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-fix-runtime.stdout.txt",
+        "/home/nd/src/repos/github.com/ndzuki/wishes/magic__gemini-4-neon/src/game.js",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-fix-03-takedown-start.png",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-fix-04-after-combat.png"
+      ]
+    },
+    {
+      "id": "AC-4",
+      "claim": "修复范围与 REMEDIATION 一致，wish.json 明确 notOriginalModelOutput=true，且未掩盖门禁、provider 和未归档状态",
+      "verdict": "PASS",
+      "method": "game.js 新 sha256 与 REMEDIATION 一致；与首轮冻结哈希相比，游戏代码仅 game.js 改变，其余 src/HTML/CSS 未变。wish.json 明确非原始输出、archiveStatus=not-archived、provider 冲突 pending；README 与 REMEDIATION 披露未过门禁。当前门禁复跑 exit 1，work-status 仍未归档。附瑕疵：REMEDIATION 第13行‘只修改 game.js’若指整个目录不准确，因为 wish.json 和 README.zh.md 也改了",
+      "evidence": [
+        "/home/nd/src/repos/github.com/ndzuki/wishes/magic__gemini-4-neon/REMEDIATION.zh.md",
+        "/home/nd/src/repos/github.com/ndzuki/wishes/magic__gemini-4-neon/wish.json",
+        "/home/nd/src/repos/github.com/ndzuki/wishes/magic__gemini-4-neon/README.zh.md",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-fix-gate.txt",
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-review-work-status.txt"
+      ]
+    },
+    {
+      "id": "AC-5",
+      "claim": "指出仍未覆盖的关键玩法，不把 27/27 断言等同于全游戏无 bug",
+      "verdict": "PASS",
+      "method": "未复用 lead 的 27/27 作为结论；独立列出未复现的快递完整结算、特技 1500 分、通缉/消星矩阵、AI 抢车、滑翔与全部跳台、破坏物/交通、音频/GPU/移动端、长时稳定和高自由主观体验。这些标记为未覆盖而非已证实失败",
+      "evidence": [
+        "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-fix-review.md",
+        "/home/nd/src/repos/github.com/ndzuki/wishes/magic__gemini-4-neon/REMEDIATION.zh.md",
+        "/home/nd/src/repos/github.com/ndzuki/wishes/magic__gemini-4-neon/evidence/browser-smoke-20261222.json"
+      ]
+    }
+  ],
+  "dataLane": "OFF",
+  "alignment": null,
+  "dataEvidence": null,
+  "freeze": null,
+  "reconciliation": null,
+  "checkerCalibration": {
+    "knownGood": 0,
+    "knownFake": 0,
+    "falsePositive": 0,
+    "falseNegative": 0
+  },
+  "measuredConditions": "本轮 5 条 AC 全部 PASS；测试单位是 AC，不是全游戏质量样本。干净归档副本构建成功，依赖复用本机已有 node_modules；自建随机端口，未使用 lead 的 4181。战斗仅对目标位置/朝向做 setup，真实 E 键、弹丸、距离碰撞、hp、splice 和 mission.progress 均走游戏代码。headless SwiftShader 未覆盖真实 GPU、音频听感、移动端和长时稳定。两个指定阻断均修复，可称有限定的可玩修复版；不能称原始模型输出或全游戏无 bug。",
+  "unqualified": [
+    {
+      "item": "作为 gemini-4-neon 原始生成样本的横向模型比较",
+      "reason": "src/game.js 已经 lead 在审查后人工修改，wish.json 明确 notOriginalModelOutput=true；不能再当作纯原始模型输出",
+      "requalify": "使用未修改的 originalGameSha256=8886a4b0bf04d299ff3bcb08d50ff1c250b4d1fb3dad935a2c57dfbfda23e54d 的独立原始副本，并保留本次修复版作为单独变体"
+    }
+  ],
+  "hardFailures": [],
+  "mustFixBeforePush": [
+    {
+      "item": "首轮遗留的 token 门禁/allowlist/路径与全量口径问题仍需解决，当前 targeted gate exit 1",
+      "reason": "这是归档与推送阻断，不是本轮初始化或交战代码修复失败；不得因可运行而宣称门禁通过"
+    },
+    {
+      "item": "google provider 与 magic 目录/channel 冲突仍待负责人决定",
+      "reason": "元数据尚未符合首轮所引 AGENTS.md:122；wish.json 已如实标为 pending，没有掩盖"
+    },
+    {
+      "item": "工作区仍未取得 .archived，根 README 索引未更新",
+      "reason": "归档生命周期和仓库索引尚未完成；同样不属于两个代码阻断的回归"
+    }
+  ],
+  "generalization": {
+    "scanned": "none",
+    "scope": null,
+    "sameShapeRisks": [],
+    "gate": "本轮只复核指定修复，未重新做同类横向扫描；门禁泛化建议沿用 independent-review.md"
+  },
+  "totals": {
+    "full": {
+      "n": 5,
+      "pass": 5
+    },
+    "qualified": {
+      "n": 5,
+      "pass": 5
+    }
+  },
+  "notes": "初始化阻断与 takedown 交战阻断均已独立复现修复，可标注为有限定的可玩修复版；但不是原始模型输出、全玩法验收或门禁/渠道/归档合规。"
+}

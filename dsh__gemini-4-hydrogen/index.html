@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鹈鹕暴走 3D：公路狂飙 | Pelican Road Rash 3D</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-shell">
+    <div id="canvas-mount"></div>
+
+    <!-- 顶部街机 HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-card">
+          <div class="hud-label">POS</div>
+          <div class="hud-value" id="hud-pos">12/12</div>
+        </div>
+        <div class="hud-card">
+          <div class="hud-label">K.O.</div>
+          <div class="hud-value accent-red" id="hud-ko">0</div>
+        </div>
+        <div class="hud-progress-wrap">
+          <div class="hud-label-row">
+            <span id="hud-track-name">落日海岸 3D</span>
+            <span id="hud-dist">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="hud-progress"></div>
+          </div>
+        </div>
+        <div class="hud-card">
+          <div class="hud-label">WEAPON</div>
+          <div class="hud-value accent-gold" id="hud-weapon">铁拳</div>
+        </div>
+        <button id="btn-mute" class="icon-btn" title="静音/开启音效">🔊</button>
+      </div>
+
+      <div id="rear-warning-left" class="rear-warning left hidden">◀ 敌车逼近!</div>
+      <div id="rear-warning-right" class="rear-warning right hidden">敌车逼近! ▶</div>
+      <div id="callout" class="callout hidden"></div>
+
+      <div class="hud-bottom">
+        <div class="meter-group">
+          <div class="meter-row">
+            <span class="meter-label">HP</span>
+            <div class="meter-bar hp"><div class="meter-fill" id="hud-hp"></div></div>
+          </div>
+          <div class="meter-row">
+            <span class="meter-label">NITRO</span>
+            <div class="meter-bar nitro"><div class="meter-fill" id="hud-nitro"></div></div>
+          </div>
+        </div>
+        <div class="speedo">
+          <span id="hud-speed">0</span>
+          <small>KM/H</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- 开始菜单 -->
+    <div id="screen-title" class="overlay">
+      <div class="panel title-panel">
+        <div class="badge">3D CEL-SHADED COMBAT RACING</div>
+        <h1>鹈鹕暴走 3D<br /><span>PELICAN ROAD RASH 3D</span></h1>
+        <p class="subtitle">全 3D 卡通渲染！跨上重型机车，用铁拳、咸鱼棒和重铁链把海鸥帮轰出赛道！</p>
+
+        <div class="track-select">
+          <button class="track-btn active" data-track="0">
+            <strong>01. 落日海岸</strong>
+            <span>3D 棕榈海湾 · 适合热身</span>
+          </button>
+          <button class="track-btn" data-track="1">
+            <strong>02. 狂沙峡谷</strong>
+            <span>急弯起伏 · 仙人掌与强敌</span>
+          </button>
+          <button class="track-btn" data-track="2">
+            <strong>03. 霓虹高速</strong>
+            <span>极速夜战 · 霓虹拱门与警车</span>
+          </button>
+        </div>
+
+        <button id="btn-start" class="primary-btn">发动引擎 · 开始 3D 狂飙</button>
+
+        <div class="controls-grid">
+          <div><kbd>W</kbd>/<kbd>↑</kbd> 油门</div>
+          <div><kbd>S</kbd>/<kbd>↓</kbd> 刹车</div>
+          <div><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> 转向</div>
+          <div><kbd>J</kbd> / <kbd>Z</kbd> 左侧挥击</div>
+          <div><kbd>K</kbd> / <kbd>X</kbd> 右侧挥击</div>
+          <div><kbd>Space</kbd> 氮气喷射</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 结算画面 -->
+    <div id="screen-result" class="overlay hidden">
+      <div class="panel result-panel">
+        <div class="badge" id="result-badge">RACE COMPLETE</div>
+        <h2 id="result-title">冲线胜利！</h2>
+        <div class="stats-grid">
+          <div class="stat-box"><span>最终排名</span><strong id="res-pos">#1</strong></div>
+          <div class="stat-box"><span>击倒敌手</span><strong id="res-ko">0</strong></div>
+          <div class="stat-box"><span>最高时速</span><strong id="res-maxspeed">0 KM/H</strong></div>
+          <div class="stat-box"><span>总得分</span><strong id="res-score">0</strong></div>
+        </div>
+        <div class="result-actions">
+          <button id="btn-retry" class="primary-btn">再来一局</button>
+          <button id="btn-menu" class="secondary-btn">返回主菜单</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

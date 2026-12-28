@@ -1,0 +1,14 @@
+✗ magic__gemini-4-neon
+    ✗ 代码中出现已有作品的特有标识（61 处，可能是复制或参照）：
+      "this.ctx.state" ← magic__deepseek-v4.1-flash/src/audio.js
+      "this.ctx.resume" ← magic__deepseek-v4.1-flash/src/audio.js
+      "RADIO_STATIONS.length" ← magic__deepseek-v4.1-flash/src/audio.js
+      "this.ctx.currentTime" ← magic__deepseek-v4.1-flash/src/audio.js
+      "osc.frequency.setValueAtTime" ← magic__deepseek-v4.1-flash/src/audio.js
+      "osc.frequency.exponentialRampToValueAtTime" ← magic__deepseek-v4.1-flash/src/audio.js
+      "stationIndex" ← magic__deepseek-v4.1-flash/src/audio.js
+      "webkitAudioContext" ← magic__deepseek-v4.1-flash/src/audio.js
+      …另有 53 处
+
+门禁未通过：1/1 个作品有违规。
+若确认是误报（例如通用专有名词），请把该标识加入 wish.json 的 allowlist 并说明理由。

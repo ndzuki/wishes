@@ -1,0 +1,18 @@
+{
+  "baselineAt": "2026-12-22T16:23:15.076+08:00",
+  "initialFileHashesAtStart": {
+    "target-session.jsonl": "6fa038732ac2ec37fd514a843501622197c331bed3a52e0a4084cdf44018f9cb",
+    "author-model-routing.json": "933a9872a0088fdff9cdfbf5cc327c2261d2765a7342253e9545ef05a33f0471",
+    "profile-current": "bfd128c3b4292be6729c4e03913107ce9195e99c0666ce0d7ee8b29dd80d9e09",
+    "credentials-current": "a77144fb7589e1981f81273a96d46030f6768ddd61dbe72c64c2584e76766c22"
+  },
+  "packageBaseline": {
+    "source": "c39272d26c49b7fd010d88728abd9f32d5c915d99feb63a10178a7b2a803fb90",
+    "artifact": "933a9872a0088fdff9cdfbf5cc327c2261d2765a7342253e9545ef05a33f0471",
+    "schema": "714d01f3daecc077ed2feb5b96d01a339bff1d0144dc1ef6915ffe694cf75454",
+    "oracle": "0bcd5905ce802f65bd17d07df751188667cdcc8925093542480cb0bb57cb88b1",
+    "generator": "3d3e200bd880a749ad88da51a4476cfc4e1e217c3d4f874b674b293b3326b422",
+    "validator": "96ae0c1dc9403cf3555c28bd40d1ab52dcaabee0c047ff25ffadc70db712cf71"
+  },
+  "note": "source/artifact were hashed at true stage start (16:23:15, hashes-start.txt); schema/oracle/generator/validator were created during the review and frozen before final validation. End recomputation (freeze-end.json) is identical to packageBaseline; drift=false."
+}

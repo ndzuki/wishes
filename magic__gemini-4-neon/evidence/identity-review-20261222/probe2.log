@@ -1,0 +1,22 @@
+[2026-12-22T16:32:54.022698+08:00] probe start
+[2026-12-22T16:32:57.336968+08:00] GET /models/gemini-4-neon -> http=200 elapsed_ms=3286 keys=['name', 'version', 'displayName', 'description', 'inputTokenLimit', 'outputTokenLimit', 'supportedGenerationMethods', 'temperature', 'topP', 'topK', 'maxTemperature', 'thinking']
+[2026-12-22T16:32:57.337181+08:00] saved probe-model-get.json (384 bytes)
+[2026-12-22T16:32:57.337309+08:00] saved probe-google.json (1849 bytes)
+[2026-12-22T16:33:00.476478+08:00] POST /models/gemini-4-neon:generateContent -> http=200 elapsed_ms=3139 keys=['candidates', 'usageMetadata', 'modelVersion', 'responseId']
+[2026-12-22T16:33:00.476642+08:00] saved probe-generate-content.json (933 bytes)
+[2026-12-22T16:33:00.476730+08:00] saved probe-google.json (3266 bytes)
+[2026-12-22T16:33:00.683749+08:00] GET /models/gemini-4-neon -> http=200 elapsed_ms=206 keys=['name', 'version', 'displayName', 'description', 'inputTokenLimit', 'outputTokenLimit', 'supportedGenerationMethods', 'temperature', 'topP', 'topK', 'maxTemperature', 'thinking']
+[2026-12-22T16:33:00.684022+08:00] saved probe-google.json (3531 bytes)
+[2026-12-22T16:33:00.880962+08:00] GET /models/gemini-4-carbon -> http=200 elapsed_ms=196 keys=['name', 'version', 'displayName', 'description', 'inputTokenLimit', 'outputTokenLimit', 'supportedGenerationMethods', 'temperature', 'topP', 'topK', 'maxTemperature', 'thinking']
+[2026-12-22T16:33:00.881243+08:00] saved probe-google.json (3773 bytes)
+[2026-12-22T16:33:01.067537+08:00] GET /models/gemini-4-hydrogen -> http=200 elapsed_ms=186 keys=['name', 'version', 'displayName', 'description', 'inputTokenLimit', 'outputTokenLimit', 'supportedGenerationMethods', 'temperature', 'topP', 'topK', 'maxTemperature', 'thinking']
+[2026-12-22T16:33:01.067899+08:00] saved probe-google.json (4021 bytes)
+[2026-12-22T16:33:01.258678+08:00] GET /models/gemini-3.8-flash -> http=200 elapsed_ms=190 keys=['name', 'version', 'displayName', 'description', 'inputTokenLimit', 'outputTokenLimit', 'supportedGenerationMethods', 'temperature', 'topP', 'topK', 'maxTemperature', 'thinking']
+[2026-12-22T16:33:01.258959+08:00] saved probe-google.json (4266 bytes)
+[2026-12-22T16:33:01.473637+08:00] GET /models/gemini-3.1-flash-lite -> http=200 elapsed_ms=214 keys=['name', 'version', 'displayName', 'description', 'inputTokenLimit', 'outputTokenLimit', 'supportedGenerationMethods', 'temperature', 'topP', 'topK', 'maxTemperature', 'thinking']
+[2026-12-22T16:33:01.473955+08:00] saved probe-google.json (4545 bytes)
+[2026-12-22T16:33:02.220213+08:00] GET /models/gemini-4-argon -> http=200 elapsed_ms=746 keys=['name', 'version', 'displayName', 'description', 'inputTokenLimit', 'outputTokenLimit', 'supportedGenerationMethods', 'temperature', 'topP', 'topK', 'maxTemperature', 'thinking']
+[2026-12-22T16:33:02.220497+08:00] saved probe-google.json (4784 bytes)
+[2026-12-22T16:33:02.220649+08:00] saved probe-google.json (4836 bytes)
+[2026-12-22T16:33:02.220675+08:00] probe done
+[2026-12-22T16:33:02.220724+08:00] generateContent modelVersion='gemini-4-neon' responseId='uTUqa7DmKMq84t4Pw5Ck-QY'

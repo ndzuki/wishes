@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>海风长堤 · 鹈鹕骑手 3D</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23266d68'/%3E%3Cpath d='M9 17c4-5 12-5 16-2-4 3-9 5-16 2z' fill='%23f4a261'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="canvas-root"></div>
+
+    <div class="hud">
+      <header class="hud-top">
+        <div class="brand-card">
+          <div class="brand-eyebrow">COASTAL PROMENADE · 3D</div>
+          <h1 class="brand-title">海风长堤 · 鹈鹕骑手</h1>
+          <p class="brand-sub">黄金时刻的海滨木栈道，一位戴着飞行员风镜与条纹围巾的优雅旅者</p>
+        </div>
+
+        <div class="telemetry-card">
+          <div class="telemetry-item">
+            <span class="telemetry-label">巡航时速</span>
+            <span class="telemetry-value" id="speed-readout">18.4 <small>km/h</small></span>
+          </div>
+          <div class="telemetry-divider"></div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">踏频</span>
+            <span class="telemetry-value" id="cadence-readout">64 <small>rpm</small></span>
+          </div>
+        </div>
+      </header>
+
+      <footer class="hud-bottom">
+        <div class="control-dock" role="toolbar" aria-label="视角与氛围控制">
+          <div class="dock-group">
+            <button class="dock-btn is-active" data-cam="follow" title="跟拍视角 (1)">跟拍</button>
+            <button class="dock-btn" data-cam="side" title="侧面剪影 (2)">侧面</button>
+            <button class="dock-btn" data-cam="front" title="迎面特写 (3)">迎面</button>
+            <button class="dock-btn" data-cam="free" title="自由环绕 (4)">自由</button>
+          </div>
+          <div class="dock-sep"></div>
+          <div class="dock-group">
+            <button class="dock-btn is-active" data-time="golden" title="黄金日落">日落</button>
+            <button class="dock-btn" data-time="morning" title="清晨薄雾">清晨</button>
+            <button class="dock-btn" data-time="dusk" title="蓝调暮色">蓝调</button>
+          </div>
+          <div class="dock-sep"></div>
+          <div class="dock-group">
+            <button class="dock-btn" id="btn-sprint" title="按住或点击切换加速冲刺 (Space)">加速冲刺</button>
+            <button class="dock-btn" id="btn-bell" title="按响车铃并让鹈鹕振翅致意 (B)">鸣铃致意</button>
+          </div>
+        </div>
+
+        <div class="hint-pill">
+          拖拽旋转视角 · 滚轮缩放 · <kbd>Space</kbd> 冲刺 · <kbd>B</kbd> 鸣铃 · <kbd>1–4</kbd> 切换机位
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "beak-rash-66",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BEAK RASH 66: Pelican Road Fury — 暴力摩托风格的 3D 鹈鹕公路格斗竞速游戏",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.172.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

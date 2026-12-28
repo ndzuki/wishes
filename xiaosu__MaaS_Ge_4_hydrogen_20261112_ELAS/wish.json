@@ -1,0 +1,57 @@
+{
+  "title": "海风长堤 · 鹈鹕骑手 3D",
+  "kind": "three-js-interactive-3d",
+  "channel": "xiaosu",
+  "model": "MaaS_Ge_4_hydrogen_20261112_ELAS",
+  "generatedAt": "2026-12-24T14:48:56+08:00",
+  "archivedAt": "2026-12-24T15:18:00+08:00",
+  "createdAt": "2026-12-24",
+  "summary": "基于 Three.js 打造的海岸木栈道 3D 交互场景：佩戴复古飞行员护目镜与海风条纹围巾的鹈鹕骑着深海青绿巡航自行车，双腿随踏频做解析 2-Bone IK 踩踏联动，支持三段光影氛围、四机位平滑切换、加速冲刺与 Web Audio 黄铜车铃振翅致意。",
+  "screenshots": [
+    "screenshots/follow-golden.webp",
+    "screenshots/front-golden.webp",
+    "screenshots/side-dusk.webp",
+    "screenshots/follow-morning.webp"
+  ],
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/xiaosu__MaaS_Ge_4_hydrogen_20261112_ELAS__20261224-144856",
+    "readExistingWorks": false,
+    "dependencies": [
+      "three",
+      "vite"
+    ],
+    "audit": {
+      "schemaVersion": 1,
+      "auditedAt": "2026-12-24T07:17:51.883Z",
+      "sessionId": "145c092e-f560-4004-9c12-603241255a21",
+      "log": {
+        "path": "/home/nd/.dsh/sessions/--home-nd-src-repos-github.com-ndzuki-wishes--/session-145c092e-f560-4004-9c12-603241255a21/session.v4.jsonl.zstd",
+        "sha256": "4945bd4cdcf4d8cfcb76efdcc9e3ad61d2cd40628a9cda48eb96c4bd903d773a"
+      },
+      "work": {
+        "dir": "/home/nd/.cache/wishes/work/xiaosu__MaaS_Ge_4_hydrogen_20261112_ELAS__20261224-144856",
+        "target": "xiaosu__MaaS_Ge_4_hydrogen_20261112_ELAS"
+      },
+      "readExistingWorks": false,
+      "exposure": {
+        "rootReadmeIndex": true,
+        "oldWorkMetadata": false,
+        "gateTokenNames": true,
+        "gateExplain": true,
+        "localPreviewPorts": [
+          "4173"
+        ]
+      },
+      "violations": []
+    },
+    "exposure": {
+      "rootReadmeIndex": true,
+      "oldWorkMetadata": false,
+      "gateTokenNames": true,
+      "gateExplain": true,
+      "localPreviewPorts": [
+        "4173"
+      ]
+    }
+  }
+}

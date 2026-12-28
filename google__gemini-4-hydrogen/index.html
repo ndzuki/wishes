@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PELICAN RASH — Open Road Combat Racing</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    body {
+      overflow: hidden;
+      background: #110c14;
+      font-family: 'Impact', 'Arial Black', system-ui, sans-serif;
+      color: #fff;
+    }
+    #game-canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+    /* HUD */
+    #hud {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      padding: 18px 24px;
+    }
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .panel {
+      background: rgba(15, 12, 22, 0.78);
+      border: 2px solid #ff9d00;
+      border-radius: 10px;
+      padding: 10px 16px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+    }
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: #ffb84d;
+      text-transform: uppercase;
+      font-family: system-ui, sans-serif;
+      font-weight: 800;
+    }
+    .stat-value {
+      font-size: 30px;
+      line-height: 1.05;
+      color: #fff;
+      text-shadow: 2px 2px 0 #000;
+    }
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 220px;
+    }
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      background: #2a2235;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .bar-fill {
+      height: 100%;
+      width: 100%;
+      transition: width 0.08s linear;
+    }
+    #hp-fill { background: linear-gradient(90deg, #ff2a55, #ff7b00); }
+    #nitro-fill { background: linear-gradient(90deg, #00d2ff, #3a7bd5); }
+
+    .hud-bottom {
+      position: fixed;
+      bottom: 18px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .speedo {
+      text-align: right;
+    }
+    .speed-num {
+      font-size: 52px;
+      line-height: 0.95;
+      color: #ffea00;
+      text-shadow: 3px 3px 0 #b80000;
+    }
+    .weapon-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .weapon-badge {
+      background: #ff4500;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+    .progress-wrap {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      text-align: center;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 5px;
+      margin-top: 5px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    #dist-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ffea00, #ff4500);
+    }
+
+    /* Floating combat popups */
+    #popups {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .popup {
+      position: absolute;
+      font-size: 28px;
+      font-weight: 900;
+      color: #ffea00;
+      text-shadow: 2px 2px 0 #000, -1px -1px 0 #c00;
+      transform: translate(-50%, -50%);
+      animation: popUp 0.75s ease-out forwards;
+      white-space: nowrap;
+    }
+    @keyframes popUp {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7); }
+      25% { opacity: 1; transform: translate(-50%, -75%) scale(1.2); }
+      100% { opacity: 0; transform: translate(-50%, -140%) scale(1); }
+    }
+
+    /* Overlays */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(35, 16, 48, 0.85), rgba(10, 6, 16, 0.95));
+      z-index: 10;
+      text-align: center;
+      padding: 24px;
+    }
+    .title-logo {
+      font-size: clamp(46px, 8vw, 88px);
+      letter-spacing: 3px;
+      color: #ffea00;
+      text-shadow: 4px 4px 0 #ff4500, 8px 8px 0 #000;
+      margin-bottom: 6px;
+      transform: skewX(-6deg);
+    }
+    .subtitle {
+      font-family: system-ui, sans-serif;
+      font-size: 18px;
+      color: #ffd180;
+      margin-bottom: 26px;
+      max-width: 560px;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(180px, 1fr));
+      gap: 10px 20px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255, 157, 0, 0.4);
+      border-radius: 12px;
+      padding: 16px 22px;
+      margin-bottom: 28px;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      text-align: left;
+    }
+    .key {
+      display: inline-block;
+      background: #ff9d00;
+      color: #110c14;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 6px;
+      font-size: 12px;
+    }
+    .btn {
+      background: linear-gradient(180deg, #ffea00, #ff7b00);
+      color: #1a0b00;
+      border: 3px solid #fff;
+      padding: 14px 42px;
+      font-size: 26px;
+      font-family: 'Impact', 'Arial Black', sans-serif;
+      letter-spacing: 2px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #9e3500, 0 12px 24px rgba(0,0,0,0.6);
+      transition: transform 0.1s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #9e3500; }
+
+    #end-screen { display: none; }
+    .end-stats {
+      display: flex;
+      gap: 24px;
+      margin: 18px 0 28px;
+      font-family: system-ui, sans-serif;
+    }
+    .end-stat {
+      background: rgba(255,255,255,0.08);
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 157, 0, 0.4);
+    }
+    .end-stat b {
+      display: block;
+      font-size: 28px;
+      color: #ffea00;
+      font-family: 'Impact', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <div id="hud">
+    <div class="hud-top">
+      <div class="panel bars">
+        <div class="bar-row">
+          <div class="stat-label">PELICAN HP</div>
+          <div class="bar-track"><div id="hp-fill" class="bar-fill"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="stat-label">WING NITRO [SHIFT]</div>
+          <div class="bar-track"><div id="nitro-fill" class="bar-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="panel progress-wrap">
+        <div class="stat-label" id="pos-label">POS: 4 / 8 &nbsp;•&nbsp; CHAOS: 0</div>
+        <div class="progress-track"><div id="dist-fill"></div></div>
+      </div>
+
+      <div class="panel" style="text-align:right;">
+        <div class="stat-label">TAKEDOWNS</div>
+        <div class="stat-value" id="ko-count">0</div>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="panel weapon-box">
+        <div>
+          <div class="stat-label">WEAPON [SPACE]</div>
+          <div class="weapon-badge" id="weapon-name">BEAK PECK</div>
+        </div>
+      </div>
+      <div class="panel speedo">
+        <div class="stat-label">SPEED</div>
+        <div class="speed-num" id="speed-val">0</div>
+        <div class="stat-label">MPH</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="popups"></div>
+
+  <div id="start-screen" class="overlay">
+    <div class="title-logo">PELICAN RASH</div>
+    <div class="subtitle">
+      You are a ruthless pelican on a souped-up motorbike. Smash rival bird gangs off the open highway, dodge traffic, and rule the asphalt!
+    </div>
+    <div class="controls-grid">
+      <div><span class="key">W / ↑</span> Throttle</div>
+      <div><span class="key">S / ↓</span> Brake</div>
+      <div><span class="key">A / D</span> Steer &amp; Lean</div>
+      <div><span class="key">SPACE</span> Peck / Melee Strike</div>
+      <div><span class="key">SHIFT</span> Wing-Flap Nitro</div>
+      <div><span class="key">E</span> Squawk Shockwave</div>
+    </div>
+    <button id="start-btn" class="btn">HIT THE ROAD</button>
+  </div>
+
+  <div id="end-screen" class="overlay">
+    <div class="title-logo" id="end-title">WIPEOUT!</div>
+    <div class="subtitle" id="end-sub">You hit the asphalt hard.</div>
+    <div class="end-stats">
+      <div class="end-stat"><span>POSITION</span><b id="end-pos">1st</b></div>
+      <div class="end-stat"><span>TAKEDOWNS</span><b id="end-ko">0</b></div>
+      <div class="end-stat"><span>CHAOS SCORE</span><b id="end-score">0</b></div>
+    </div>
+    <button id="restart-btn" class="btn">RACE AGAIN</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

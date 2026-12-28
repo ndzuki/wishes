@@ -1,0 +1,555 @@
+{
+  "url": "http://127.0.0.1:4181/",
+  "sampledAt": "2026-12-22T07:51:18.027Z",
+  "passed": 27,
+  "failed": 0,
+  "checks": [
+    {
+      "id": "boot.game-constructed",
+      "ok": true,
+      "details": {
+        "exists": true,
+        "started": false,
+        "paused": false,
+        "inVehicle": true,
+        "vehicle": "CYBER-BIKE MK.IV",
+        "speed": 0,
+        "nitro": 100,
+        "hp": 100,
+        "pos": [
+          0,
+          0,
+          -10
+        ],
+        "cameraMode": 0,
+        "weatherIdx": 0,
+        "stationIndex": 0,
+        "radio": "FM 107.7 · SYNTHWAVE",
+        "mission": null,
+        "missionMarkerVisible": false,
+        "projectiles": 0,
+        "fireCooldown": 0,
+        "wanted": 0,
+        "wantedHeat": 0,
+        "drones": 0,
+        "shards": 0,
+        "credits": 0,
+        "helpHidden": true,
+        "startHidden": false,
+        "hudVisible": false,
+        "minimapNonEmpty": false
+      }
+    },
+    {
+      "id": "boot.start-visible",
+      "ok": true,
+      "details": {
+        "startHidden": false
+      }
+    },
+    {
+      "id": "boot.canvas",
+      "ok": true,
+      "details": null
+    },
+    {
+      "id": "start.click-enters-game",
+      "ok": true,
+      "details": {
+        "exists": true,
+        "started": true,
+        "paused": false,
+        "inVehicle": true,
+        "vehicle": "CYBER-BIKE MK.IV",
+        "speed": 0,
+        "nitro": 100,
+        "hp": 100,
+        "pos": [
+          0,
+          0,
+          -10
+        ],
+        "cameraMode": 0,
+        "weatherIdx": 0,
+        "stationIndex": 0,
+        "radio": "FM 107.7 · SYNTHWAVE",
+        "mission": null,
+        "missionMarkerVisible": false,
+        "projectiles": 0,
+        "fireCooldown": 0,
+        "wanted": 0,
+        "wantedHeat": 0,
+        "drones": 0,
+        "shards": 0,
+        "credits": 0,
+        "helpHidden": true,
+        "startHidden": true,
+        "hudVisible": true,
+        "minimapNonEmpty": true
+      }
+    },
+    {
+      "id": "start.player-mounted",
+      "ok": true,
+      "details": {
+        "exists": true,
+        "started": true,
+        "paused": false,
+        "inVehicle": true,
+        "vehicle": "CYBER-BIKE MK.IV",
+        "speed": 0,
+        "nitro": 100,
+        "hp": 100,
+        "pos": [
+          0,
+          0,
+          -10
+        ],
+        "cameraMode": 0,
+        "weatherIdx": 0,
+        "stationIndex": 0,
+        "radio": "FM 107.7 · SYNTHWAVE",
+        "mission": null,
+        "missionMarkerVisible": false,
+        "projectiles": 0,
+        "fireCooldown": 0,
+        "wanted": 0,
+        "wantedHeat": 0,
+        "drones": 0,
+        "shards": 0,
+        "credits": 0,
+        "helpHidden": true,
+        "startHidden": true,
+        "hudVisible": true,
+        "minimapNonEmpty": true
+      }
+    },
+    {
+      "id": "drive.w-moves",
+      "ok": true,
+      "details": {
+        "speed": 43.69999999999999,
+        "moved": 21.850000000000005
+      }
+    },
+    {
+      "id": "drive.nitro-drains",
+      "ok": true,
+      "details": {
+        "beforeNitro": 100,
+        "nitro": 86.47880000066752,
+        "speed": 85.98411999802589
+      }
+    },
+    {
+      "id": "controls.camera-weather-radio",
+      "ok": true,
+      "details": {
+        "exists": true,
+        "started": true,
+        "paused": false,
+        "inVehicle": true,
+        "vehicle": "CYBER-BIKE MK.IV",
+        "speed": 27.85761802547598,
+        "nitro": 95.57880000066756,
+        "hp": 100,
+        "pos": [
+          0,
+          9.15778795973744,
+          75.34961379831097
+        ],
+        "cameraMode": 1,
+        "weatherIdx": 1,
+        "stationIndex": 1,
+        "radio": "FM 99.9 · CYBER BASS",
+        "mission": null,
+        "missionMarkerVisible": false,
+        "projectiles": 0,
+        "fireCooldown": 0,
+        "wanted": 0,
+        "wantedHeat": 0,
+        "drones": 0,
+        "shards": 0,
+        "credits": 512,
+        "helpHidden": true,
+        "startHidden": true,
+        "hudVisible": true,
+        "minimapNonEmpty": true
+      }
+    },
+    {
+      "id": "mission.delivery-started",
+      "ok": true,
+      "details": {
+        "type": "delivery",
+        "current": 0,
+        "progress": 0,
+        "goal": 4
+      }
+    },
+    {
+      "id": "weapon.pulse-fires",
+      "ok": true,
+      "details": {
+        "fireCooldown": 0.19,
+        "projectiles": 1
+      }
+    },
+    {
+      "id": "mission.delivery-completes",
+      "ok": true,
+      "details": {
+        "checkpointProgress": [
+          1,
+          2,
+          3,
+          null
+        ],
+        "creditsBeforeMission": 512,
+        "credits": 3548
+      }
+    },
+    {
+      "id": "mission.stunt-cycle",
+      "ok": true,
+      "details": {
+        "type": "stunt",
+        "progress": 0,
+        "goal": 1500
+      }
+    },
+    {
+      "id": "mission.takedown-cycle",
+      "ok": true,
+      "details": {
+        "type": "takedown",
+        "progress": 0,
+        "goal": 3
+      }
+    },
+    {
+      "id": "mission.takedown-completes",
+      "ok": true,
+      "details": {
+        "creditsBeforeTakedown": 3548,
+        "credits": 7748,
+        "drones": 0
+      }
+    },
+    {
+      "id": "onfoot.dismount",
+      "ok": true,
+      "details": {
+        "exists": true,
+        "started": true,
+        "paused": false,
+        "inVehicle": false,
+        "vehicle": null,
+        "speed": null,
+        "nitro": 100,
+        "hp": 96,
+        "pos": [
+          69.85292905553266,
+          0,
+          -67.60451045978208
+        ],
+        "cameraMode": 1,
+        "weatherIdx": 1,
+        "stationIndex": 1,
+        "radio": "FM 99.9 · CYBER BASS",
+        "mission": null,
+        "missionMarkerVisible": false,
+        "projectiles": 1,
+        "fireCooldown": -0.009999999999999995,
+        "wanted": 2,
+        "wantedHeat": 40,
+        "drones": 0,
+        "shards": 1,
+        "credits": 7748,
+        "helpHidden": true,
+        "startHidden": true,
+        "hudVisible": true,
+        "minimapNonEmpty": true
+      }
+    },
+    {
+      "id": "onfoot.jump",
+      "ok": true,
+      "details": [
+        69.85292905553266,
+        1.605,
+        -67.60451045978208
+      ]
+    },
+    {
+      "id": "onfoot.lands",
+      "ok": true,
+      "details": [
+        69.85292905553266,
+        0,
+        -67.60451045978208
+      ]
+    },
+    {
+      "id": "onfoot.remount-near-bike",
+      "ok": true,
+      "details": {
+        "exists": true,
+        "started": true,
+        "paused": false,
+        "inVehicle": true,
+        "vehicle": "CYBER-BIKE MK.IV",
+        "speed": 0,
+        "nitro": 100,
+        "hp": 96,
+        "pos": [
+          70,
+          0,
+          -70
+        ],
+        "cameraMode": 1,
+        "weatherIdx": 1,
+        "stationIndex": 1,
+        "radio": "FM 99.9 · CYBER BASS",
+        "mission": null,
+        "missionMarkerVisible": false,
+        "projectiles": 0,
+        "fireCooldown": -0.009999999999999995,
+        "wanted": 2,
+        "wantedHeat": 40,
+        "drones": 0,
+        "shards": 1,
+        "credits": 7748,
+        "helpHidden": true,
+        "startHidden": true,
+        "hudVisible": true,
+        "minimapNonEmpty": true
+      }
+    },
+    {
+      "id": "carjack.police-vehicle-and-wanted",
+      "ok": true,
+      "details": {
+        "police": {
+          "x": -135.8,
+          "z": -43.63940000033365,
+          "type": "NCPD INTERCEPTOR"
+        },
+        "exists": true,
+        "started": true,
+        "paused": false,
+        "inVehicle": true,
+        "vehicle": "NCPD INTERCEPTOR",
+        "speed": 10.610015965572787,
+        "nitro": 100,
+        "hp": 96,
+        "pos": [
+          -135.8,
+          0,
+          -37.77781403622258
+        ],
+        "cameraMode": 1,
+        "weatherIdx": 1,
+        "stationIndex": 1,
+        "radio": "FM 99.9 · CYBER BASS",
+        "mission": null,
+        "missionMarkerVisible": false,
+        "projectiles": 0,
+        "fireCooldown": -0.009999999999999995,
+        "wanted": 5,
+        "wantedHeat": 85,
+        "drones": 1,
+        "shards": 1,
+        "credits": 7748,
+        "helpHidden": true,
+        "startHidden": true,
+        "hudVisible": true,
+        "minimapNonEmpty": true
+      }
+    },
+    {
+      "id": "world.spray-clears-wanted",
+      "ok": true,
+      "details": {
+        "exists": true,
+        "started": true,
+        "paused": false,
+        "inVehicle": true,
+        "vehicle": "NCPD INTERCEPTOR",
+        "speed": 0,
+        "nitro": 100,
+        "hp": 100,
+        "pos": [
+          35,
+          0,
+          35
+        ],
+        "cameraMode": 1,
+        "weatherIdx": 1,
+        "stationIndex": 1,
+        "radio": "FM 99.9 · CYBER BASS",
+        "mission": null,
+        "missionMarkerVisible": false,
+        "projectiles": 0,
+        "fireCooldown": -0.009999999999999995,
+        "wanted": 0,
+        "wantedHeat": 0,
+        "drones": 0,
+        "shards": 1,
+        "credits": 7748,
+        "helpHidden": true,
+        "startHidden": true,
+        "hudVisible": true,
+        "minimapNonEmpty": true
+      }
+    },
+    {
+      "id": "world.collect-data-core",
+      "ok": true,
+      "details": {
+        "before": 1,
+        "after": 2,
+        "shard": {
+          "x": -144,
+          "z": -150
+        }
+      }
+    },
+    {
+      "id": "reset.x-central-position",
+      "ok": true,
+      "details": [
+        0,
+        0.019999999999999907,
+        0
+      ]
+    },
+    {
+      "id": "help.h-pauses",
+      "ok": true,
+      "details": {
+        "exists": true,
+        "started": true,
+        "paused": true,
+        "inVehicle": true,
+        "vehicle": "NCPD INTERCEPTOR",
+        "speed": 0,
+        "nitro": 100,
+        "hp": 100,
+        "pos": [
+          0,
+          0.019999999999999907,
+          0
+        ],
+        "cameraMode": 1,
+        "weatherIdx": 1,
+        "stationIndex": 1,
+        "radio": "FM 99.9 · CYBER BASS",
+        "mission": null,
+        "missionMarkerVisible": false,
+        "projectiles": 0,
+        "fireCooldown": -0.009999999999999995,
+        "wanted": 0,
+        "wantedHeat": 0,
+        "drones": 0,
+        "shards": 2,
+        "credits": 8248,
+        "helpHidden": false,
+        "startHidden": true,
+        "hudVisible": true,
+        "minimapNonEmpty": true
+      }
+    },
+    {
+      "id": "help.escape-resumes",
+      "ok": true,
+      "details": {
+        "exists": true,
+        "started": true,
+        "paused": false,
+        "inVehicle": true,
+        "vehicle": "NCPD INTERCEPTOR",
+        "speed": 0,
+        "nitro": 100,
+        "hp": 100,
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "cameraMode": 1,
+        "weatherIdx": 1,
+        "stationIndex": 1,
+        "radio": "FM 99.9 · CYBER BASS",
+        "mission": null,
+        "missionMarkerVisible": false,
+        "projectiles": 0,
+        "fireCooldown": -0.009999999999999995,
+        "wanted": 0,
+        "wantedHeat": 0,
+        "drones": 0,
+        "shards": 2,
+        "credits": 8248,
+        "helpHidden": true,
+        "startHidden": true,
+        "hudVisible": true,
+        "minimapNonEmpty": true
+      }
+    },
+    {
+      "id": "hud.minimap-drawn",
+      "ok": true,
+      "details": {
+        "minimapNonEmpty": true
+      }
+    },
+    {
+      "id": "runtime.no-pageerror",
+      "ok": true,
+      "details": []
+    },
+    {
+      "id": "runtime.no-unexpected-console-error",
+      "ok": true,
+      "details": []
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "badResponses": [],
+  "finalState": {
+    "exists": true,
+    "started": true,
+    "paused": false,
+    "inVehicle": true,
+    "vehicle": "NCPD INTERCEPTOR",
+    "speed": 0,
+    "nitro": 100,
+    "hp": 100,
+    "pos": [
+      0,
+      0,
+      0
+    ],
+    "cameraMode": 0,
+    "weatherIdx": 1,
+    "stationIndex": 1,
+    "radio": "FM 99.9 · CYBER BASS",
+    "mission": null,
+    "missionMarkerVisible": false,
+    "projectiles": 0,
+    "fireCooldown": -0.009999999999999995,
+    "wanted": 4,
+    "wantedHeat": 72,
+    "drones": 4,
+    "shards": 2,
+    "credits": 8848,
+    "helpHidden": true,
+    "startHidden": true,
+    "hudVisible": true,
+    "minimapNonEmpty": true
+  }
+}

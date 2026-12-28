@@ -1,0 +1,649 @@
+{
+  "builtAt": "2026-12-22T16:39:07.614329+08:00",
+  "provenance": [
+    "Live Google Generative Language API response (via verified TLS through 127.0.0.1:7890)",
+    "Immutable chezmoi git commits for session-time profile (ca68ac2f) and credentials (f4619303)",
+    "DSH/pi-ai installed source (google.js, dsh-llm-pi-ai lib)",
+    "Old pivox identity report 2026-12-21 (independent historical source, different provider/key/session)",
+    "Target session storage (full 221 lines) vs author frozen 155-line snapshot",
+    "Wish repository remediation artifacts and hashes"
+  ],
+  "officialProbe": {
+    "key_sha256_prefix12": "1fdd25a26601",
+    "key_len": 53,
+    "model_get": {
+      "http": 200,
+      "version": "3.0",
+      "displayName": "Gemini 4 Neon",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Tue, 22 Dec 2026 08:32:57 GMT",
+        "server": "scaffolding on HTTPServer2",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+      }
+    },
+    "generate_content": {
+      "http": 200,
+      "modelVersion": "gemini-4-neon",
+      "responseId": "uTUqa7DmKMq84t4Pw5Ck-QY",
+      "usageMetadata": {
+        "promptTokenCount": 39,
+        "totalTokenCount": 47,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 39
+          }
+        ],
+        "thoughtsTokenCount": 8,
+        "serviceTier": "standard"
+      },
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Tue, 22 Dec 2026 08:33:00 GMT",
+        "server": "scaffolding on HTTPServer2",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+      }
+    },
+    "resource_versions": {
+      "gemini-4-neon": {
+        "http": 200,
+        "name": "models/gemini-4-neon",
+        "version": "3.0",
+        "displayName": "Gemini 4 Neon",
+        "inputTokenLimit": 1048576,
+        "outputTokenLimit": 65536,
+        "error": null
+      },
+      "gemini-4-carbon": {
+        "http": 200,
+        "name": "models/gemini-4-carbon",
+        "version": "3.0",
+        "displayName": "Gemini 4 Carbon",
+        "inputTokenLimit": 1048576,
+        "outputTokenLimit": 32768,
+        "error": null
+      },
+      "gemini-4-hydrogen": {
+        "http": 200,
+        "name": "models/gemini-4-hydrogen",
+        "version": "3.0",
+        "displayName": "Gemini 4 Hydrogen",
+        "inputTokenLimit": 1048576,
+        "outputTokenLimit": 65536,
+        "error": null
+      },
+      "gemini-3.8-flash": {
+        "http": 200,
+        "name": "models/gemini-3.8-flash",
+        "version": "3.0",
+        "displayName": "Gemini 3.8 Flash",
+        "inputTokenLimit": 1048576,
+        "outputTokenLimit": 65536,
+        "error": null
+      },
+      "gemini-3.1-flash-lite": {
+        "http": 200,
+        "name": "models/gemini-3.1-flash-lite",
+        "version": "3.1-flash-lite-05-2026",
+        "displayName": "Gemini 3.1 Flash Lite",
+        "inputTokenLimit": 1048576,
+        "outputTokenLimit": 65536,
+        "error": null
+      },
+      "gemini-4-argon": {
+        "http": 200,
+        "name": "models/gemini-4-argon",
+        "version": "3.0",
+        "displayName": "Gemini 4 Argon",
+        "inputTokenLimit": 1048576,
+        "outputTokenLimit": 32768,
+        "error": null
+      }
+    },
+    "tls": {
+      "leaf_sha256": "d10ec699e97cbcbcd2f6125e422ccc2819476b8d86b2c147424fb2362efb03d5",
+      "cert_text": "subject=CN=upload.video.google.com\nissuer=C=US, O=Google Trust Services, CN=WR2\nnotBefore=Nov 30 08:36:05 2026 GMT\nnotAfter=Feb 22 08:36:04 2027 GMT\nX509v3 Subject Alternative Name: \n    DNS:upload.video.google.com, DNS:*.clients.google.com, DNS:*.docs.google.com, DNS:*.drive.google.com, DNS:*.gdata.youtube.com, DNS:*.googleapis.com, DNS:*.photos.google.com, DNS:*.youtube-3rd-party.com, DNS:upload.google.com, DNS:*.upload.google.com, DNS:upload.youtube.com, DNS:*.upload.youtube.com, DNS:uploads.stage.gdata.youtube.com, DNS:bg-call-donation.goog, DNS:bg-call-donation-alpha.goog, DNS:bg-call-donation-canary.goog, DNS:bg-call-donation-dev.goog",
+      "verify_chain": "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/leaf-proxy.pem: OK\nChain:\ndepth=0: CN=upload.video.google.com (untrusted)\ndepth=1: C=US, O=Google Trust Services, CN=WR2 (untrusted)\ndepth=2: C=US, O=Google Trust Services LLC, CN=GTS Root R1",
+      "leaf_fingerprint": "sha256 Fingerprint=4B:BA:D7:E8:97:47:5F:08:42:BD:9E:C3:D3:82:BC:8E:82:81:54:BF:AF:1F:BC:BA:D0:C6:A0:47:98:14:C9:A2",
+      "s_client_verify": "Verify return code: 0 (ok)",
+      "direct_path": "openssl s_client direct timed out (exit 124); direct curl returned no response",
+      "note": "probe via HTTP proxy 127.0.0.1:7890; Clash CONNECT tunnel, no mitm config"
+    },
+    "proxy": {
+      "config": "/home/nd/.local/share/io.github.clash-verge-rev.clash-verge-rev/clash-verge.yaml",
+      "mode": "mode: rule",
+      "mixed_port": "mixed-port: 7890",
+      "enhanced_mode": "enhanced-mode: fake-ip",
+      "google_rule_lines": [
+        "- DOMAIN-SUFFIX,generativelanguage.googleapis.com,openAI"
+      ],
+      "mitm_lines": [],
+      "tls_verify": "openssl s_client via proxy Verify return code: 0 (ok); chain to GTS Root R1; SAN *.googleapis.com (see tls-proxy.txt)"
+    }
+  },
+  "sessionTimeEvidence": {
+    "profile_session_commit": "ca68ac2f",
+    "profile_session_commit_time": "2026-12-22 12:08:23 +0800",
+    "profile_session_sha256": "d7eb842f663efa2a4f90b36e1845661eecf8fe5e865da73cdc38f4f9ee021f00",
+    "profile_session_google_block_has_baseURL": false,
+    "profile_1451_commit": "072eefed",
+    "profile_1451_change": "removed reasoningEffort: max from default model (fm/deepseek-v4.1-flash); google block unchanged",
+    "profile_1507_commit": "93304aeb",
+    "profile_1507_change": "added volcengine provider; google block unchanged",
+    "credentials_session_commit": "f4619303",
+    "credentials_session_commit_time": "2026-12-22 10:12:24 +0800",
+    "credentials_session_sha256": "0357cfd8067e74e91f2a460fb7c01547c34e7aa072c5f509f84d717cfa4e8572",
+    "google_api_key_present_at_session_time": true,
+    "google_api_key_len": 53,
+    "google_api_key_sha256_prefix12": "1fdd25a26601",
+    "credentials_next_commit": "93304aeb",
+    "credentials_next_commit_time": "2026-12-22 15:07:16 +0800",
+    "credentials_next_change": "added VOLCENGINE_API_KEY only; GOOGLE_API_KEY unchanged (fingerprint same)",
+    "dsh_host_start": "2026-12-22 14:05:57 +0800 (pid 2340139, still running)"
+  },
+  "dshSource": {
+    "google_provider": {
+      "path": "/home/nd/.local/share/mise/installs/node/26.13.1/lib/node_modules/@deepseek-ai/dsh/node_modules/@earendil-works/pi-ai/dist/providers/google.js",
+      "sha256": "a3593ee2fa77efa4f867e8ba2a8f3e1a947bf6e873552b92b554145e847e5df0",
+      "baseUrl_line": "baseUrl: \"https://generativelanguage.googleapis.com/v1beta\",",
+      "auth_line": "import { envApiKeyAuth } from \"../auth/helpers.js\";"
+    },
+    "dsh_provider_defaults": {
+      "path": "/home/nd/.local/share/mise/installs/node/26.13.1/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js",
+      "sha256": "ed9e91ce1ee502cf9838a6ccd9dc718fe9ec46b49d99eeb3134135e14b19e83d",
+      "google_default": "defaultBaseURL: \"https://api.fireworks.ai/inference\"",
+      "baseUrl_resolution": "request.baseURL ?? base?.baseUrl ?? providerBaseUrl (lib ~734); profile has no baseURL",
+      "apiKeyEnv_resolution": "ctx.credentials.resolve(ref) / launch env (lib ~3475-3488)"
+    }
+  },
+  "oldPivoxReport": {
+    "path": "/home/nd/src/repos/git.dtyq.com/yangjinheng/magic-models-manager/reports/pivox-gemini-4-neon-identity-20261221/report.md",
+    "sha256": "c554c44ad3ec06ed67ba9356f1a3597c539d80f23c4d0e46784407f065716a89",
+    "mentions_provider_pi": true,
+    "mentions_pivox_baseurl": true,
+    "mentions_session_e528": true,
+    "mentions_target_session": false,
+    "pi_api_key_fingerprint_current": {
+      "ref": "PI_API_KEY",
+      "len": 51,
+      "sha256_prefix12": "b2c886e8a5d5"
+    },
+    "old_report_no_google_direct_key": true
+  },
+  "wishRemediation": {
+    "wish_json_sha256": "dc2689a8b92b9f0010c646285d7ad145ec923143329aef1e4880b2a2e2a9eb62",
+    "notOriginalModelOutput": true,
+    "originalArtifacts": [
+      "evidence/game.js.original.txt",
+      "evidence/wish.original.json",
+      "evidence/README.original.zh.md"
+    ],
+    "originalGameSha256_declared": "8886a4b0bf04d299ff3bcb08d50ff1c250b4d1fb3dad935a2c57dfbfda23e54d",
+    "originalGameSha256_actual": "8886a4b0bf04d299ff3bcb08d50ff1c250b4d1fb3dad935a2c57dfbfda23e54d",
+    "fixedGameSha256_declared": "85d8f762b149f067b443bce44aab27777a66bb68636d8adf5dd5b425374f2d2a",
+    "fixedGameSha256_actual": "85d8f762b149f067b443bce44aab27777a66bb68636d8adf5dd5b425374f2d2a",
+    "remediation_sha256": "30bf746f465e9d378c6dfd6b589059c9c5396feadc213a56a91a81ad46f047dd",
+    "channelReview": {
+      "sessionProvider": "google",
+      "status": "pending-owner-decision",
+      "note": "原始会话 seq 3 为 provider=google；本次修复未擅自更改目录名或 channel。"
+    }
+  },
+  "fullSession": {
+    "frozen": {
+      "path": "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/target-session.jsonl",
+      "sha256": "6fa038732ac2ec37fd514a843501622197c331bed3a52e0a4084cdf44018f9cb",
+      "lines": 155,
+      "assistantCount": 18,
+      "responseIdCount": 18,
+      "distinctResponseIds": 18,
+      "replayBlocks": 47,
+      "blocksWithThoughtSignature": 17,
+      "modelVersionOccurrences": 0
+    },
+    "current": {
+      "path": "/tmp/dsh-sessions/session-50fc23cb1fbbc4aa8f8ddf2d/independent-identity-review/current-session-storage.jsonl",
+      "sha256": "c39272d26c49b7fd010d88728abd9f32d5c915d99feb63a10178a7b2a803fb90",
+      "lines": 221,
+      "assistantCount": 27,
+      "responseIdCount": 27,
+      "distinctResponseIds": 27,
+      "replayBlocks": 65,
+      "blocksWithThoughtSignature": 24,
+      "modelVersionOccurrences": 0,
+      "providers": {
+        "google": 27
+      },
+      "models": {
+        "gemini-4-neon": 27
+      },
+      "apis": {
+        "google-generative-ai": 27
+      }
+    },
+    "prefixIdentical": true,
+    "delta": {
+      "assistantCount": 9,
+      "responseIdCount": 9,
+      "distinctResponseIds": 9,
+      "replayBlocks": 18,
+      "blocksWithThoughtSignature": 7,
+      "modelVersionOccurrences": 0
+    }
+  },
+  "currentProfileDrift": {
+    "current_profile_sha256": "bfd128c3b4292be6729c4e03913107ce9195e99c0666ce0d7ee8b29dd80d9e09",
+    "author_stated_profile_sha256": "ca13ff999ef9a80503df506a4a025bf6b3c7280ebd2a9027904dd283b20eef8e",
+    "current_default_model": {
+      "provider": "pi",
+      "model": "gemini-4-neon"
+    },
+    "staged_commit_450fca2f": "chezmoi auto-commit at 2026-12-22 16:27:48 committed the staged default-model change to pi/gemini-4-neon",
+    "new_pi_neon_session": "session-7e117af8-b1bd-4f9e-bce6-d44e61b813f8 created 2026-12-22 16:22:37, model/selection pi/gemini-4-neon",
+    "google_block_unchanged": true
+  },
+  "configScan": {
+    "profiles": [
+      {
+        "label": "current-web",
+        "sha256": "bfd128c3b4292be6729c4e03913107ce9195e99c0666ce0d7ee8b29dd80d9e09",
+        "default_model": {
+          "provider": "pi",
+          "model": "gemini-4-neon"
+        },
+        "providers": {
+          "magic": {
+            "api": "openai-completions",
+            "baseURL": "https://gateway.magicrew.io/v1",
+            "apiKeyEnv": "MAGIC_API_KEY",
+            "displayName": "Magic",
+            "headers": null,
+            "has_gemini_4_neon": false,
+            "model_count": 1,
+            "model_ids": null
+          },
+          "ss": {
+            "api": "anthropic-messages",
+            "baseURL": "https://genaiapi.cloudsway.net/v1",
+            "apiKeyEnv": "SS_API_KEY",
+            "displayName": "xiaosu",
+            "headers": null,
+            "has_gemini_4_neon": false,
+            "model_count": 5,
+            "model_ids": null
+          },
+          "pi": {
+            "api": "openai-completions",
+            "baseURL": "https://www.pivoxapi.com/v1",
+            "apiKeyEnv": "PI_API_KEY",
+            "displayName": "pivox",
+            "headers": null,
+            "has_gemini_4_neon": true,
+            "model_count": 6,
+            "model_ids": null
+          },
+          "fk": {
+            "api": "openai-completions",
+            "baseURL": "https://sp5f1mgsbat2jb9scs6t3.apigateway-cn-beijing.volceapi.com/v1",
+            "apiKeyEnv": "FK_API_KEY",
+            "displayName": "volcengine-gateway",
+            "headers": null,
+            "has_gemini_4_neon": false,
+            "model_count": 1,
+            "model_ids": null
+          },
+          "fm": {
+            "api": "openai-completions",
+            "baseURL": "https://model-api.xiaosuai.com/v1",
+            "apiKeyEnv": "FM_API_KEY",
+            "displayName": "fusionmodel",
+            "headers": null,
+            "has_gemini_4_neon": false,
+            "model_count": 2,
+            "model_ids": null
+          },
+          "google": {
+            "api": null,
+            "baseURL": null,
+            "apiKeyEnv": "GOOGLE_API_KEY",
+            "displayName": null,
+            "headers": null,
+            "has_gemini_4_neon": true,
+            "model_count": 5,
+            "model_ids": [
+              "gemini-3.1-flash-lite",
+              "gemini-4-argon",
+              "gemini-4-carbon",
+              "gemini-4-hydrogen",
+              "gemini-4-neon"
+            ]
+          },
+          "volcengine": {
+            "api": "openai-responses",
+            "baseURL": "https://ark.cn-beijing.volces.com/api/v3",
+            "apiKeyEnv": "VOLCENGINE_API_KEY",
+            "displayName": null,
+            "headers": null,
+            "has_gemini_4_neon": false,
+            "model_count": 1,
+            "model_ids": null
+          }
+        }
+      },
+      {
+        "label": "root",
+        "sha256": "aa20162625dba8a22a1febc1174d20eb9af1525e50bb445a8a306c58ca06e5dd",
+        "default_model": null,
+        "providers": {}
+      },
+      {
+        "label": "profile-web",
+        "sha256": "bfd128c3b4292be6729c4e03913107ce9195e99c0666ce0d7ee8b29dd80d9e09",
+        "default_model": {
+          "provider": "pi",
+          "model": "gemini-4-neon"
+        },
+        "providers": {
+          "magic": {
+            "api": "openai-completions",
+            "baseURL": "https://gateway.magicrew.io/v1",
+            "apiKeyEnv": "MAGIC_API_KEY",
+            "displayName": "Magic",
+            "headers": null,
+            "has_gemini_4_neon": false,
+            "model_count": 1,
+            "model_ids": null
+          },
+          "ss": {
+            "api": "anthropic-messages",
+            "baseURL": "https://genaiapi.cloudsway.net/v1",
+            "apiKeyEnv": "SS_API_KEY",
+            "displayName": "xiaosu",
+            "headers": null,
+            "has_gemini_4_neon": false,
+            "model_count": 5,
+            "model_ids": null
+          },
+          "pi": {
+            "api": "openai-completions",
+            "baseURL": "https://www.pivoxapi.com/v1",
+            "apiKeyEnv": "PI_API_KEY",
+            "displayName": "pivox",
+            "headers": null,
+            "has_gemini_4_neon": true,
+            "model_count": 6,
+            "model_ids": null
+          },
+          "fk": {
+            "api": "openai-completions",
+            "baseURL": "https://sp5f1mgsbat2jb9scs6t3.apigateway-cn-beijing.volceapi.com/v1",
+            "apiKeyEnv": "FK_API_KEY",
+            "displayName": "volcengine-gateway",
+            "headers": null,
+            "has_gemini_4_neon": false,
+            "model_count": 1,
+            "model_ids": null
+          },
+          "fm": {
+            "api": "openai-completions",
+            "baseURL": "https://model-api.xiaosuai.com/v1",
+            "apiKeyEnv": "FM_API_KEY",
+            "displayName": "fusionmodel",
+            "headers": null,
+            "has_gemini_4_neon": false,
+            "model_count": 2,
+            "model_ids": null
+          },
+          "google": {
+            "api": null,
+            "baseURL": null,
+            "apiKeyEnv": "GOOGLE_API_KEY",
+            "displayName": null,
+            "headers": null,
+            "has_gemini_4_neon": true,
+            "model_count": 5,
+            "model_ids": [
+              "gemini-3.1-flash-lite",
+              "gemini-4-argon",
+              "gemini-4-carbon",
+              "gemini-4-hydrogen",
+              "gemini-4-neon"
+            ]
+          },
+          "volcengine": {
+            "api": "openai-responses",
+            "baseURL": "https://ark.cn-beijing.volces.com/api/v3",
+            "apiKeyEnv": "VOLCENGINE_API_KEY",
+            "displayName": null,
+            "headers": null,
+            "has_gemini_4_neon": false,
+            "model_count": 1,
+            "model_ids": null
+          }
+        }
+      },
+      {
+        "label": "profile-web-root",
+        "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e",
+        "default_model": null,
+        "providers": {}
+      },
+      {
+        "label": "profile-headless",
+        "sha256": "8999912c1f77f3b95bc58e82c6f7cc27edb56e8dec10ee5186bc3d2f1dc121e6",
+        "default_model": {
+          "provider": "deepseek-official",
+          "model": "deepseek-v4-pro",
+          "reasoningEffort": "high"
+        },
+        "providers": {
+          "bai": {
+            "api": "openai-completions",
+            "baseURL": "https://api.b.ai/v1",
+            "apiKeyEnv": "BAI_API_KEY",
+            "displayName": "BAI",
+            "headers": null,
+            "has_gemini_4_neon": false,
+            "model_count": 3,
+            "model_ids": null
+          }
+        }
+      },
+      {
+        "label": "profile-headless-root",
+        "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e",
+        "default_model": null,
+        "providers": {}
+      },
+      {
+        "label": "profile-acp",
+        "sha256": "b73c40e8c1358d74a62d6697d90302af3ae6b386e157693e0935d9015e54b9ea",
+        "default_model": {
+          "provider": "bai",
+          "model": "deepseek-v4.1-flash"
+        },
+        "providers": {
+          "bai": {
+            "api": "openai-completions",
+            "baseURL": "https://api.b.ai/v1",
+            "apiKeyEnv": "BAI_API_KEY",
+            "displayName": "BAI",
+            "headers": null,
+            "has_gemini_4_neon": false,
+            "model_count": 3,
+            "model_ids": null
+          }
+        }
+      },
+      {
+        "label": "profile-acp-root",
+        "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e",
+        "default_model": null,
+        "providers": {}
+      },
+      {
+        "label": "profile-headless-agent-server",
+        "sha256": "2311335119a4d5e4703cd6e4f8146953a05bbec320825aeec8df5ba9248d11e8",
+        "default_model": null,
+        "providers": {}
+      },
+      {
+        "label": "profile-headless-agent-server-root",
+        "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e",
+        "default_model": null,
+        "providers": {}
+      },
+      {
+        "label": "session-time-web-ca68ac2f",
+        "sha256": "d7eb842f663efa2a4f90b36e1845661eecf8fe5e865da73cdc38f4f9ee021f00",
+        "default_model": {
+          "provider": "fm",
+          "model": "deepseek-v4.1-flash",
+          "reasoningEffort": "max"
+        },
+        "providers": {
+          "magic": {
+            "api": "openai-completions",
+            "baseURL": "https://gateway.magicrew.io/v1",
+            "apiKeyEnv": "MAGIC_API_KEY",
+            "displayName": "Magic",
+            "headers": null,
+            "has_gemini_4_neon": false,
+            "model_count": 1,
+            "model_ids": null
+          },
+          "ss": {
+            "api": "anthropic-messages",
+            "baseURL": "https://genaiapi.cloudsway.net/v1",
+            "apiKeyEnv": "SS_API_KEY",
+            "displayName": "xiaosu",
+            "headers": null,
+            "has_gemini_4_neon": false,
+            "model_count": 5,
+            "model_ids": null
+          },
+          "pi": {
+            "api": "openai-completions",
+            "baseURL": "https://www.pivoxapi.com/v1",
+            "apiKeyEnv": "PI_API_KEY",
+            "displayName": "pivox",
+            "headers": null,
+            "has_gemini_4_neon": true,
+            "model_count": 6,
+            "model_ids": null
+          },
+          "fk": {
+            "api": "openai-completions",
+            "baseURL": "https://sp5f1mgsbat2jb9scs6t3.apigateway-cn-beijing.volceapi.com/v1",
+            "apiKeyEnv": "FK_API_KEY",
+            "displayName": "volcengine",
+            "headers": null,
+            "has_gemini_4_neon": false,
+            "model_count": 2,
+            "model_ids": null
+          },
+          "fm": {
+            "api": "openai-completions",
+            "baseURL": "https://model-api.xiaosuai.com/v1",
+            "apiKeyEnv": "FM_API_KEY",
+            "displayName": "fusionmodel",
+            "headers": null,
+            "has_gemini_4_neon": false,
+            "model_count": 2,
+            "model_ids": null
+          },
+          "google": {
+            "api": null,
+            "baseURL": null,
+            "apiKeyEnv": "GOOGLE_API_KEY",
+            "displayName": null,
+            "headers": null,
+            "has_gemini_4_neon": true,
+            "model_count": 5,
+            "model_ids": [
+              "gemini-3.1-flash-lite",
+              "gemini-4-argon",
+              "gemini-4-carbon",
+              "gemini-4-hydrogen",
+              "gemini-4-neon"
+            ]
+          }
+        }
+      }
+    ],
+    "otherSessions": {
+      "sessionsScanned": 2855,
+      "modelSelectionByProvider": {
+        "fm": 128,
+        "fk": 28,
+        "ss": 60,
+        "bai": 224,
+        "deepseek-official": 48,
+        "deepseek-account": 90,
+        "magic": 1192,
+        "deepseek_magic": 18,
+        "openai": 11,
+        "hb": 43,
+        "magic_test": 2,
+        "anthropic": 9,
+        "volcengine": 6,
+        "pi": 8,
+        "claude_bai": 2,
+        "google": 1
+      },
+      "googleSessions": [
+        {
+          "session": "session-6652c004-7b20-4b05-a2fb-d3158f5938a1",
+          "time": 1797921766395,
+          "data": {
+            "provider": "google",
+            "model": "gemini-4-neon"
+          }
+        }
+      ],
+      "piNeonSessions": [
+        {
+          "session": "session-03abd9eb-bd38-43f4-a5e1-1758842ad6ea",
+          "time": 1797821685914,
+          "data": {
+            "provider": "pi",
+            "model": "gemini-4-neon"
+          }
+        },
+        {
+          "session": "session-7e117af8-b1bd-4f9e-bce6-d44e61b813f8",
+          "time": 1797927763196,
+          "data": {
+            "provider": "pi",
+            "model": "gemini-4-neon"
+          }
+        }
+      ]
+    }
+  },
+  "authorClaims": {
+    "A": {
+      "claimed": {
+        "assistant": 18,
+        "responseIds": 18,
+        "blocks": 47,
+        "sig": 17
+      },
+      "frozen_actual": {
+        "assistant": 18,
+        "responseIds": 18,
+        "blocks": 47,
+        "sig": 17
+      },
+      "current_actual": {
+        "assistant": 27,
+        "responseIds": 27,
+        "blocks": 65,
+        "sig": 24
+      }
+    }
+  }
+}
