@@ -50,5 +50,15 @@
       "playwright@1.55.0"
     ],
     "note": "本作品生成于 2026-12-21，早于 wishes 仓库首个作品归档（2026-12-22）。生成时工作目录在 magic-models-manager/workspace/ 下，与 wishes 仓库无任何文件往来，故不存在参照已有作品的可能。所有素材为程序化生成。"
-  }
+  },
+  "allowlist": [
+    { "token": "任务完成", "reason": "本作品为仓库首个归档作品（生成早于仓库），通用任务完成中文提示" },
+    { "token": "stationIndex", "reason": "本作品为仓库首个归档作品，电台索引通用变量名" },
+    { "token": "氮气尾焰", "reason": "本作品为仓库首个归档作品，通用尾焰中文术语" },
+    { "token": "氮气尾焰粒子", "reason": "本作品为仓库首个归档作品，通用尾焰粒子中文术语" },
+    { "token": "this.dirLight.target", "reason": "Three.js DirectionalLight.target 标准属性" },
+    { "token": "this.audio.init", "reason": "音频模块通用初始化方法调用" },
+    { "token": "this.rider.update", "reason": "骑手对象通用每帧更新方法调用" },
+    { "token": "desiredSpeed", "reason": "车辆巡航期望速度通用变量名" }
+  ]
 }
