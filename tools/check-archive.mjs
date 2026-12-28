@@ -13,19 +13,37 @@
  * 用法：
  *   node tools/check-archive.mjs            # 校验全部作品
  *   node tools/check-archive.mjs <目录名>    # 只校验某个作品（被校验的作品不参与自身基线）
+ *   node tools/check-archive.mjs <目录名> --baseline-ref <commit>
+ *                                            # 使用会话开始时冻结的提交作基线
+ *   node tools/check-archive.mjs <目录名> --explain
+ *                                            # 仅维护者/审查员：显示旧作 token 与 owner
  *   node tools/check-archive.mjs --baseline  # 只输出当前基线（调试用）
  *
+ * 默认输出不展示旧作 token/路径；--explain 的调用会被 wishes-audit 记录。
  * 退出码：0 = 全部通过；1 = 有违规。
  */
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { join, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 // 参与查重的源码扩展名（图片/文档不比对，否则误报太多）
-const SOURCE_EXT = new Set(['.js', '.mjs', '.cjs', '.ts', '.tsx', '.jsx', '.vue', '.py', '.go', '.rs', '.java']);
+const SOURCE_EXT = new Set(['.js', '.mjs', '.cjs', '.ts', '.tsx', '.jsx', '.vue', '.py', '.go', '.rs', '.java',
+  '.html', '.htm', '.css', '.scss', '.svelte', '.glsl', '.vert', '.frag', '.wgsl', '.json']);
+// 元数据文件不参与查重
+const META_FILES = new Set(['wish.json', 'package.json', 'package-lock.json', 'tsconfig.json']);
+// 标记/样式/数据只比中文短语和整文件，HTML 另查内联脚本，避免通用属性名误报
+function tokensFor(rel, text) {
+  if (!/\.(html?|css|scss|json)$/i.test(rel)) return extractTokens(text);
+  const out = new Set([...text.matchAll(/[\u4e00-\u9fa5]{4,}/g)].map((m) => m[0]).filter((t) => !GENERIC_TOKENS.has(t)));
+  if (/\.html?$/i.test(rel)) {
+    for (const m of text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) for (const t of extractTokens(m[1])) out.add(t);
+  }
+  return out;
+}
 // 不参与查重的目录
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', '.git', '.next', 'target', 'vendor', 'coverage']);
 // 图片类（基线里只记文件名，不做像素比对）
@@ -173,7 +191,7 @@ function fingerprintWork(dirName) {
       images.add(`${f.rel.split('/').pop()}:${sha256(readFileSync(f.abs))}`);
       continue;
     }
-    if (!SOURCE_EXT.has(ext)) continue;
+    if (!SOURCE_EXT.has(ext) || META_FILES.has(f.rel)) continue;
     let text;
     try {
       text = readFileSync(f.abs, 'utf8');
@@ -183,7 +201,7 @@ function fingerprintWork(dirName) {
     const h = sha256(text);
     if (!srcHashes.has(h)) srcHashes.set(h, []);
     srcHashes.get(h).push(f.rel);
-    for (const t of extractTokens(text)) tokens.add(t);
+    for (const t of tokensFor(f.rel, text)) tokens.add(t);
   }
   return { dir: dirName, srcHashes, tokens, images };
 }
@@ -209,6 +227,59 @@ function listWorkDirs() {
     .sort();
 }
 
+function gitText(gitArgs) {
+  return execFileSync('git', ['-C', REPO_ROOT, ...gitArgs], {
+    encoding: 'utf8',
+    maxBuffer: 256 * 1024 * 1024,
+  });
+}
+
+function gitBuffer(gitArgs) {
+  return execFileSync('git', ['-C', REPO_ROOT, ...gitArgs], {
+    maxBuffer: 256 * 1024 * 1024,
+  });
+}
+
+/** 列出某个冻结提交中的作品目录。 */
+function listWorkDirsFromRef(ref) {
+  const names = gitText(['ls-tree', '-d', '--name-only', ref]).split('\n').filter(Boolean);
+  return names
+    .filter((name) => !name.startsWith('.') && !RESERVED_DIRS.has(name) && name.includes('__'))
+    .sort();
+}
+
+/** 从某个冻结提交读取一个作品的指纹，避免并发未提交作品改变 baseline。 */
+function fingerprintWorkFromRef(dirName, ref) {
+  const files = gitText(['ls-tree', '-r', '--name-only', ref, '--', dirName]).split('\n').filter(Boolean);
+  const srcHashes = new Map();
+  const tokens = new Set();
+  const images = new Set();
+
+  for (const full of files) {
+    const rel = full.startsWith(`${dirName}/`) ? full.slice(dirName.length + 1) : full;
+    if (rel.split('/').some((part) => SKIP_DIRS.has(part))) continue;
+    const ext = extOf(rel);
+    if (IMAGE_EXT.has(ext)) {
+      const buf = gitBuffer(['show', `${ref}:${full}`]);
+      images.add(`${rel.split('/').pop()}:${sha256(buf)}`);
+      continue;
+    }
+    if (!SOURCE_EXT.has(ext) || META_FILES.has(rel)) continue;
+    let text;
+    try {
+      text = gitText(['show', `${ref}:${full}`]);
+    } catch {
+      continue;
+    }
+    const h = sha256(text);
+    if (!srcHashes.has(h)) srcHashes.set(h, []);
+    srcHashes.get(h).push(rel);
+    for (const t of tokensFor(rel, text)) tokens.add(t);
+  }
+
+  return { dir: dirName, srcHashes, tokens, images };
+}
+
 /**
  * 统计一个特征串出现在多少个作品里。出现在多个作品里的视为「通用词汇」，
  * 不作为抄袭证据 —— 否则一旦某个词被两个作品都用过，第三个作品就被永久误伤。
@@ -225,7 +296,8 @@ function commonTokens(fingerprints) {
 
 // ---------------------------------------------------------------- 校验单个作品
 
-function validateOne(dirName, baseline, common) {
+function validateOne(dirName, baseline, common, options = {}) {
+  const explain = Boolean(options.explain);
   const errors = [];
   const warnings = [];
   const workRoot = join(REPO_ROOT, dirName);
@@ -239,7 +311,8 @@ function validateOne(dirName, baseline, common) {
 
     // 2. wish.json
   const wishPath = join(workRoot, 'wish.json');
-  let allowlist = new Set();
+  const allowPath = join(REPO_ROOT, 'tools', 'allowlist.json');
+  const allowlist = new Set(existsSync(allowPath) ? JSON.parse(readFileSync(allowPath, 'utf8'))[dirName] ?? [] : []);
   if (!existsSync(wishPath)) {
     errors.push('缺少 wish.json（归档元数据）');
   } else {
@@ -251,18 +324,6 @@ function validateOne(dirName, baseline, common) {
       wish = null;
     }
     if (wish) {
-      if (Array.isArray(wish.allowlist)) {
-        for (const item of wish.allowlist) {
-          if (typeof item === 'string' && item.trim()) allowlist.add(item.trim());
-          else if (item && typeof item === 'object' && typeof item.token === 'string') {
-            allowlist.add(item.token.trim());
-          }
-        }
-      } else if (wish.allowlist && typeof wish.allowlist === 'object') {
-        for (const k of Object.keys(wish.allowlist)) {
-          if (k.trim()) allowlist.add(k.trim());
-        }
-      }
       for (const field of REQUIRED_FIELDS) {
         const v = getPath(wish, field);
         if (v === undefined || v === null || v === '') {
@@ -306,10 +367,10 @@ function validateOne(dirName, baseline, common) {
     }
   }
 
-  const tokenHits = new Map(); // token -> Set(已有作品)
+  const tokenHits = new Map(); // token -> Set(已有作品目录)
   for (const f of files) {
     const ext = extOf(f.rel);
-    if (!SOURCE_EXT.has(ext)) continue;
+    if (!SOURCE_EXT.has(ext) || META_FILES.has(f.rel)) continue;
     let text;
     try {
       text = readFileSync(f.abs, 'utf8');
@@ -319,24 +380,36 @@ function validateOne(dirName, baseline, common) {
     const h = sha256(text);
     const same = baselineHashes.get(h);
     if (same) {
-      errors.push(`源码与已有作品整文件相同：${f.rel}  ==  ${same.dir}/${same.rel}`);
+      errors.push(
+        explain
+          ? `源码与已有作品整文件相同：${f.rel}  ==  ${same.dir}/${same.rel}`
+          : `源码与已有作品整文件相同：${f.rel}`,
+      );
     }
-    for (const t of extractTokens(text)) {
+    for (const t of tokensFor(f.rel, text)) {
       if (common.has(t) || allowlist.has(t)) continue;
       const owner = baselineTokens.get(t);
       if (owner) {
         if (!tokenHits.has(t)) tokenHits.set(t, new Set());
-        tokenHits.get(t).add(`${owner}/${f.rel}`);
+        tokenHits.get(t).add(owner);
       }
     }
   }
   if (tokenHits.size > 0) {
-    const shown = [...tokenHits.entries()].slice(0, 8).map(([t, where]) => `"${t}" ← ${[...where][0]}`);
-    errors.push(
-      `代码中出现已有作品的特有标识（${tokenHits.size} 处，可能是复制或参照）：\n      ` +
-        shown.join('\n      ') +
-        (tokenHits.size > 8 ? `\n      …另有 ${tokenHits.size - 8} 处` : ''),
-    );
+    if (explain) {
+      const shown = [...tokenHits.entries()]
+        .slice(0, 8)
+        .map(([t, owners]) => `"${t}" ← ${[...owners][0]}`);
+      errors.push(
+        `代码中出现已有作品的特有标识（${tokenHits.size} 处，可能是复制或参照）：\n      ` +
+          shown.join('\n      ') +
+          (tokenHits.size > 8 ? `\n      …另有 ${tokenHits.size - 8} 处` : ''),
+      );
+    } else {
+      errors.push(
+        `代码中出现已有作品的特有标识（${tokenHits.size} 处）。默认不展示旧作 token/路径；请由维护者用 --explain 复核，或按误报流程处理。`,
+      );
+    }
   }
 
   // 提醒类：图片同名同哈希
@@ -358,15 +431,49 @@ function validateOne(dirName, baseline, common) {
 
 function main() {
   const args = process.argv.slice(2);
+  let explain = false;
+  let baselineMode = false;
+  let baselineRefArg = '';
+  let only = '';
+  for (let i = 0; i < args.length; i += 1) {
+    const a = args[i];
+    if (a === '--explain') explain = true;
+    else if (a === '--baseline') baselineMode = true;
+    else if (a === '--baseline-ref') {
+      baselineRefArg = args[i + 1] || '';
+      i += 1;
+    } else if (a.startsWith('--baseline-ref=')) {
+      baselineRefArg = a.slice('--baseline-ref='.length);
+    } else if (!a.startsWith('--')) {
+      only = a;
+    }
+  }
+
+  if (args.some((a) => a === '--baseline-ref' || a.startsWith('--baseline-ref=')) && !baselineRefArg) {
+    console.error('✗ --baseline-ref 需要一个提交');
+    return 1;
+  }
+
+  let baselineRef = '';
+  if (baselineRefArg) {
+    try {
+      baselineRef = gitText(['rev-parse', '--verify', `${baselineRefArg}^{commit}`]).trim();
+    } catch {
+      console.error(`✗ baseline ref 不存在或不是提交：${baselineRefArg}`);
+      return 1;
+    }
+  }
+
   // 所有非保留目录（用于发现「命名不合规因而未被识别为作品」的目录）
   const allDirs = readdirSync(REPO_ROOT, { withFileTypes: true })
     .filter((e) => e.isDirectory() && !e.name.startsWith('.') && !RESERVED_DIRS.has(e.name))
     .map((e) => e.name)
     .sort();
   const works = listWorkDirs();
+  const baselineWorks = baselineRef ? listWorkDirsFromRef(baselineRef) : works;
 
-  if (args.includes('--baseline')) {
-    const fps = works.map(fingerprintWork);
+  if (baselineMode) {
+    const fps = baselineWorks.map((w) => (baselineRef ? fingerprintWorkFromRef(w, baselineRef) : fingerprintWork(w)));
     const common = commonTokens(fps);
     const summary = fps.map((fp) => ({
       dir: fp.dir,
@@ -374,11 +481,10 @@ function main() {
       uniqueTokens: [...fp.tokens].filter((t) => !common.has(t)).length,
       images: fp.images.size,
     }));
-    console.log(JSON.stringify({ works: summary, commonTokens: common.size }, null, 2));
+    console.log(JSON.stringify({ works: summary, commonTokens: common.size, baselineRef: baselineRef || null }, null, 2));
     return 0;
   }
 
-  const only = args.find((a) => !a.startsWith('--'));
   if (only && !works.includes(only)) {
     console.error(`✗ 找不到作品目录：${only}`);
     return 1;
@@ -388,7 +494,11 @@ function main() {
 
   // 每个作品对「其它所有作品」建基线：自己永远不参与自己的基线。
   // （第一版把全局基线当成每个作品的基线，导致作品被判为抄自己。）
-  const allPrints = new Map(works.map((w) => [w, fingerprintWork(w)]));
+  const currentPrints = new Map(works.map((w) => [w, fingerprintWork(w)]));
+  const allPrints = new Map();
+  for (const w of baselineWorks) {
+    allPrints.set(w, baselineRef ? fingerprintWorkFromRef(w, baselineRef) : currentPrints.get(w));
+  }
   /**
    * 「通用词汇」（如 import.meta.url、node:fs 这类跨项目必然重复的标识）只应在
    * **基线作品之间**统计：如果一个词在两个以上已有作品里出现，说明它是通用写法，
@@ -401,9 +511,21 @@ function main() {
   let failed = 0;
   const report = [];
   for (const dirName of targets) {
-    const baseline = works.filter((w) => w !== dirName).map((w) => allPrints.get(w));
-    const common = commonTokens(baseline);
-    const { errors, warnings } = validateOne(dirName, baseline, common);
+    const baseline = baselineWorks
+      .filter((w) => w !== dirName)
+      .map((w) => allPrints.get(w))
+      .filter(Boolean);
+    // 文件哈希/owner 用冻结 baseline；通用词统计用冻结 ∪ 当前（排除被校验作品）。
+    // 这样会话开始后新归档的作品不会让早先的通用词突然变成“独有”。
+    const commonSource = new Map();
+    for (const fp of baseline) commonSource.set(fp.dir, fp);
+    for (const w of works) {
+      if (w === dirName) continue;
+      const fp = currentPrints.get(w);
+      if (fp) commonSource.set(w, fp);
+    }
+    const common = commonTokens([...commonSource.values()]);
+    const { errors, warnings } = validateOne(dirName, baseline, common, { explain });
     report.push({ dir: dirName, errors, warnings });
     if (errors.length > 0) failed++;
   }
@@ -432,7 +554,7 @@ function main() {
   console.log('');
   if (failed > 0) {
     console.log(`门禁未通过：${failed}/${targets.length} 个作品有违规。`);
-    console.log('若确认是误报（例如通用专有名词），请把该标识加入 wish.json 的 allowlist 并说明理由。');
+    console.log('若确认是误报，请由维护者/审查员用 --explain 复核后，将确认的误报词加入 tools/allowlist.json。');
     return 1;
   }
   console.log(`门禁通过：${targets.length} 个作品全部合规。`);

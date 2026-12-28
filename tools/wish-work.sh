@@ -7,8 +7,9 @@
 # 用法：
 #   ./tools/wish-work.sh new <渠道> <模型ID>     开一个新工作区（打印路径）
 #   ./tools/wish-work.sh list                    列出所有工作区及其状态
-#   ./tools/wish-work.sh archive <工作区名> <归档目录名>
-#                                                把工作区内容归档进仓库并校验
+#   ./tools/wish-work.sh archive <工作区名> <归档目录名> [--audit-log <path>]
+#                                                先审计会话，再复制、校验、记录
+#                                                必须用 --audit-log 或 WISH_AUDIT_LOG 指定生成会话日志
 #   ./tools/wish-work.sh close <工作区名>        收尾：确认已归档后删除工作区
 #   ./tools/wish-work.sh gc [--apply]            清理所有「已归档且超期」的工作区
 #   ./tools/wish-work.sh status <工作区名>       查看某个工作区的状态
@@ -65,9 +66,9 @@ hash_tree() {
   (
     cd "$dir"
     find . -type f \
-      -not -path './node_modules/*' \
-      -not -path './dist/*' \
-      -not -path './.git/*' \
+      -not -path '*/node_modules/*' \
+      -not -path '*/dist/*' \
+      -not -path '*/.git/*' \
       "${excludes[@]}" \
       -print0 \
     | LC_ALL=C sort -z \
@@ -87,6 +88,10 @@ cmd_new() {
   local stamp
   stamp="$(date +%Y%m%d-%H%M%S)"
   local dir="$WORK_ROOT/${slug}__${stamp}"
+  local baseline_ref=""
+  if git -C "$REPO_ROOT" rev-parse --verify HEAD >/dev/null 2>&1; then
+    baseline_ref="$(git -C "$REPO_ROOT" rev-parse HEAD)"
+  fi
 
   mkdir -p "$WORK_ROOT"
   [[ -e "$dir" ]] && die "工作区已存在：$dir"
@@ -97,35 +102,47 @@ channel=${channel}
 model=${model}
 slug=${slug}
 created_at=${stamp}
+baseline_ref=${baseline_ref}
 created_by=wish-work.sh
 EOF
 
-  cat > "$dir/README.WORKSPACE.md" <<EOF
-# 许愿工作区
+  cat > "$dir/README.WORKSPACE.md" <<'EOF'
+# 许愿工作区：生成者须知
 
-- 渠道：${channel}
-- 模型：${model}
-- 创建：${stamp}
+这个目录是你唯一的工作区。目标：从零做出一个你自己的作品。
 
-## 铁律
+## 规则
 
-1. **这个目录是你唯一的开发区**。不要 cd 到 wishes 仓库里开发，也不要读它的 \`*/src/\`。
-2. 从零开始做。做完写 \`wish.json\`，其中 \`provenance.generatedIn\` 填本目录的绝对路径。
-3. 归档：在 wishes 仓库执行
-   \`\`\`
-   ./tools/wish-work.sh archive ${slug}__${stamp} ${slug}
-   \`\`\`
-   它会复制、校验、并记录归档时间。
-4. 收尾：确认无误后
-   \`\`\`
-   ./tools/wish-work.sh close ${slug}__${stamp}
-   \`\`\`
-   脚本会先证明归档副本与这里一致，再删除本目录。
+- 只在本目录内读写。不访问 wishes 仓库、其它工作区、任何会话日志。
+- 如果看到了别人的作品：停下，告诉用户。不要继续，换目录也没用，需要新会话。
+- 不运行归档、门禁、提交、清理命令。这些由维护会话完成。
+- 不要在 `wish.json` 里写 `allowlist`。
 
-## 别忘了
+## 交付清单
 
-- 截图转 WebP，单张 ≤200KB
-- \`node_modules\` / \`dist\` 不会进归档，也不会参与一致性校验
+- 源码，已自测可运行
+- `wish.json`，至少包含：
+
+      {
+        "title": "",
+        "kind": "",
+        "channel": "",
+        "model": "",
+        "generatedAt": "",
+        "provenance": {
+          "generatedIn": "本目录的绝对路径",
+          "readExistingWorks": false,
+          "dependencies": []
+        }
+      }
+
+  如实填写 `readExistingWorks`。
+- `README.zh.md`
+- `screenshots/`：WebP，单张 ≤200KB
+
+依赖目录和构建产物只放在顶层 `node_modules/`、`dist/`。子目录里不要出现同名目录。
+
+完成后告诉用户“可以归档了”，到此结束。
 EOF
 
   echo "✓ 工作区已创建"
@@ -188,7 +205,26 @@ cmd_status() {
 
 cmd_archive() {
   local name="${1:-}" target="${2:-}"
-  [[ -n "$name" && -n "$target" ]] || die "用法：wish-work.sh archive <工作区名> <归档目录名>"
+  [[ -n "$name" && -n "$target" ]] || die "用法：wish-work.sh archive <工作区名> <归档目录名> [--audit-log <path>]"
+  shift 2 || true
+  local audit_log="${WISH_AUDIT_LOG:-}" explain=0
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --explain)
+        explain=1
+        shift
+        ;;
+      --audit-log)
+        [[ -n "${2:-}" ]] || die "--audit-log 需要路径"
+        audit_log="$2"
+        shift 2
+        ;;
+      *)
+        die "未知参数：$1"
+        ;;
+    esac
+  done
+
   local src dst
   src="$(require_workdir "$name")"
   validate_name "$target"
@@ -197,7 +233,33 @@ cmd_archive() {
   [[ "$target" == *"__"* ]] || die "归档目录名必须符合 <渠道>__<模型ID>：$target"
   [[ -e "$dst" ]] && die "归档目标已存在，拒绝覆盖：$dst"
 
-  echo "① 复制到归档目录"
+  # 同一时间只允许一个归档写入仓库，避免并发修改 README/门禁基线。
+  local lock_file="$REPO_ROOT/.git/wishes-archive.lock"
+  if command -v flock >/dev/null 2>&1; then
+    exec 9>"$lock_file"
+    flock -n 9 || die "另一个归档正在进行，请稍后重试"
+  else
+    ARCHIVE_LOCK_DIR="$lock_file.d"
+    mkdir "$ARCHIVE_LOCK_DIR" 2>/dev/null || die "另一个归档正在进行，请稍后重试"
+    trap 'rmdir "${ARCHIVE_LOCK_DIR:-}" 2>/dev/null || true' EXIT
+  fi
+  [[ -e "$dst" ]] && die "归档目标已存在，拒绝覆盖：$dst"
+
+  if [[ -z "$audit_log" || ! -f "$audit_log" ]]; then
+    die "请用 --audit-log <生成会话日志> 指定日志"
+  fi
+
+  echo "① 会话审计"
+  local audit_rc=0
+  local -a audit_cmd=(node "$REPO_ROOT/tools/wishes-audit.mjs" --log "$audit_log" --work "$src" --target "$target" --write)
+  "${audit_cmd[@]}" || audit_rc=$?
+  if [[ "$audit_rc" -eq 2 ]]; then
+    die "会话审计未通过：检测到读取旧作/其它会话，已阻止归档。请先更正 provenance 并重新审计。"
+  elif [[ "$audit_rc" -ne 0 ]]; then
+    die "会话审计执行失败（exit $audit_rc），已阻止归档。"
+  fi
+
+  echo "② 复制到归档目录"
   info "从 $src"
   info "到 $dst"
   mkdir -p "$dst"
@@ -209,14 +271,25 @@ cmd_archive() {
       -cf - . | tar -C "$dst" -xf -
   info "已复制，体积 $(human_size "$dst")"
 
-  echo "② 门禁校验"
-  if ! node "$REPO_ROOT/tools/check-archive.mjs" "$target"; then
+  local baseline_ref
+  baseline_ref="$(grep '^baseline_ref=' "$src/$MARKER" | cut -d= -f2- || true)"
+  local -a gate_cmd=(node "$REPO_ROOT/tools/check-archive.mjs")
+  if [[ -n "$baseline_ref" ]]; then
+    gate_cmd+=(--baseline-ref "$baseline_ref")
+  else
+    info "未记录 baseline_ref，使用当前仓库基线"
+  fi
+  gate_cmd+=("$target")
+  [[ "$explain" -eq 1 ]] && gate_cmd+=(--explain)
+
+  echo "③ 门禁校验"
+  if ! "${gate_cmd[@]}"; then
     echo
-    die "门禁未通过。归档目录保留在 $dst 供你修正；修好后可重跑：
-  node $REPO_ROOT/tools/check-archive.mjs $target"
+    rm -rf -- "$dst"
+    die "门禁未通过，已撤销本次复制。在工作区修正后重新 archive（维护者可加 --explain）。"
   fi
 
-  echo "③ 记录归档时间（用于后面判断是否可回收）"
+  echo "④ 记录归档时间（用于后面判断是否可回收）"
   cat > "$src/$ARCHIVED_MARK" <<EOF
 archived_at=$(date +%Y-%m-%dT%H:%M:%S%z)
 archive_dir=$dst
@@ -366,7 +439,7 @@ main() {
     close) cmd_close "$@" ;;
     gc) cmd_gc "$@" ;;
     ""|-h|--help|help)
-      sed -n '2,30p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+      sed -n '2,22p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
       ;;
     *)
       die "未知命令：$cmd（可用：new / list / status / archive / close / gc）"
