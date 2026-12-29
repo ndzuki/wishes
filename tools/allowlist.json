@@ -65,5 +65,18 @@
     "controls.target.lerpVectors",
     "拖动旋转",
     "滚轮或双指缩放"
+  ],
+  "pivoxapi__gemini-4-neon": [
+    "真皮把套",
+    "e.target.tagName",
+    "pelicanGroup"
+  ],
+  "pivoxapi__gemini-4-hydregon": [
+    "辅助函数",
+    "车架主体",
+    "轴负向旋转",
+    "rightPedalPivot",
+    "leftPedalPivot",
+    "lowerJawPivot"
   ]
 }
