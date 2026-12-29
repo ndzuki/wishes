@@ -1,0 +1,48 @@
+{
+  "title": "描金鹈鹕骑车",
+  "kind": "interactive-3d-web",
+  "channel": "volcengine",
+  "model": "deepseek-v4.1-flash-1214",
+  "generatedAt": "2026-12-28T18:02:28+08:00",
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/volcengine__deepseek-v4.1-flash-1214__20261228-160220",
+    "readExistingWorks": false,
+    "dependencies": [
+      "three@0.147.0 (已内联进 dist/manifest.html，无运行时外部依赖)"
+    ],
+    "audit": {
+      "schemaVersion": 1,
+      "auditedAt": "2026-12-29T02:55:45.483Z",
+      "sessionId": "a3c049a3-3ea1-4d77-883f-bfeb289e604e",
+      "log": {
+        "path": "/home/nd/.claude/projects/-home-nd--cache-wishes-work-volcengine--deepseek-v4-1-flash-1214--20261228-160220/a3c049a3-3ea1-4d77-883f-bfeb289e604e.jsonl",
+        "sha256": "a53b70b1f2fea2f3a801e0223755286777c328d682fa59ff47011ed62ae43497"
+      },
+      "work": {
+        "dir": "/home/nd/.cache/wishes/work/volcengine__deepseek-v4.1-flash-1214__20261228-160220",
+        "target": "volcengine__deepseek-v4.1-flash-1214"
+      },
+      "readExistingWorks": false,
+      "exposure": {
+        "rootReadmeIndex": false,
+        "oldWorkMetadata": false,
+        "gateTokenNames": false,
+        "gateExplain": false,
+        "localPreviewPorts": [
+          "7890"
+        ]
+      },
+      "violations": []
+    },
+    "exposure": {
+      "rootReadmeIndex": false,
+      "oldWorkMetadata": false,
+      "gateTokenNames": false,
+      "gateExplain": false,
+      "localPreviewPorts": [
+        "7890"
+      ]
+    }
+  },
+  "archivedAt": "2026-12-29T02:55:18.464Z"
+}

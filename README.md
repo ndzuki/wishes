@@ -44,6 +44,7 @@
 | [`xiaosu__MaaS_Ge_4_hydrogen_20261112_ELAS`](./xiaosu__MaaS_Ge_4_hydrogen_20261112_ELAS) | xiaosu | MaaS_Ge_4_hydrogen_20261112_ELAS | [海风长堤 · 鹈鹕骑手 3D](./xiaosu__MaaS_Ge_4_hydrogen_20261112_ELAS/README.zh.md) | 交互式 3D 场景 | 否 | 2026-12-24 |
 | [`anyrouter__claude-opus-5-6`](./anyrouter__claude-opus-5-6) | anyrouter | claude-opus-5-6 | [描金鹈鹕骑行图](./anyrouter__claude-opus-5-6/README.zh.md) | 交互式 3D 展示 | 否 | 2026-12-29 |
 | [`deepseek__deepseek-v4.1-flash-1214`](./deepseek__deepseek-v4.1-flash-1214) | deepseek | deepseek-v4.1-flash-1214 | [鎏金鹈鹕 · The Gilded Pelican](./deepseek__deepseek-v4.1-flash-1214/README.zh.md) | 交互式 3D 展示 | 否 | 2026-12-29 |
+| [`volcengine__deepseek-v4.1-flash-1214`](./volcengine__deepseek-v4.1-flash-1214) | volcengine | deepseek-v4.1-flash-1214 | [描金鹈鹕骑车 · 立体展台](./volcengine__deepseek-v4.1-flash-1214/README.zh.md) | 交互式 3D 展示 | 否 | 2026-12-29 |
 
 ## 每个作品的约定结构
 

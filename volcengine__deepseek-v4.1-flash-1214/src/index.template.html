@@ -1,0 +1,59 @@
+<title>描金鹈鹕骑车</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="一座可旋转缩放的三维描金鹈鹕骑车展台：象牙白珐琅鹈鹕踩着金边自行车在紫黑色圆形描金舞台上缓缓前行，车身、轮盘、挡泥板与羽毛都铺满金色卷草、鱼鳞与团花。拖动旋转、滚轮缩放，可切换机位、开关自动环绕与踩踏速度。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+SC:wght@400;600&family=ZCOOL+XiaoWei&display=swap">
+<style>
+/*__INLINE_CSS__*/
+</style>
+
+<div id="app">
+  <canvas id="stage" aria-label="描金鹈鹕骑车的三维展台，可拖拽旋转与缩放"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <p class="eyebrow"><span>Atelier d’Or</span><i></i><span>珐琅描金 · 立体展台</span></p>
+    <h1><span>描金</span><span>鹈鹕骑车</span></h1>
+    <p class="lede">象牙白珐琅、祖母绿鱼鳞羽、橙金喉囊，骑一驾满车卷草团花的描金单车，在紫夜圆台上缓缓前行。</p>
+  </header>
+
+  <div class="hint" aria-hidden="false">
+    <span>拖拽旋转</span><i></i><span>滚轮或双指缩放</span><i></i><span>右下可切机位</span>
+  </div>
+
+  <section class="dock" aria-label="展台控制">
+    <div class="views" role="group" aria-label="预设机位">
+      <button type="button" data-view="hero" aria-pressed="true">主视角</button>
+      <button type="button" data-view="side" aria-pressed="false">侧影</button>
+      <button type="button" data-view="face" aria-pressed="false">鹈鹕</button>
+      <button type="button" data-view="wheel" aria-pressed="false">轮盘</button>
+      <button type="button" data-view="back" aria-pressed="false">背面</button>
+    </div>
+    <div class="toggles">
+      <button type="button" id="btn-auto" aria-pressed="true">自动环绕 · 开</button>
+      <button type="button" id="btn-play" aria-pressed="true">暂停踩踏</button>
+      <label class="speed" for="speed">
+        <span>踏频</span>
+        <input id="speed" type="range" min="0" max="11" step="0.1" value="5.4" aria-label="踩踏速度">
+      </label>
+    </div>
+  </section>
+
+  <div id="loading" role="status" aria-live="polite">
+    <div class="loading-inner">
+      <span class="loading-mark" aria-hidden="true"></span>
+      <p>正在描金……</p>
+    </div>
+  </div>
+  <div id="fail" hidden role="alert">
+    <p></p>
+  </div>
+</div>
+
+<script>
+/*__INLINE_VENDOR__*/
+</script>
+<script>
+/*__INLINE_APP__*/
+</script>
