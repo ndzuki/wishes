@@ -56,7 +56,7 @@ require_workdir() {
 
 # 脚本自己在工作区里放的文件：不参与归档复制，也不参与一致性比对。
 # （踩坑记录：早期版本把它们算进比对，归档后永远「不一致」，gc 永远回收不掉。）
-TOOL_ARTIFACTS=("$MARKER" "$ARCHIVED_MARK" "README.WORKSPACE.md")
+TOOL_ARTIFACTS=("$MARKER" "$ARCHIVED_MARK" "README.WORKSPACE.md" "CLAUDE.md" "AGENTS.md" "GEMINI.md")
 
 # 计算一个目录里参与归档的文件的 sha256 清单（不含本地产物与工具产物）
 hash_tree() {
@@ -69,6 +69,7 @@ hash_tree() {
       -not -path '*/node_modules/*' \
       -not -path '*/dist/*' \
       -not -path '*/.git/*' \
+      -not -path './.claude/*' \
       "${excludes[@]}" \
       -print0 \
     | LC_ALL=C sort -z \
@@ -144,6 +145,13 @@ EOF
 
 完成后告诉用户“可以归档了”，然后等用户回复。
 EOF
+
+  local f
+  for f in CLAUDE.md AGENTS.md GEMINI.md; do cp "$dir/README.WORKSPACE.md" "$dir/$f"; done
+  mkdir -p "$dir/.claude"
+  cat > "$dir/.claude/settings.json" <<'JSON'
+{"hooks":{"Stop":[{"hooks":[{"type":"command","command":"wish-check --hook \"$CLAUDE_PROJECT_DIR\""}]}]}}
+JSON
 
   echo "✓ 工作区已创建"
   info "路径：$dir"
@@ -267,7 +275,8 @@ cmd_archive() {
   tar -C "$src" \
       --exclude=node_modules --exclude=dist --exclude=.git \
       --exclude="$MARKER" --exclude="$ARCHIVED_MARK" \
-      --exclude="README.WORKSPACE.md" \
+      --exclude="README.WORKSPACE.md" --exclude=CLAUDE.md --exclude=AGENTS.md \
+      --exclude=GEMINI.md --exclude=.claude \
       -cf - . | tar -C "$dst" -xf -
   info "已复制，体积 $(human_size "$dst")"
 

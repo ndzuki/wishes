@@ -1,0 +1,30 @@
+#!/usr/bin/env node
+// 交付自检。wish-check [工作区目录]；--hook 供 Claude Code Stop 钩子使用
+const fs = require('fs'), path = require('path');
+const hook = process.argv.includes('--hook');
+const dir = path.resolve(process.argv.slice(2).find((a) => a !== '--hook') || '.');
+if (hook) {
+  // 已经因本钩子续跑过一次就放行，避免死循环
+  try { if (JSON.parse(fs.readFileSync(0, 'utf8')).stop_hook_active) process.exit(0); } catch {}
+}
+const miss = [], p = (f) => path.join(dir, f);
+try {
+  const w = JSON.parse(fs.readFileSync(p('wish.json'), 'utf8'));
+  const marker = fs.readFileSync(p('.wish-work'), 'utf8');
+  for (const k of ['title', 'kind', 'channel', 'model', 'generatedAt'])
+    if (!w[k]) miss.push(`wish.json 缺 ${k}`);
+  for (const k of ['generatedIn', 'readExistingWorks', 'dependencies'])
+    if (w.provenance?.[k] === undefined || w.provenance[k] === '') miss.push(`wish.json 缺 provenance.${k}`);
+  for (const k of ['channel', 'model']) {
+    const want = marker.match(new RegExp(`^${k}=(.*)$`, 'm'))?.[1];
+    if (w[k] && want && w[k] !== want) miss.push(`wish.json 的 ${k} 应为 ${want}`);
+  }
+} catch (e) { miss.push(`wish.json 或工作区标记读取失败：${e.code || e.message}`); }
+if (!fs.existsSync(p('README.zh.md'))) miss.push('缺 README.zh.md');
+let shots = [];
+try { shots = fs.readdirSync(p('screenshots')).filter((f) => f.endsWith('.webp')); } catch {}
+if (!shots.length) miss.push('screenshots/ 里没有 WebP 截图');
+for (const f of shots) if (fs.statSync(p(`screenshots/${f}`)).size > 200 * 1024) miss.push(`截图超过 200KB：${f}`);
+if (!miss.length) { if (!hook) console.log('✓ 交付完整'); process.exit(0); }
+console.error('交付不完整：\n- ' + miss.join('\n- ') + '\n请补齐。确实做不到的项（如无法截图），向用户说明原因，不要伪造。');
+process.exit(hook ? 2 : 1);
