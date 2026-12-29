@@ -1,0 +1,415 @@
+<meta charset="utf-8">
+<title>描金鹈鹕骑行图</title>
+<meta name="claude:search" content="可以拖动旋转的 3D 瓷偶：一只白瓷鹈鹕骑着釉彩自行车，全身布满金色卷草浮雕。可调骑行速度，切换霁蓝、胭脂、孔雀绿三种釉色。A 3D gilded porcelain pelican riding a bicycle, interactive figurine, three.js scene.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;500&display=swap">
+<style>
+/* 布局：整屏展柜，瓷偶居中；器名压在左下，控件在右下，窄屏时上下堆叠 */
+:root{
+  color-scheme:dark;
+  --ground:#071a4d; --glow:#3f66b8; --gold:#ecc46c; --ivory:#f8f1e0; --mist:#c3cdea;
+  --display:"ZCOOL XiaoWei","Songti SC","Noto Serif CJK SC",serif;
+  --body:"Noto Sans SC","PingFang SC","Noto Sans CJK SC",sans-serif;
+}
+:root[data-glaze="rouge"]{--ground:#430a1e;--glow:#b2506a;--mist:#efc9cf}
+:root[data-glaze="jade"]{--ground:#033631;--glow:#35917f;--mist:#bfe0d6}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{margin:0;overflow:hidden;position:relative;font-family:var(--body);color:var(--ivory);
+  background:radial-gradient(ellipse 65% 60% at 50% 44%,var(--glow),var(--ground) 100%) var(--ground)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+canvas:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.bar{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px;
+  padding-block:48px 24px;background:linear-gradient(to top,color-mix(in srgb,var(--ground) 85%,transparent) 35%,transparent);padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));pointer-events:none}
+h1{font:400 clamp(1.9rem,4vw,3.1rem)/1.1 var(--display);margin:0;color:var(--gold);letter-spacing:.06em}
+.sub{margin:8px 0 0;font-size:.875rem;color:var(--mist)}
+.controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;pointer-events:auto;font-size:.875rem}
+fieldset{border:0;padding:0;margin:0;display:flex;gap:4px}
+fieldset label{cursor:pointer;padding:9px 10px;border-bottom:2px solid transparent;color:var(--mist)}
+fieldset input{position:absolute;opacity:0;pointer-events:none}
+fieldset label:has(:checked){color:var(--gold);border-color:var(--gold)}
+fieldset label:has(:focus-visible),button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.speed{display:flex;align-items:center;gap:10px;color:var(--mist)}
+input[type=range]{width:120px;accent-color:var(--gold);height:32px}
+button{font:inherit;color:var(--gold);background:transparent;border:1px solid var(--gold);padding:8px 14px;border-radius:2px;cursor:pointer}
+button:hover{background:var(--gold);color:var(--ground)}
+#msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;pointer-events:none;color:var(--mist)}
+@media(max-width:640px){.bar{padding-block:40px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}input[type=range]{width:96px}}
+</style>
+
+<p id="msg">正在上釉描金…</p>
+<canvas id="c" tabindex="0" role="img" aria-label="一只描金白瓷鹈鹕骑着自行车的 3D 瓷偶，可拖动或用方向键旋转"></canvas>
+<div class="bar">
+  <div><h1>描金鹈鹕骑行图</h1><p class="sub">白瓷胎，釉彩车，金色缠枝卷草。拖动旋转，滚轮或双指缩放。</p></div>
+  <div class="controls">
+    <fieldset aria-label="釉色">
+      <label><input type="radio" name="glaze" id="g-blue" value="blue" checked>霁蓝</label>
+      <label><input type="radio" name="glaze" id="g-rouge" value="rouge">胭脂</label>
+      <label><input type="radio" name="glaze" id="g-jade" value="jade">孔雀绿</label>
+    </fieldset>
+    <label class="speed" for="speed">车速<input type="range" id="speed" min="0" max="3" step="0.05" value="1"></label>
+    <button id="spin" type="button">停止转台</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.159.0/three.min.js"></script>
+<script>
+(function(){
+const msg=document.getElementById('msg'), canvas=document.getElementById('c');
+if(!window.THREE){msg.textContent='3D 组件没有加载成功，请检查网络后刷新。';return}
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}
+catch(e){msg.textContent='这个浏览器没有开启 WebGL，请换一个浏览器或打开硬件加速。';return}
+
+const PI=Math.PI,TAU=PI*2,sin=Math.sin,cos=Math.cos;
+const V=(x,y,z=0)=>new THREE.Vector3(x,y,z);
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(28,1,.1,100);
+
+/* ---------- 柔光箱环境，让金和釉有东西可反射 ---------- */
+(function(){
+  const s=new THREE.Scene();
+  s.add(new THREE.Mesh(new THREE.SphereGeometry(20,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,
+    vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'varying vec3 p;void main(){float h=p.y*.5+.5;gl_FragColor=vec4(mix(vec3(.10,.07,.05),vec3(.26,.31,.44),smoothstep(.2,.95,h)),1.);}'})));
+  const box=(x,y,z,w,h,c,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
+  box(-7,7,7,6,7,'#fff3dc',9); box(9,4,5,2.2,9,'#ffe2b0',8); box(0,11,0,9,5,'#ffffff',5);
+  box(-9,2,-6,2,9,'#bcd2ff',7); box(7,5,-8,5,5,'#ffd9a0',6); box(0,-1,11,10,1,'#ffeccc',2.5);
+  const g=new THREE.PMREMGenerator(renderer); scene.environment=g.fromScene(s,.025).texture;
+})();
+const key=new THREE.DirectionalLight('#fff0d8',2.1); key.position.set(-4,10,7); key.castShadow=true;
+key.shadow.mapSize.set(2048,2048); Object.assign(key.shadow.camera,{left:-5,right:5,top:6,bottom:-5,near:1,far:24});
+key.shadow.bias=-.0004; key.shadow.normalBias=.025; key.shadow.radius=5; scene.add(key,key.target);
+const rim=new THREE.DirectionalLight('#a9c4ff',1.1); rim.position.set(5,5,-8); scene.add(rim);
+
+/* ---------- 几何工具 ---------- */
+class Geo{
+  constructor(){this.p=[];this.n=[];this.u=[];this.i=[]}
+  build(){const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(this.n,3));
+    g.setAttribute('uv',new THREE.Float32BufferAttribute(this.u,2));g.setIndex(this.i);return g}
+  grid(b,nu,nv){const w=nv+1;for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=b+i*w+j,c=a+w;this.i.push(a,a+1,c,a+1,c+1,c)}}
+  push(p,n,u,v){this.p.push(p.x,p.y,p.z);this.n.push(n.x,n.y,n.z);this.u.push(u,v)}
+  surf(S,nu,nv){const b=this.p.length/3,e=1e-3;
+    for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const u=i/nu,v=j/nv,uu=clamp(u,.004,.996);
+      const n=S(uu,v+e).sub(S(uu,v-e)).cross(S(uu+e,v).sub(S(uu-e,v))).normalize(); this.push(S(u,v),n,v,u)}
+    this.grid(b,nu,nv);return this}
+  tube(pts,rad,sides=8){
+    const m=pts.length-1,b=this.p.length/3,R=typeof rad==='function'?rad:()=>rad;let N=null;
+    for(let i=0;i<=m;i++){
+      const T=pts[Math.min(m,i+1)].clone().sub(pts[Math.max(0,i-1)]).normalize();
+      if(!N)N=Math.abs(T.y)<.9?V(0,1,0):V(1,0,0);
+      N=N.clone().addScaledVector(T,-N.dot(T)).normalize(); const B=T.clone().cross(N),r=R(i/m);
+      for(let j=0;j<=sides;j++){const a=j/sides*TAU,d=N.clone().multiplyScalar(cos(a)).addScaledVector(B,sin(a));this.push(pts[i].clone().addScaledVector(d,r),d,j/sides,i/m)}
+    }
+    this.grid(b,m,sides);
+    for(const e of[0,m]){const r=R(e/m);if(r<.012)continue; // 端面封口
+      const T=pts[e].clone().sub(pts[e?m-1:1]).normalize(),c=this.p.length/3,src=b+e*(sides+1);this.push(pts[e],T,.5,.5);
+      for(let j=0;j<=sides;j++){const k=(src+j)*3;this.push(V(this.p[k],this.p[k+1],this.p[k+2]),T,.5,.5)}
+      for(let j=0;j<sides;j++)e?this.i.push(c,c+1+j,c+2+j):this.i.push(c,c+2+j,c+1+j)}
+    return this}
+  ball(c,r,q=8,sy=1){return this.surf((u,v)=>{const a=u*PI,b=v*TAU;return V(c.x+r*sin(a)*cos(b),c.y-r*cos(a)*sy,c.z-r*sin(a)*sin(b))},q,q+2)}
+  ring(c,R,r,seg=80,s=8,ax='z'){return this.surf((u,v)=>{const a=u*TAU,b=v*TAU,k=R+r*cos(b),h=r*sin(b);
+    return ax==='z'?V(c.x+k*cos(a),c.y+k*sin(a),c.z-h):V(c.x+k*cos(a),c.y+h,c.z+k*sin(a))},seg,s)}
+}
+const smooth=(pts,n=24)=>new THREE.CatmullRomCurve3(pts).getPoints(n);
+// 沿 z=0 平面脊线放样；k: [x,y,竖半径,横半径]
+function loft(k,z=0){
+  const m=k.length-1,cr=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
+  const at=t=>{const x=clamp(t,0,1)*m,i=Math.min(m-1,Math.floor(x)),f=x-i;return[0,1,2,3].map(q=>cr(k[Math.max(0,i-1)][q],k[i][q],k[i+1][q],k[Math.min(m,i+2)][q],f))};
+  return (t,v,off=0)=>{const c=at(t),p=at(t-.004),q=at(t+.004);let tx=q[0]-p[0],ty=q[1]-p[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;
+    const a=v*TAU,h=(Math.max(.004,c[2])+off)*cos(a),w=(Math.max(.004,c[3])+off)*sin(a);return V(c[0]-ty*h,c[1]+tx*h,z+w)}
+}
+/* ---------- 缠枝卷草纹：二维笔画，再贴到任意曲面 ---------- */
+function vine(n,w,h,r=1){
+  const S=[],D=[],stem=[];
+  for(let i=0;i<=n*14;i++){const x=i/14*w;stem.push([x,h*.62*sin(PI*x/w)])}
+  S.push({p:stem,r:.95*r,k:'stem'});
+  const leaf=(x,y,a,l,b,f=1.5)=>{const p=[];for(let i=0;i<=8;i++){const t=i/8,g=a+b*t;p.push([x+cos(g)*l*t,y+sin(g)*l*t])}S.push({p,r:f*r,k:'leaf'})};
+  for(let i=0;i<n;i++){
+    const s=i%2?-1:1,cx=(i+.52)*w,cy=-s*h*.16,R=Math.min(w*.4,h*.68),p=[];
+    for(let j=0;j<=34;j++){const t=j/34,a=PI-s*t*TAU*1.55,q=R*(1-.86*Math.pow(t,.8));p.push([cx+q*cos(a),cy+q*sin(a)])}
+    S.push({p,r:.85*r,k:'curl'}); D.push([cx,cy,1.9*r]);
+    for(let j=0;j<4;j++){const a=PI-s*(1.1+j*1.25),q=R*(1-.86*Math.pow((1.1+j*1.25)/(TAU*1.55),.8));leaf(cx+q*cos(a),cy+q*sin(a),a-s*.7,R*.42,s*-.9)}
+    const tx=(i+.5)*w,ty=s*h*.62; leaf(tx,ty,s*PI/2+.75,h*.42,-s*.7); leaf(tx-w*.06,ty,s*PI/2-.35,h*.46,s*.8); D.push([tx+w*.24,s*h*.86,1.1*r]);
+    leaf((i+1)*w,0,-s*.2,w*.24,-s*1.2,1.2);
+  }
+  return{S,D,L:n*w}
+}
+function relief(G,v,map,r,sides=5){
+  for(const s of v.S)G.tube(s.p.map(q=>map(q[0],q[1])),t=>r*s.r*(s.k==='leaf'?.12+sin(PI*Math.pow(t,.7)):s.k==='curl'?1-.5*t:Math.min(1,.15+8*Math.min(t,1-t))),sides);
+  for(const d of v.D)G.ball(map(d[0],d[1]),r*d[2],5);
+}
+
+/* ---------- 材质 ---------- */
+const phys=o=>new THREE.MeshPhysicalMaterial(Object.assign({clearcoat:1,clearcoatRoughness:.06,roughness:.28,envMapIntensity:.85},o));
+const M={
+  white:phys({color:'#f6f0e4'}), glaze:phys({color:'#0a2c96',roughness:.2,envMapIntensity:1.1}),
+  gold:new THREE.MeshStandardMaterial({color:'#eba62c',metalness:1,roughness:.21,envMapIntensity:1.35}),
+  plate:phys({color:'#e4d9c4',envMapIntensity:.45,roughness:.35}), coral:phys({color:'#ee8a3c',roughness:.3}), pouch:phys({color:'#f6ab5c',roughness:.34}), ink:phys({color:'#0b0a10',roughness:.05})
+};
+M.glazeF=M.glaze.clone();M.glazeF.side=THREE.DoubleSide; M.whiteF=M.white.clone();M.whiteF.side=THREE.DoubleSide; M.coralF=M.coral.clone();M.coralF.side=THREE.DoubleSide;
+const pair=(W,H,draw)=>{const mk=(gold,base,srgb)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');draw(x,gold,base,srgb);
+  const t=new THREE.CanvasTexture(c);t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t};return mk};
+// 鹈鹕身上的细描金羽鳞
+const featherTex=pair(2048,2048,(x,gold,base,color)=>{
+  x.fillStyle=base;x.fillRect(0,0,2048,2048);const C=26,R=46,w=2048/C,h=2048/R;
+  for(let r=0;r<R;r++){const t=r/R;if(t>.8)break;const y=2048-(r+1)*h;
+    for(let c=-1;c<=C;c++){const cx=(c+(r%2?.5:0)+.5)*w,rx=w*.56,ry=h*1.45;
+      x.beginPath();x.ellipse(cx,y,rx,ry,0,0,TAU);
+      if(color){const g=x.createLinearGradient(0,y,0,y+ry);g.addColorStop(0,'#fbf7ee');g.addColorStop(1,'#e9e6e2');x.fillStyle=g}else x.fillStyle=base;x.fill();
+      x.strokeStyle=gold;x.lineWidth=3.4;x.beginPath();x.ellipse(cx,y,rx,ry,0,.12,PI-.12);x.stroke();
+      x.lineWidth=1.8;x.beginPath();x.moveTo(cx,y+ry*.45);x.lineTo(cx,y+ry*.86);x.stroke()}}
+});
+const bodyMat=phys({map:featherTex('#d29a2e','#f9f4ea',true),roughness:1,metalness:1});
+bodyMat.metalnessMap=bodyMat.roughnessMap=featherTex('rgb(0,70,235)','rgb(0,70,0)',false);
+
+const root=new THREE.Group(),rider=new THREE.Group();scene.add(root);root.add(rider);
+const add=(g,m,parent=root)=>{const o=new THREE.Mesh(g instanceof Geo?g.build():g,m);o.castShadow=o.receiveShadow=true;parent.add(o);return o};
+
+/* ---------- 底座 ---------- */
+(function(){
+  const lathe=(pts,m)=>add(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(...p)),128),m);
+  lathe([[3.02,-.05],[3.0,0],[.001,0]],M.plate);
+  lathe([[3.22,-.86],[3.22,-.74],[3.08,-.66],[2.93,-.56],[2.89,-.36],[2.93,-.17],[3.02,-.05]],M.glaze);
+  const G=new Geo();
+  [[3.02,-.035,.04],[2.94,-.15,.018],[3.0,-.62,.02],[3.2,-.74,.032],[3.22,-.87,.04],[2.86,.004,.013],[2.05,.004,.013],[1.98,.004,.007],[1.12,.004,.01]].forEach(r=>G.ring(V(0,r[1],0),r[0],r[2],160,8,'y'));
+  for(let i=0;i<120;i++){const a=i/120*TAU;G.ball(V(3.14*cos(a),-.69,3.14*sin(a)),.034,5)}
+  const side=vine(32,TAU*2.93/32,.18);relief(G,side,(x,y)=>{const a=-x/side.L*TAU;return V(2.915*cos(a),-.37+y,2.915*sin(a))},.0145);
+  const top=vine(24,TAU*2.45/24,.36);relief(G,top,(x,y)=>{const a=x/top.L*TAU,r=2.45+y*.95;return V(r*cos(a),.004,r*sin(a))},.017);
+  const mid=vine(12,TAU*.75/12,.27);relief(G,mid,(x,y)=>{const a=x/mid.L*TAU,r=.76+y;return V(r*cos(a),.004,r*sin(a))},.013);
+  add(G,M.gold);
+})();
+
+/* ---------- 自行车 ---------- */
+const RW=V(-1.45,1),FW=V(1.45,1),BB=V(-.25,.95),spinners=[];
+function wheel(c){
+  const g=new THREE.Group();g.position.copy(c);root.add(g);
+  add(new Geo().ring(V(0,0),.925,.075,96,14),M.glaze,g);
+  const G=new Geo();G.ring(V(0,0),.835,.028,96,8);G.ring(V(0,0),.925,.02,96,6);
+  for(const z of[-1,1])G.ring(V(0,0,z*.072),.925,.009,96,5);
+  G.ring(V(0,0),.79,.009,80,5);G.ring(V(0,0),.27,.012,48,6);G.tube([V(0,0,-.14),V(0,0,.14)],.05,16);
+  for(const z of[-1,1])G.ring(V(0,0,z*.07),.1,.018,32,6);
+  for(let i=0;i<24;i++){const a=i/24*TAU,s=i%2?1:-1;G.tube([V(.1*cos(a+s*.5),.1*sin(a+s*.5),s*.07),V(.82*cos(a),.82*sin(a),0)],.0065,5)}
+  for(let i=0;i<8;i++)for(const s of[-1,1]){const a0=(i+.5)/8*TAU,p=[];
+    const at=(x,y)=>{const a=a0+s*x/.6;return V((.55+y)*cos(a),(.55+y)*sin(a),0)};
+    for(let j=0;j<=30;j++){const t=j/30,q=.105*(1-.85*t),a=-PI*.75+t*TAU*1.5;p.push(at(.118+q*cos(a),.08+q*sin(a)))}
+    G.tube([at(.0,-.26),at(.015,-.16),at(.03,-.06),...p],t=>.012*(1-.4*t),5);G.ball(at(.118,.08),.021,6);
+    G.tube([at(.02,-.12),at(.07,-.13),at(.115,-.1),at(.13,-.06)],t=>.004+.015*sin(PI*t),5);
+    G.tube([at(0,.08),at(.012,.14),at(.004,.22)],t=>.004+.014*sin(PI*t),5)}
+  add(G,M.gold,g);spinners.push(g);
+}
+wheel(RW);wheel(FW);
+const frontC=[V(.93,2.62),V(.97,2.4),V(1.1,1.9),V(1.18,1.62)];
+(function(){
+  const B=new Geo(),G=new Geo();
+  const helix=(p,r,turns)=>{const c=new THREE.CatmullRomCurve3(p),n=turns*14,o=[];for(let i=0;i<=n;i++){const t=.06+.88*i/n,q=c.getPoint(t),T=c.getTangent(t),N=V(0,0,1),b=T.cross(N),a=i/14*TAU;o.push(q.addScaledVector(N,r*cos(a)).addScaledVector(b,r*sin(a)))}G.tube(o,.0085,5)};
+  const bar=(p,r,turns)=>{B.tube(smooth(p,28),r,14);if(turns)helix(p,r+.002,turns);for(const e of[0,p.length-1]){const o=p[e?e-1:1].clone().sub(p[e]).normalize();G.tube([p[e].clone(),p[e].clone().addScaledVector(o,.1)],r+.014,14)}};
+  const seat=V(-.6,2.12);
+  bar([BB,V(-.43,1.54),seat],.055,8);
+  bar([V(-.56,1.98),V(.2,1.94),V(1.03,2.18)],.052,10);
+  bar([BB,V(.5,1.28),V(1.08,1.97)],.06,10);
+  for(const s of[-1,1]){const z=s*.12;
+    bar([V(-.25,.95,s*.06),V(-.8,.95,z),V(-1.45,1,z)],.028);bar([V(-.55,1.95,s*.05),V(-1.0,1.5,z),V(-1.45,1,z)],.026);
+    bar([V(1.12,1.8,s*.05),V(1.2,1.5,z),V(1.45,1,z)],.034)}
+  G.tube([V(.99,2.36),V(1.11,1.86)],.075,18);G.tube([seat,V(-.65,2.38)],.036,12);G.tube([V(.93,2.68),V(1.0,2.34)],.04,14);
+  G.ball(V(1.11,1.84),.085,12,.7);G.ring(BB,.09,.035,32,8);
+  // 车把与把套
+  for(const s of[-1,1]){const p=smooth([V(.93,2.66,0),V(1.0,2.72,s*.22),V(.92,2.79,s*.48),V(.62,2.78,s*.62),V(.42,2.74,s*.63)],32);G.tube(p,.027,10);B.tube(p.slice(22),.045,12);G.ball(p[32],.05,8)}
+  // 挡泥板
+  for(const [c,a,b]of[[RW,.25,2.85],[FW,.75,2.75]]){
+    const F=(u,v)=>{const g=lerp(a,b,u),q=(v-.5)*2,r=1.075-.045*q*q;return V(c.x+r*cos(g),c.y+r*sin(g),q*.125)};
+    B.surf((u,v)=>{const g=lerp(a,b,u),t=v*TAU,q=cos(t),r=1.075-.045*q*q+.014*sin(t);return V(c.x+r*cos(g),c.y+r*sin(g),q*.125)},48,16);
+    for(const e of[0,1])G.tube([...Array(49)].map((_,i)=>F(i/48,e)),.014,6);
+    const v=vine(12,.2,.085,.8);relief(G,v,(x,y)=>F(clamp(x/v.L,.01,.99),.5+y/.25).add(V(0,.0).set(cos(lerp(a,b,x/v.L))*.016,sin(lerp(a,b,x/v.L))*.016,0)),.0095)}
+  // 鞍座
+  const sad=loft([[-1.02,2.45,.02,.03],[-.95,2.45,.075,.2],[-.75,2.435,.075,.24],[-.5,2.42,.06,.13],[-.28,2.41,.045,.065],[-.2,2.4,.01,.01]]);
+  B.surf(sad,32,24);for(const s of[.25,.75])G.tube([...Array(41)].map((_,i)=>sad(i/40,s,.004)),.012,6);
+  for(const s of[-1,1])for(let i=0;i<6;i++)G.ball(sad(.2+i*.1,.5+s*.17,.004),.015,5);
+  // 车篮
+  const FN=new Geo(),bc=V(1.5,2.2),br=y=>.23+.1*y;
+  for(const y of[0,.12,.24,.36,.48,.52])G.ring(V(bc.x,bc.y+y,0),br(y/.5),y>.45?.022:.011,56,6,'y');
+  for(let i=0;i<28;i++)for(const s of[-1,1])G.tube([...Array(9)].map((_,j)=>{const t=j/8,a=i/28*TAU+s*t*.55,r=br(t);return V(bc.x+r*cos(a),bc.y+t*.5,r*sin(a))}),.007,4);
+  for(let i=0;i<20;i++){const a=i/20*TAU;G.ball(V(bc.x+.345*cos(a),bc.y+.535,.345*sin(a)),.022,5)}
+  B.tube([V(1.5,2.17,0),V(1.5,2.2,0)],.235,32);G.tube([V(1.03,2.24),V(1.3,2.24)],.025,8);
+  // 篮中的鱼
+  for(const [x,z,l,y]of[[1.42,.1,-.12,2.95],[1.6,-.08,.12,2.88]]){
+    const f=loft([[x-l*2,2.28,.03,.03],[x-l,2.42,.1,.07],[x-l*.2,2.62,.11,.075],[x+l*.3,y-.13,.06,.045],[x+l*.6,y,.03,.028]],z);
+    B.surf(f,24,16);for(let r=0;r<5;r++)for(let j=0;j<8;j++)G.tube([...Array(6)].map((_,i)=>f(.4+r*.09+.035*sin(i/5*PI),(j+(r%2)*.5+i/5)/8,.003)),.0045,4);
+    for(const e of[-1,1]){const d=V(l*1.5+e*.75,1,e*.25).normalize(),out=V(0,0,1).addScaledVector(d,-d.z).normalize();feather(FN,G,V(x+l*.6,y-.03,z),d,d.clone().cross(out),out,.3,.07,4)}}
+  add(FN,M.glazeF);
+  // 车灯
+  G.tube([V(1.18,1.98),V(1.27,2.03)],.02,8);
+  add(B,M.glaze);add(G,M.gold);
+})();
+// 曲柄、牙盘、脚踏
+const crank=new THREE.Group();crank.position.copy(BB);root.add(crank);const CL=.35,pedals=[];
+(function(){const G=new Geo();G.ring(V(0,0,.16),.27,.022,64,8);G.ring(V(0,0,.16),.2,.009,48,5);G.tube([V(0,0,-.27),V(0,0,.27)],.035,12);
+  for(let i=0;i<36;i++){const a=i/36*TAU;G.ball(V(.292*cos(a),.292*sin(a),.16),.014,4)}
+  for(let i=0;i<6;i++){const a=i/6*TAU;G.tube([...Array(17)].map((_,j)=>{const t=j/16,q=.055*sin(t*TAU),r=.05+.15*sin(t*PI);return V(r*cos(a)-q*sin(a),r*sin(a)+q*cos(a),.16)}),.011,5)}
+  for(const s of[1,-1]){G.tube([V(0,0,s*.24),V(s*CL,0,s*.26)],t=>.034-.01*sin(PI*t),10);G.ball(V(s*CL,0,s*.26),.038,8)}
+  add(G,M.gold,crank);
+  for(const s of[1,-1]){const p=new THREE.Group(),b=new Geo(),g=new Geo();b.tube([V(-.11,0,s*.12),V(.11,0,s*.12)],.045,4);g.tube([V(0,0,0),V(0,0,s*.23)],.018,8);
+    for(const x of[-.11,.11])g.tube([V(x,0,s*.03),V(x,0,s*.22)],.018,6);add(b,M.glaze,p);add(g,M.gold,p);root.add(p);pedals.push({s,p})}
+})();
+// 链条
+const links=72,chain=new THREE.InstancedMesh(new THREE.TorusGeometry(.021,.0075,5,10),M.gold,links);chain.castShadow=true;chain.frustumCulled=false;root.add(chain);
+const cog=add(new Geo().ring(V(0,0,.16),.115,.018,32,6),M.gold,spinners[0]);
+const cp=[];(function(){const r1=.292,r2=.13,d=BB.clone().sub(RW).length(),k=Math.acos((r1-r2)/d),ax=Math.atan2(BB.y-RW.y,BB.x-RW.x);
+  for(let i=0;i<=24;i++){const a=ax-(PI-k)+i/24*(2*PI-2*k);cp.push(V(BB.x+r1*cos(a),BB.y+r1*sin(a),.16))}
+  for(let i=0;i<=12;i++){const a=ax+PI-k+i/12*2*k;cp.push(V(RW.x+r2*cos(a),RW.y+r2*sin(a),.16))} cp.push(cp[0].clone())})();
+const cl=[0];for(let i=1;i<cp.length;i++)cl.push(cl[i-1]+cp[i].distanceTo(cp[i-1]));const CLen=cl[cl.length-1],dum=new THREE.Object3D();
+function setChain(off){for(let i=0;i<links;i++){let s=((i/links*CLen+off)%CLen+CLen)%CLen,j=1;while(j<cl.length-1&&cl[j]<s)j++;
+  const a=cp[j-1],b=cp[j];dum.position.lerpVectors(a,b,(s-cl[j-1])/(cl[j]-cl[j-1]||1));dum.rotation.set(0,0,Math.atan2(b.y-a.y,b.x-a.x));dum.rotateX(i%2?PI/2:0);dum.scale.set(1.35,.8,1);dum.updateMatrix();chain.setMatrixAt(i,dum.matrix)}chain.instanceMatrix.needsUpdate=true}
+
+/* ---------- 鹈鹕 ---------- */
+const body=loft([[-1.66,3.02,.02,.04],[-1.42,2.98,.19,.27],[-1.0,3.0,.48,.54],[-.5,3.14,.64,.67],[-.05,3.44,.58,.58],[.22,3.86,.36,.35],[.3,4.28,.225,.215],[.22,4.68,.185,.175],[.4,5.02,.23,.205],[.72,5.07,.225,.195],[.98,4.98,.14,.14],[1.1,4.93,.02,.02]]);
+const billF=loft([[.8,5.0,.1,.15],[1.25,4.87,.075,.14],[1.9,4.66,.052,.125],[2.4,4.49,.048,.135],[2.64,4.39,.05,.09],[2.7,4.27,.02,.025]]);
+const pouchF=loft([[.55,4.78,.04,.06],[.85,4.7,.21,.15],[1.2,4.56,.31,.175],[1.6,4.51,.25,.155],[2.1,4.52,.11,.11],[2.52,4.41,.03,.06]]);
+function feather(F,G,o,d,w,out,L,W,rich){
+  const f=(s,q)=>{const pr=Math.pow(s+.02,.42)*Math.sqrt(Math.max(0,1-Math.pow(s,5)));
+    return o.clone().addScaledVector(d,L*s).addScaledVector(w,W*q*pr).addScaledVector(out,L*.13*sin(PI*s*.8)-.22*W*q*q*pr+.12*L*s*s)};
+  F.surf((u,v)=>f(u,(v-.5)*2),16,6);
+  for(const q of[-1,1])G.tube([...Array(19)].map((_,i)=>f(i/18,q)),.0095,5);
+  G.tube([...Array(11)].map((_,i)=>f(i/10*.93,0).addScaledVector(out,.004)),t=>.013*(1-.75*t),5);
+  if(rich)for(let i=1;i<=rich;i++)for(const q of[-1,1])G.tube([...Array(6)].map((_,j)=>f(.12+i/(rich+1)*.66+.16*Math.pow(j/5,1.4),q*j/5*.84).addScaledVector(out,.003)),t=>.0062*(1-.5*t),4);
+}
+const legs=[];
+(function(){
+  add(new Geo().surf(body,150,64),bodyMat,rider);
+  add(new Geo().surf(billF,60,24),M.coral,rider);add(new Geo().surf(pouchF,60,32),M.pouch,rider);
+  const G=new Geo(),W=new Geo(),B=new Geo(),K=new Geo();
+  const on=(F,t0,t1,a0,L,sg=1)=>(x,y)=>{const t=lerp(t0,t1,x/L),c=F(t,.25),d=F(t,.75),r=Math.max(.03,c.distanceTo(d)/2);return F(t,a0+sg*y/r/TAU,.004)};
+  // 胸前、颈后、背脊的大卷草
+  let v=vine(5,.34,.3);for(const s of[1,-1])relief(G,v,on(body,.31,.49,.5-s*.115,v.L,s),.0165);
+  v=vine(6,.3,.2);relief(G,v,on(body,.12,.44,0,v.L),.015);
+  v=vine(5,.23,.13);for(const s of[1,-1])relief(G,v,on(body,.485,.66,s*.2,v.L,s),.0115);
+  v=vine(5,.26,.21);for(const s of[1,-1])relief(G,v,on(body,.1,.3,.5-s*.13,v.L,s),.0135);
+  // 喙与喉囊
+  for(const s of[.25,.75])G.tube([...Array(50)].map((_,i)=>billF(.04+i/49*.93,s,.003)),.012,6);
+  G.tube([...Array(40)].map((_,i)=>billF(.1+i/39*.88,0,.002)),t=>.013*(1-.4*t),6);
+  v=vine(8,.19,.055,.8);for(const s of[1,-1])relief(G,v,on(billF,.12,.76,s*.12,v.L,s),.0075);
+  v=vine(6,.21,.15);for(const s of[1,-1])relief(G,v,on(pouchF,.24,.78,.5-s*.2,v.L,s),.0095);
+  // 眼
+  for(const s of[1,-1]){const p=body(.785,s*.19),q=body(.785,s*.19,.1),n=q.sub(p).normalize(),X=V(0,1,0).cross(n).normalize(),Y=n.clone().cross(X);
+    K.ball(p.clone().addScaledVector(n,.008),.05,16);
+    const rg=(r,w,o)=>G.tube([...Array(33)].map((_,i)=>{const a=i/32*TAU;return p.clone().addScaledVector(X,r*cos(a)).addScaledVector(Y,r*sin(a)).addScaledVector(n,o)}),w,6);rg(.058,.012,.012);rg(.086,.006,.002);
+    for(let i=0;i<12;i++){const a=i/12*TAU;G.ball(p.clone().addScaledVector(X,.105*cos(a)).addScaledVector(Y,.105*sin(a)).addScaledVector(n,-.008),.009,5)}
+    W.ball(p.clone().addScaledVector(n,.053).addScaledVector(Y,.017).addScaledVector(X,.012),.009,6)}
+  // 冠羽
+  for(let i=0;i<7;i++){const o=body(.69+i*.012,(i%2?1:-1)*.03*(i%3)),z=(i-3)*.045,l=.36+.06*(i%3),h=i*.05;
+    G.tube(smooth([o,V(o.x-l*.45,o.y+.08+h*.5,z*.7),V(o.x-l,o.y+.05+h,z*1.4),V(o.x-l*1.25,o.y+.14+h,z*1.7),V(o.x-l*1.12,o.y+.22+h,z*1.7),V(o.x-l*1.02,o.y+.16+h,z*1.6)],30),t=>.005+.018*sin(PI*Math.pow(t,.6)),7)}
+  // 尾羽
+  for(let i=0;i<9;i++){const a=(i-4)/4,d=V(-1,.2-.12*Math.abs(a),a*.7).normalize(),o=V(-1.36,3.07-.05*Math.abs(a),a*.17),w=V(0,0,1).addScaledVector(d,-d.z).normalize(),out=w.clone().cross(d).normalize();if(out.y<0)out.negate();
+    feather(i%2?W:B,G,o.addScaledVector(out,(4-Math.abs(i-4))*.014),d,w,out,.86-.12*Math.abs(a),.115,5)}
+  // 双翼
+  for(const s of[1,-1]){
+    const arm=new THREE.CatmullRomCurve3([V(-.12,3.66,s*.46),V(-.02,3.42,s*.84),V(.22,3.1,s*.97),V(.5,2.9,s*.82),V(.56,2.82,s*.64)]);
+    W.tube(arm.getPoints(30),t=>.17*(1-.62*t)*Math.min(1,.5+3*t),16);W.ball(arm.getPoint(1),.075,12);
+    const rows=[[15,1.0,1.42,.125,B,6,-.05],[13,.68,.86,.115,W,4,.005],[11,.4,.5,.095,B,0,.055],[9,.22,.28,.075,W,0,.1]];
+    for(const [n,l0,l1,w0,F,rich,off]of rows)for(let i=0;i<n;i++){
+      const t=i/(n-1),p=arm.getPoint(.06+.9*t),T=arm.getTangent(.06+.9*t);
+      const d=V(lerp(-1,-.72,t),lerp(.1,-.55,t),s*lerp(.2,.36,t)).normalize(),w=T.addScaledVector(d,-T.dot(d)).normalize(),out=d.clone().cross(w).normalize();if(out.z*s<0)out.negate();
+      w.addScaledVector(out,.14).normalize();
+      feather(F,G,p.addScaledVector(out,off+.004*i),d,w,out,lerp(l0,l1,sin(t*PI*.62)),w0,rich)}
+    const c=vine(5,.2,.09);relief(G,c,(x,y)=>{const t=.08+.8*x/c.L,p=arm.getPoint(t),T=arm.getTangent(t),n=V(.45,.55,s*.5);n.addScaledVector(T,-n.dot(T)).normalize();const b=T.cross(n),r=.17*(1-.62*t)*Math.min(1,.5+3*t),a=y/r;return p.addScaledVector(n,(r+.003)*cos(a)).addScaledVector(b,(r+.003)*sin(a))},.0095);
+    for(let i=0;i<4;i++)W.tube(smooth([V(.6-i*.055,2.86,s*.68),V(.62-i*.055,2.845,s*.58),V(.62-i*.055,2.78,s*.555),V(.6-i*.055,2.725,s*.6)],10),t=>.034*(1-.45*t),8);
+  }
+  add(W,M.whiteF,rider);add(B,M.glazeF,rider);add(G,M.gold,rider);add(K,M.ink,rider);
+  // 腿
+  const L1=1.02,L2=1.04;
+  for(const s of[1,-1]){
+    const th=new THREE.Group(),sh=new THREE.Group(),ft=new THREE.Group();
+    const line=(l,n=20)=>[...Array(n+1)].map((_,i)=>V(0,-l*i/n,0));
+    add(new Geo().tube(line(L1),t=>lerp(.25,.062,Math.pow(t,.75)),20),M.white,th);
+    const g=new Geo(),R=t=>lerp(.25,.062,Math.pow(clamp(t,0,1),.75))+.003,vv=vine(5,.18,.16);
+    for(const o of[0,PI])relief(g,vv,(x,y)=>{const t=.08+.82*x/vv.L,a=PI/2+o+y/Math.max(.09,R(t));return V(R(t)*cos(a),-L1*t,R(t)*sin(a))},.0105);
+    g.ring(V(0,-L1+.05,0),.07,.018,24,6,'y');add(g,M.gold,th);
+    const c=new Geo(),h=new Geo();c.tube(line(L2),t=>.046-.012*sin(PI*t),12);c.ball(V(0,0,0),.066,12);
+    for(let i=1;i<9;i++)h.ring(V(0,-L2*i/9.5,0),.041,.0075,18,5,'y');add(c,M.coral,sh);add(h,M.gold,sh);
+    const web=new Geo(),e=new Geo(),F=(u,q)=>{const a=q*.62,r=.42*u*(1-.13*(1-Math.pow(cos(q*TAU),2)));return V(-.08+r*cos(a),.045-.045*u+.02*Math.pow(cos(q*TAU),2)*(1-u),r*sin(a))};
+    web.surf((u,v)=>F(u,(v-.5)*2),12,24);for(const q of[-1,-.5,0,.5,1])e.tube([...Array(9)].map((_,i)=>F(i/8,q).add(V(0,.006,0))),t=>(q%1===0?.022:.009)*(1-.45*t),7);
+    e.tube([...Array(33)].map((_,i)=>F(1,i/16-1)),.009,5);web.ball(V(-.08,.05,0),.06,10);add(web,M.coralF,ft);add(e,M.gold,ft);
+    root.add(th,sh,ft);legs.push({s,th,sh,ft,L1,L2});
+  }
+})();
+// 围巾：釉色底、金边、金花
+const scarfDraw=pair(1024,256,(x,gold,base)=>{x.fillStyle=base;x.fillRect(0,0,1024,256);x.strokeStyle=x.fillStyle=gold;
+  for(const [y,w]of[[14,14],[38,4],[218,4],[242,14]]){x.lineWidth=w;x.beginPath();x.moveTo(0,y);x.lineTo(1024,y);x.stroke()}
+  const v=vine(9,110,78);x.lineCap='round';for(const s of v.S){for(let i=1;i<s.p.length;i++){const t=i/s.p.length;x.lineWidth=s.k==='leaf'?2+9*sin(PI*t):5;x.beginPath();x.moveTo(16+s.p[i-1][0],128+s.p[i-1][1]);x.lineTo(16+s.p[i][0],128+s.p[i][1]);x.stroke()}}
+  for(const d of v.D){x.beginPath();x.arc(16+d[0],128+d[1],7*d[2]/1.9,0,TAU);x.fill()}});
+const scarfMR=scarfDraw('rgb(0,64,255)','rgb(0,80,0)',false);
+const scarfMat=phys({color:'#fff',roughness:1,metalness:1,side:THREE.DoubleSide,metalnessMap:scarfMR,roughnessMap:scarfMR,clearcoat:.6});
+add(new Geo().surf((u,v)=>{const b=-v*TAU;return body(.525+.021*sin(b)+.004*sin(u*TAU*5),u,.045+.05*cos(b)+.008*sin(u*TAU*9))},96,18),M.glaze,rider);
+add([-1,1].reduce((g,e)=>g.tube([...Array(65)].map((_,i)=>body(.525+e*.015,i/64,.082)),.011,6),new Geo()),M.gold,rider);
+const tails=[0,1].map(k=>{const NU=48,NV=6,g=new Geo();for(let i=0;i<=NU;i++)for(let j=0;j<=NV;j++)g.push(V(0,0),V(0,1),i/NU,j/NV);g.grid(0,NU,NV);const m=add(g,scarfMat,rider);m.frustumCulled=false;return{k,m,NU,NV}});
+function wave(T,wind){for(const {k,m,NU,NV}of tails){const P=m.geometry.attributes.position,L=k?1.75:1.4;let n=0;
+  for(let i=0;i<=NU;i++){const s=i/NU,a=(.05+.2*s)*(.55+.45*wind),ph=s*7-T*5.2+k*1.7;
+    const x=-.02-L*s*.93,y=4.12+(k?.16:-.02)*s*2+a*sin(ph)*s*1.2-.3*(1-wind)*s*s,z=(k?-.1:.12)*(1+s*1.6)+a*.8*cos(ph*.8)*s,tw=.35*sin(ph*.7+1)+(k?.35:-.35);
+    for(let j=0;j<=NV;j++){const q=(j/NV-.5)*(.2+.12*s);P.setXYZ(n++,x,y+q*cos(tw),z+q*sin(tw))}}
+  P.needsUpdate=true;m.geometry.computeVertexNormals()}}
+
+/* ---------- 金粉 ---------- */
+const N=150,dp=new Float32Array(N*3);for(let i=0;i<N;i++){const a=Math.random()*TAU,r=2.2+Math.random()*3.4;dp.set([r*cos(a),Math.random()*6.4-.6,r*sin(a)],i*3)}
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));
+const dc=document.createElement('canvas');dc.width=dc.height=32;(x=>{const g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,240,200,1)');g.addColorStop(.3,'rgba(245,195,95,.8)');g.addColorStop(1,'rgba(240,180,60,0)');x.fillStyle=g;x.fillRect(0,0,32,32)})(dc.getContext('2d'));
+const dust=new THREE.Points(dg,new THREE.PointsMaterial({map:new THREE.CanvasTexture(dc),size:.055,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(dust);
+
+/* ---------- 交互 ---------- */
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const speedEl=document.getElementById('speed'),spinBtn=document.getElementById('spin');
+let az=.42,el=.17,zoom=1,auto=!calm,vaz=0;
+if(calm)speedEl.value=0;
+const label=()=>spinBtn.textContent=auto?'停止转台':'转动转台';label();
+spinBtn.onclick=()=>{auto=!auto;label()};
+const glazes={blue:'#0a2c96',rouge:'#a00f38',jade:'#02695c'};
+function setGlaze(v){document.documentElement.dataset.glaze=v;for(const m of[M.glaze,M.glazeF])m.color.set(glazes[v]);
+  if(scarfMat.map)scarfMat.map.dispose();scarfMat.map=scarfDraw('#f2b63f',glazes[v],true);scarfMat.needsUpdate=true}
+document.querySelectorAll('[name=glaze]').forEach(r=>{r.onchange=()=>setGlaze(r.value);if(r.checked)setGlaze(r.value)});
+const pt=new Map();let pinch=0;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);pinch=0;vaz=0};
+canvas.onpointermove=e=>{const p=pt.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];pt.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pt.size===1){az-=dx*.007;vaz=-dx*.007;el=clamp(el+dy*.005,-.05,1.3)}
+  else{const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom=clamp(zoom*pinch/d,.35,1.6);pinch=d}};
+canvas.onpointerup=canvas.onpointercancel=e=>{pt.delete(e.pointerId);pinch=0};
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(e.deltaY*.001),.35,1.6)},{passive:false});
+canvas.onkeydown=e=>{const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(k){az+=k[0];el=clamp(el+k[1],-.05,1.3);e.preventDefault()}};
+let dist=15;
+function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;const t=Math.tan(camera.fov*PI/360);
+  dist=Math.max(4.1/t,3.75/(t*camera.aspect))+1.2;camera.setViewOffset(w,h,0,h*(w<640?.07:.045),w,h);camera.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+
+/* ---------- 动画 ---------- */
+const down=V(0,-1,0),hip=V(),foot=V(),knee=V(),dir=V();
+let ang=.6,wt=0,last=0,T=0,wind=1;
+function pose(){
+  crank.rotation.z=-ang;const roll=-ang*2.25;spinners.forEach(s=>s.rotation.z=roll);setChain(-ang*.292);
+  const bob=.018*sin(ang*2);rider.position.y=bob;rider.rotation.x=.018*sin(ang);
+  for(const {s,p}of pedals)p.position.set(BB.x+s*CL*cos(ang),BB.y-s*CL*sin(ang),s*.28);
+  for(const {s,th,sh,ft,L1,L2}of legs){
+    hip.set(-.3,2.78+bob,s*.34);foot.set(BB.x+s*CL*cos(ang)-.06,BB.y-s*CL*sin(ang)+.1,s*.4);
+    dir.copy(foot).sub(hip);const d=Math.min(dir.length(),L1+L2-.002);dir.normalize();
+    const a=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,L1*L1-a*a)),l=Math.hypot(dir.x,dir.y);
+    knee.copy(hip).addScaledVector(dir,a);knee.x+=-dir.y/l*h;knee.y+=dir.x/l*h;
+    th.position.copy(hip);th.quaternion.setFromUnitVectors(down,dir.copy(knee).sub(hip).normalize());
+    sh.position.copy(knee);sh.quaternion.setFromUnitVectors(down,dir.copy(foot).sub(knee).normalize());
+    ft.position.set(foot.x+.07,foot.y-.045,foot.z);ft.rotation.z=-.12+.16*sin(ang+(s>0?0:PI));
+  }
+  wave(wt,wind);
+}
+function frame(ms){
+  const dt=Math.min(.05,(ms-last)/1000||0);last=ms;T+=dt;const sp=+speedEl.value;
+  ang+=dt*sp*2.3;wind+=(clamp(.25+sp*.75,.25,1.3)-wind)*dt*2;wt+=dt*(.25+.75*sp)*(calm&&!sp?0:1);
+  if(!pt.size){if(auto)az+=dt*.16;az+=vaz;vaz*=.92}
+  pose();dust.rotation.y=T*.03;dust.position.y=.12*sin(T*.4);
+  const D=dist*zoom;camera.position.set(.2+D*cos(el)*sin(az),2.3+D*sin(el),D*cos(el)*cos(az));camera.lookAt(.2,2.25,0);
+  renderer.render(scene,camera);requestAnimationFrame(frame);
+}
+msg.hidden=true;requestAnimationFrame(frame);
+})();
+</script>

@@ -1,0 +1,45 @@
+{
+  "title": "描金鹈鹕骑行图",
+  "kind": "3d-web",
+  "channel": "anyrouter",
+  "model": "claude-opus-5-6",
+  "generatedAt": "2026-12-28T15:45:23+08:00",
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/anyrouter__claude-opus-5-6__20261228-152249",
+    "readExistingWorks": false,
+    "dependencies": [
+      "three@0.159.0 (cdnjs)",
+      "Google Fonts: ZCOOL XiaoWei, Noto Sans SC"
+    ],
+    "audit": {
+      "schemaVersion": 1,
+      "auditedAt": "2026-12-29T02:46:04.461Z",
+      "sessionId": "ac7d78ad-2bf3-490d-93cb-a2baa9f1b39b",
+      "log": {
+        "path": "/home/nd/.claude/projects/-home-nd--cache-wishes-work-anyrouter--claude-opus-5-6--20261228-152249/ac7d78ad-2bf3-490d-93cb-a2baa9f1b39b.jsonl",
+        "sha256": "a66742caab8ba72e1987b737ef68fce3565f6a9424a01d68e5c95652cdac8831"
+      },
+      "work": {
+        "dir": "/home/nd/.cache/wishes/work/anyrouter__claude-opus-5-6__20261228-152249",
+        "target": "anyrouter__claude-opus-5-6"
+      },
+      "readExistingWorks": false,
+      "exposure": {
+        "rootReadmeIndex": false,
+        "oldWorkMetadata": false,
+        "gateTokenNames": false,
+        "gateExplain": false,
+        "localPreviewPorts": []
+      },
+      "violations": []
+    },
+    "exposure": {
+      "rootReadmeIndex": false,
+      "oldWorkMetadata": false,
+      "gateTokenNames": false,
+      "gateExplain": false,
+      "localPreviewPorts": []
+    }
+  },
+  "archivedAt": "2026-12-29T02:45:24.480Z"
+}
