@@ -30,7 +30,11 @@
     "controls.target.clone",
     "camera.position.lerpVectors",
     "controls.target.lerpVectors",
-    "mat.uniforms.uTime.value"
+    "mat.uniforms.uTime.value",
+    "中心花鼓",
+    "releasePointer",
+    "黑曜石眼珠",
+    "双腿与蹼足"
   ],
   "volcengine__deepseek-v4.1-flash-1214": [
     "程序化贴图",
@@ -64,12 +68,30 @@
     "camera.position.lerpVectors",
     "controls.target.lerpVectors",
     "拖动旋转",
-    "滚轮或双指缩放"
+    "滚轮或双指缩放",
+    "环境贴图",
+    "b.dataset.view"
   ],
   "pivoxapi__gemini-4-neon": [
     "真皮把套",
     "e.target.tagName",
-    "pelicanGroup"
+    "pelicanGroup",
+    "环境贴图",
+    "黑曜石眼珠",
+    "双指缩放",
+    "前进方向",
+    "keyLight.shadow.bias",
+    "camState.goalTarget.set",
+    "btn.dataset.view",
+    "camState.target.lerp",
+    "camState.target.x",
+    "camState.target.y",
+    "camState.target.z",
+    "prefersReducedMotion",
+    "createPlinthTexture",
+    "rightCrankArm",
+    "leftCrankArm",
+    "releasePointer"
   ],
   "pivoxapi__gemini-4-hydregon": [
     "辅助函数",
@@ -77,6 +99,22 @@
     "轴负向旋转",
     "rightPedalPivot",
     "leftPedalPivot",
-    "lowerJawPivot"
+    "lowerJawPivot",
+    "双指缩放",
+    "中心花鼓",
+    "双腿与蹼足",
+    "前进方向",
+    "keyLight.shadow.bias",
+    "camState.goalTarget.set",
+    "b.dataset.view",
+    "btn.dataset.view",
+    "camState.target.lerp",
+    "camState.target.x",
+    "camState.target.y",
+    "camState.target.z",
+    "prefersReducedMotion",
+    "createPlinthTexture",
+    "rightCrankArm",
+    "leftCrankArm"
   ]
 }
