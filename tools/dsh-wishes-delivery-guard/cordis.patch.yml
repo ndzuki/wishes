@@ -1,0 +1,4 @@
+- insert:
+    - id: wishes-delivery-guard
+      name: '@local/wishes-delivery-guard'
+      config: {}

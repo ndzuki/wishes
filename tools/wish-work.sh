@@ -143,7 +143,7 @@ EOF
 
 依赖目录和构建产物只放在顶层 `node_modules/`、`dist/`。子目录里不要出现同名目录。
 
-完成后告诉用户“可以归档了”，然后等用户回复。
+完成后先运行 `wish-check`；交付完整后告诉用户“可以归档了”，然后等用户回复。
 EOF
 
   local f
@@ -252,6 +252,10 @@ cmd_archive() {
     trap 'rmdir "${ARCHIVE_LOCK_DIR:-}" 2>/dev/null || true' EXIT
   fi
   [[ -e "$dst" ]] && die "归档目标已存在，拒绝覆盖：$dst"
+
+  echo "交付自检"
+  [[ -f "$REPO_ROOT/tools/wish-check" ]] || die "缺少交付自检脚本：$REPO_ROOT/tools/wish-check"
+  node "$REPO_ROOT/tools/wish-check" "$src" || die "交付不完整，补齐后再归档"
 
   if [[ -z "$audit_log" || ! -f "$audit_log" ]]; then
     die "请用 --audit-log <生成会话日志> 指定日志"

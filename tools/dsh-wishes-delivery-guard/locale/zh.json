@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Wishes 交付自检",
+    "description": "在 wishes 工作区回合结束前运行 wish-check，缺失交付物时提醒模型补齐一次。",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@local/wishes-delivery-guard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "在 wishes 工作区回合结束前运行 wish-check，缺失交付物时提醒模型补齐一次。",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "README.md",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Wishes delivery guard",
+    "description": "Runs wish-check before a wishes workspace turn ends and reminds the agent once to complete missing deliverables.",
+    "detail": "docs/DETAIL.md"
+  }
+}

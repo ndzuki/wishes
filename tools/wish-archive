@@ -43,6 +43,8 @@ src="$ROOT/$name"
 [[ -f "$src/.wish-work" ]] || die "不是工作区：$name"
 [[ ! -f "$src/.archived" ]] || die "已经归档过：$name"
 [[ -f "$src/wish.json" ]] || die "缺少 wish.json"
+[[ -f "$REPO/tools/wish-check" ]] || die "缺少交付自检脚本：$REPO/tools/wish-check"
+node "$REPO/tools/wish-check" "$src" || die "交付不完整，补齐后再归档"
 
 # 2. 定位生成会话日志
 if [[ -z "$log" ]]; then
