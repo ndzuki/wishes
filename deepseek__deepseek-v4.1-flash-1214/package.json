@@ -1,0 +1,21 @@
+{
+  "name": "gilded-pelican",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "鎏金鹈鹕 · 巴洛克机械奇珍 3D 场景",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.2.8",
+    "@fontsource/manrope": "^5.2.8",
+    "@fontsource/noto-serif-sc": "^5.2.8",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.3"
+  }
+}

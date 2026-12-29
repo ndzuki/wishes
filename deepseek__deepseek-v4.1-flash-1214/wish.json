@@ -1,0 +1,65 @@
+{
+  "title": "鎏金鹈鹕 · The Gilded Pelican",
+  "kind": "interactive-3d-web-experience",
+  "channel": "deepseek",
+  "model": "deepseek-v4.1-flash-1214",
+  "generatedAt": "2026-12-28T19:20:37+08:00",
+  "summary": "一件实时渲染的交互式三维展品：珍珠釉与鎏金描花的鹈鹕骑着巴洛克雕花单车，在午夜月轮前巡游。",
+  "entry": "index.html",
+  "scripts": {
+    "dev": "npm run dev",
+    "build": "npm run build",
+    "preview": "npm run preview"
+  },
+  "screenshots": [
+    "screenshots/01-hero.webp",
+    "screenshots/02-closeup.webp",
+    "screenshots/03-profile.webp",
+    "screenshots/04-mobile-hero.webp"
+  ],
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/deepseek__deepseek-v4.1-flash-1214__20261228-185054",
+    "readExistingWorks": false,
+    "dependencies": [
+      "three@0.180.0",
+      "vite@7.3.8",
+      "@fontsource/cormorant-garamond@5.3.1",
+      "@fontsource/manrope@5.3.2",
+      "@fontsource/noto-serif-sc@5.3.2"
+    ],
+    "audit": {
+      "schemaVersion": 1,
+      "auditedAt": "2026-12-29T02:55:04.430Z",
+      "sessionId": "3e039f78-199b-4522-a932-951e737ddb3b",
+      "log": {
+        "path": "/home/nd/.dsh/sessions/--home-nd-.cache-wishes-work-deepseek__deepseek-v4.1-flash-1214__20261228-185054--/session-3e039f78-199b-4522-a932-951e737ddb3b/session.v4.jsonl.zstd",
+        "sha256": "04cb28611675e30925d280a039985ef01992b9d9ddd23fcf8b2889727ab1ade4"
+      },
+      "work": {
+        "dir": "/home/nd/.cache/wishes/work/deepseek__deepseek-v4.1-flash-1214__20261228-185054",
+        "target": "deepseek__deepseek-v4.1-flash-1214"
+      },
+      "readExistingWorks": false,
+      "exposure": {
+        "rootReadmeIndex": false,
+        "oldWorkMetadata": false,
+        "gateTokenNames": false,
+        "gateExplain": false,
+        "localPreviewPorts": [
+          "4173"
+        ]
+      },
+      "violations": []
+    },
+    "exposure": {
+      "rootReadmeIndex": false,
+      "oldWorkMetadata": false,
+      "gateTokenNames": false,
+      "gateExplain": false,
+      "localPreviewPorts": [
+        "4173"
+      ]
+    }
+  },
+  "archivedAt": "2026-12-29T02:54:11.404Z"
+}

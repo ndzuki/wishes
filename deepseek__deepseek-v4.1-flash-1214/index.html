@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#03090d" />
+    <meta
+      name="description"
+      content="鎏金鹈鹕：一只披着月光的鹈鹕，骑着巴洛克雕花单车穿过午夜金色舞台。可拖动、缩放、切换镜头并轻摇车铃的 3D 机械奇珍。"
+    />
+    <meta property="og:title" content="鎏金鹈鹕 · The Gilded Pelican" />
+    <meta
+      property="og:description"
+      content="第柒号机械奇珍：珍珠釉、青绿珐琅与手工鎏金雕花组成的 3D 鹈鹕骑车摆件。"
+    />
+    <meta property="og:type" content="website" />
+    <title>鎏金鹈鹕 · The Gilded Pelican</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage" class="stage" aria-label="可拖动旋转的三维展品：鎏金鹈鹕与雕花单车"></div>
+      <div class="wash wash--left" aria-hidden="true"></div>
+      <div class="wash wash--bottom" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="frame" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </div>
+
+      <header class="topbar reveal" style="--d: 0.45s">
+        <button class="brand" id="brandHome" type="button" aria-label="Maison Dorée 机械奇珍陈列馆，回到全景">
+          <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <linearGradient id="brand-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fae9c2" />
+                <stop offset="0.48" stop-color="#d2a15a" />
+                <stop offset="1" stop-color="#8c5c2a" />
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="22.2" fill="none" stroke="url(#brand-gold)" stroke-width="0.9" />
+            <circle
+              cx="24"
+              cy="24"
+              r="18.8"
+              fill="rgba(210,161,90,0.05)"
+              stroke="url(#brand-gold)"
+              stroke-width="0.6"
+              stroke-dasharray="0.8 3"
+            />
+            <path
+              d="M24 8.6c6.5 6.2 7.5 14.2 0 24.8-7.5-10.6-6.5-18.6 0-24.8Z"
+              fill="none"
+              stroke="url(#brand-gold)"
+              stroke-width="1.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M24 14.6v18.2M24 20.4c2.8-2.5 5.7-3.6 8.1-3.4M24 25.2c-4-2.5-7-3.1-9.4-2.7"
+              fill="none"
+              stroke="url(#brand-gold)"
+              stroke-width="0.9"
+              stroke-linecap="round"
+            />
+            <circle cx="24" cy="7.9" r="1.15" fill="#f8e5ba" />
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">Maison Dorée</span>
+            <span class="brand__sub">机械奇珍陈列馆</span>
+          </span>
+        </button>
+
+        <div class="topbar__right">
+          <span class="edition">Collection N°07 <i></i> MMXXVI</span>
+          <button class="ghost-btn" id="infoOpen" type="button" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+              <path d="M12 3.4 20.6 12 12 20.6 3.4 12 12 3.4Z" />
+              <circle cx="12" cy="12" r="2.2" />
+            </svg>
+            <span>藏品签</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow reveal" style="--d: 0.05s">
+            <span class="eyebrow__rule"></span>
+            第柒号机械奇珍<span class="eyebrow__dot">·</span>午夜场
+          </p>
+          <h1 class="hero__title reveal" style="--d: 0.14s">
+            <span class="hero__title-gold">鎏金</span><span class="hero__title-ivory">鹈鹕</span>
+          </h1>
+          <p class="hero__latin reveal" style="--d: 0.24s">The Gilded Pelican</p>
+          <div class="hero__ornament reveal" style="--d: 0.3s" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1">
+              <path d="M12 2.8 15.2 12 12 21.2 8.8 12 12 2.8Z" />
+              <path d="M2.8 12 12 8.8 21.2 12 12 15.2 2.8 12Z" />
+              <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+            </svg>
+            <span></span>
+          </div>
+          <p class="hero__lede reveal" style="--d: 0.38s">
+            披着月光的鹈鹕，骑着雕花单车，<br />
+            穿过一场永不散场的金色夜晚。
+          </p>
+          <dl class="hero__specs reveal" style="--d: 0.46s">
+            <div>
+              <dt>材质</dt>
+              <dd>珍珠釉 · 青绿珐琅 · 鎏金</dd>
+            </div>
+            <div>
+              <dt>工艺</dt>
+              <dd>手工雕花 · 鎏金描线</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hint" aria-hidden="true">
+          <span class="hint__line"></span>
+          <span class="hint__text">拖动环绕 · 滚轮缩放</span>
+        </div>
+      </main>
+
+      <section class="console" aria-label="展品操控台">
+        <div class="console__inner">
+          <button class="play" id="playToggle" type="button" aria-pressed="true" aria-label="让鹈鹕驻足">
+            <span class="play__icon" aria-hidden="true">
+              <svg class="icon-pause" viewBox="0 0 20 20" fill="currentColor">
+                <rect x="5" y="3.5" width="3.1" height="13" rx="1" />
+                <rect x="11.9" y="3.5" width="3.1" height="13" rx="1" />
+              </svg>
+              <svg class="icon-play" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M6.2 3.4c0-.9 1-1.5 1.8-1l8.6 6.1c.7.5.7 1.5 0 2l-8.6 6.1c-.8.5-1.8-.1-1.8-1V3.4Z" />
+              </svg>
+            </span>
+          </button>
+
+          <div class="speed">
+            <div class="speed__head">
+              <label for="speedRange">巡游速度</label>
+              <output id="speedOutput" for="speedRange">1.0×</output>
+            </div>
+            <input
+              id="speedRange"
+              type="range"
+              min="0.4"
+              max="1.8"
+              step="0.05"
+              value="1"
+              aria-label="巡游速度"
+            />
+          </div>
+
+          <span class="console__divider" aria-hidden="true"></span>
+
+          <div class="views" role="group" aria-label="镜头视角">
+            <button class="view-btn is-active" data-view="hero" type="button" aria-pressed="true">全景</button>
+            <button class="view-btn" data-view="profile" type="button" aria-pressed="false">侧影</button>
+            <button class="view-btn" data-view="closeup" type="button" aria-pressed="false">神采</button>
+          </div>
+
+          <button class="tool" id="orbitToggle" type="button" aria-pressed="false">
+            <span class="tool__dot" aria-hidden="true"></span>
+            <span>自动环绕</span>
+          </button>
+
+          <button class="bell" id="bellBtn" type="button" aria-label="轻摇车铃">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 9.2a6 6 0 0 0-12 0c0 5.1-2.1 6.5-2.1 6.5h16.2S18 14.3 18 9.2Z" />
+              <path d="M9.8 19.1a2.35 2.35 0 0 0 4.4 0" />
+              <path d="M12 2.6v1.1" />
+            </svg>
+            <span>车铃</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="sr-only" id="liveStatus" role="status" aria-live="polite"></div>
+
+      <div class="loader" id="loader" role="status" aria-live="polite">
+        <div class="loader__inner">
+          <svg class="loader__mark" viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <linearGradient id="loader-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fbeac4" />
+                <stop offset="0.5" stop-color="#d2a15a" />
+                <stop offset="1" stop-color="#8c5c2a" />
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="22.2" fill="none" stroke="url(#loader-gold)" stroke-width="0.8" />
+            <circle cx="24" cy="24" r="18.8" fill="rgba(210,161,90,0.04)" stroke="url(#loader-gold)" stroke-width="0.55" stroke-dasharray="0.8 3" />
+            <path d="M24 8.6c6.5 6.2 7.5 14.2 0 24.8-7.5-10.6-6.5-18.6 0-24.8Z" fill="none" stroke="url(#loader-gold)" stroke-width="1.2" stroke-linejoin="round" />
+            <path d="M24 14.6v18.2M24 20.4c2.8-2.5 5.7-3.6 8.1-3.4M24 25.2c-4-2.5-7-3.1-9.4-2.7" fill="none" stroke="url(#loader-gold)" stroke-width="0.9" stroke-linecap="round" />
+            <circle cx="24" cy="7.9" r="1.15" fill="#f8e5ba" />
+          </svg>
+          <p class="loader__brand">Maison Dorée</p>
+          <h2 class="loader__title">鎏金鹈鹕</h2>
+          <p class="loader__sub" id="loaderSub">正在点亮午夜展厅</p>
+          <div class="loader__bar" aria-hidden="true"><i id="loaderBar"></i></div>
+          <div class="loader__meta">
+            <span>GILDING IN PROGRESS</span>
+            <strong><span id="loaderPct">00</span>%</strong>
+          </div>
+          <button class="loader__reload" id="reloadBtn" type="button">重新点亮</button>
+        </div>
+      </div>
+
+      <dialog class="info-dialog" id="infoDialog" aria-labelledby="infoTitle">
+        <div class="info-dialog__body">
+          <div class="info-dialog__top">
+            <span class="eyebrow">藏品签 <span class="eyebrow__dot">·</span> Collection N°07</span>
+            <button class="icon-btn" id="infoClose" type="button" aria-label="关闭藏品签">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                <path d="M5.5 5.5 18.5 18.5M18.5 5.5 5.5 18.5" />
+              </svg>
+            </button>
+          </div>
+          <h2 class="info-dialog__title" id="infoTitle">鎏金鹈鹕</h2>
+          <p class="info-dialog__latin">The Gilded Pelican</p>
+          <div class="info-dialog__rule" aria-hidden="true"></div>
+          <p class="info-dialog__lead">
+            据说每逢午夜，陈列馆的钟声敲过第十二下，这只珍珠釉的鹈鹕便会醒来。它披着鎏金的羽缘，颈间系一条青绿丝巾，慢悠悠地骑上那辆缠满卷草纹的单车，在月轮前来回巡游，直到第一缕晨光落在展台上。
+          </p>
+          <dl class="info-grid">
+            <div>
+              <dt>材质</dt>
+              <dd>珍珠釉 · 青绿珐琅 · 鎏金 · 红宝石</dd>
+            </div>
+            <div>
+              <dt>机关</dt>
+              <dd>十六辐鎏金车轮、五瓣花牙盘、可动蹼足与喉囊</dd>
+            </div>
+            <div>
+              <dt>陈列</dt>
+              <dd>第柒号机械奇珍 · 2026 年午夜场限定</dd>
+            </div>
+          </dl>
+          <ul class="info-dialog__tips">
+            <li>拖动画面环绕欣赏，滚轮或双指缩放细节。</li>
+            <li>「全景 / 侧影 / 神采」可切换三个策展镜头。</li>
+            <li>轻点车铃，听一声清响；可随时驻足细看。</li>
+          </ul>
+          <button class="info-dialog__close" id="infoCloseBottom" type="button">回到展厅</button>
+        </div>
+      </dialog>
+    </div>
+    <noscript>
+      <div style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:24px;background:#02070a;color:#f3ead9;font-family:serif;text-align:center;line-height:2">
+        这场午夜鎏金展需要启用 JavaScript 才能进入。<br />请在浏览器中允许 JavaScript 后刷新页面。
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
