@@ -1,0 +1,45 @@
+{
+  "title": "鎏金描花鹈鹕单车",
+  "kind": "3d-web",
+  "channel": "pivoxapi",
+  "model": "gemini-4-neon",
+  "generatedAt": "2026-12-28T17:03:41+08:00",
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/pivoxapi__gemini-4-neon__20261228-170341",
+    "readExistingWorks": false,
+    "dependencies": [
+      "three@r128 (cdnjs.cloudflare.com)",
+      "Cinzel / Noto Serif SC / Noto Sans SC (fonts.googleapis.com)"
+    ],
+    "audit": {
+      "schemaVersion": 1,
+      "auditedAt": "2026-12-29T03:36:06.854Z",
+      "sessionId": "4b106ec7-44de-4f52-aaa0-64af827e88ac",
+      "log": {
+        "path": "/home/nd/.claude/projects/-home-nd--cache-wishes-work-pivoxapi--gemini-4-neon--20261228-170341/4b106ec7-44de-4f52-aaa0-64af827e88ac.jsonl",
+        "sha256": "5cd5b33c3fbeb450307affc83be36cb7e57ed6c585a54816942849466a1838b5"
+      },
+      "work": {
+        "dir": "/home/nd/.cache/wishes/work/pivoxapi__gemini-4-neon__20261228-170341",
+        "target": "pivoxapi__gemini-4-neon"
+      },
+      "readExistingWorks": false,
+      "exposure": {
+        "rootReadmeIndex": false,
+        "oldWorkMetadata": false,
+        "gateTokenNames": false,
+        "gateExplain": false,
+        "localPreviewPorts": []
+      },
+      "violations": []
+    },
+    "exposure": {
+      "rootReadmeIndex": false,
+      "oldWorkMetadata": false,
+      "gateTokenNames": false,
+      "gateExplain": false,
+      "localPreviewPorts": []
+    }
+  },
+  "archivedAt": "2026-12-29T03:35:41.753Z"
+}

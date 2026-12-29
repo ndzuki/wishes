@@ -45,6 +45,7 @@
 | [`anyrouter__claude-opus-5-6`](./anyrouter__claude-opus-5-6) | anyrouter | claude-opus-5-6 | [描金鹈鹕骑行图](./anyrouter__claude-opus-5-6/README.zh.md) | 交互式 3D 展示 | 否 | 2026-12-29 |
 | [`deepseek__deepseek-v4.1-flash-1214`](./deepseek__deepseek-v4.1-flash-1214) | deepseek | deepseek-v4.1-flash-1214 | [鎏金鹈鹕 · The Gilded Pelican](./deepseek__deepseek-v4.1-flash-1214/README.zh.md) | 交互式 3D 展示 | 否 | 2026-12-29 |
 | [`volcengine__deepseek-v4.1-flash-1214`](./volcengine__deepseek-v4.1-flash-1214) | volcengine | deepseek-v4.1-flash-1214 | [描金鹈鹕骑车 · 立体展台](./volcengine__deepseek-v4.1-flash-1214/README.zh.md) | 交互式 3D 展示 | 否 | 2026-12-29 |
+| [`pivoxapi__gemini-4-neon`](./pivoxapi__gemini-4-neon) | pivoxapi | gemini-4-neon | [鎏金描花鹈鹕单车](./pivoxapi__gemini-4-neon/README.zh.md) | 交互式 3D 展示 | 否 | 2026-12-29 |
 
 ## 每个作品的约定结构
 
