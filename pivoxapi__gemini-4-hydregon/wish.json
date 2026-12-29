@@ -1,0 +1,44 @@
+{
+  "title": "金花鹈鹕单车（Gilded Pelican Cyclist）",
+  "kind": "3d-web-artifact",
+  "channel": "pivoxapi",
+  "model": "gemini-4-hydregon",
+  "generatedAt": "2026-12-29T10:05:28+08:00",
+  "provenance": {
+    "generatedIn": "/home/nd/.cache/wishes/work/pivoxapi__gemini-4-hydregon__20261229-100528",
+    "readExistingWorks": false,
+    "dependencies": [
+      "three@0.128.0"
+    ],
+    "audit": {
+      "schemaVersion": 1,
+      "auditedAt": "2026-12-29T03:37:59.587Z",
+      "sessionId": "dea5930e-999f-4b5f-941d-eb0605a79e5e",
+      "log": {
+        "path": "/home/nd/.claude/projects/-home-nd--cache-wishes-work-pivoxapi--gemini-4-hydregon--20261229-100528/dea5930e-999f-4b5f-941d-eb0605a79e5e.jsonl",
+        "sha256": "e7c5895f1fa55d3badd0a3d8d7437c06f2d37f6dbd3dfd16d91b6ce979cb55a8"
+      },
+      "work": {
+        "dir": "/home/nd/.cache/wishes/work/pivoxapi__gemini-4-hydregon__20261229-100528",
+        "target": "pivoxapi__gemini-4-hydregon"
+      },
+      "readExistingWorks": false,
+      "exposure": {
+        "rootReadmeIndex": false,
+        "oldWorkMetadata": false,
+        "gateTokenNames": false,
+        "gateExplain": false,
+        "localPreviewPorts": []
+      },
+      "violations": []
+    },
+    "exposure": {
+      "rootReadmeIndex": false,
+      "oldWorkMetadata": false,
+      "gateTokenNames": false,
+      "gateExplain": false,
+      "localPreviewPorts": []
+    }
+  },
+  "archivedAt": "2026-12-29T03:37:38.275Z"
+}
