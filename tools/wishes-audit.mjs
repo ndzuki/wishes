@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * wishes 会话审计：从 DSH 会话日志中检查是否读取过其它作品。
+ * wishes 会话审计：从 DSH 或 Claude Code 会话日志中检查是否读取过其它作品。
  *
  * 审计只读会话日志和本作品工作区；不会读取其它作品的源码/截图/wish.json。
  * 退出码：0 = 无违规；2 = 检测到旧作/其它会话读取；1 = 用法或日志错误。
@@ -171,6 +171,49 @@ function kindForCommand(text, oldWork) {
   return 'old-work-path';
 }
 
+const CLAUDE_TOOL_NAMES = new Map([
+  ['Bash', 'bash'],
+  ['Read', 'read'],
+  ['Write', 'write'],
+  ['Edit', 'edit'],
+  ['MultiEdit', 'edit'],
+  ['Glob', 'glob'],
+  ['Grep', 'grep'],
+]);
+
+/** 把 Claude Code 的 tool_use/tool_result 记录归一化为本脚本使用的 DSH 事件形状。 */
+function normalizeClaudeEvents(rawEvents) {
+  const events = [];
+  let seq = 0;
+  let sessionId = '';
+  for (const e of rawEvents) {
+    if (!sessionId && typeof e.sessionId === 'string') sessionId = e.sessionId;
+    const content = e.message && Array.isArray(e.message.content) ? e.message.content : null;
+    if (!content) continue;
+    for (const block of content) {
+      if (!block || typeof block !== 'object') continue;
+      if (block.type === 'tool_use') {
+        const originalName = String(block.name || '');
+        const name = CLAUDE_TOOL_NAMES.get(originalName) || originalName;
+        const input = block.input && typeof block.input === 'object' ? block.input : {};
+        // Bash 的 command 保持原始文本，便于按 shell 片段扫描。
+        const args = name === 'bash' && typeof input.command === 'string'
+          ? input.command
+          : JSON.stringify({ ...input, cwd: input.cwd || e.cwd || '' });
+        events.push({ type: 'tool/call', seq: seq++, data: { callId: block.id, name, arguments: args } });
+      } else if (block.type === 'tool_result') {
+        const resultText = typeof block.content === 'string'
+          ? block.content
+          : Array.isArray(block.content)
+            ? block.content.map((b) => (b && typeof b === 'object' && b.type === 'text' ? b.text || '' : '')).join('\n')
+            : '';
+        events.push({ type: 'tool/result', seq: seq++, data: { message: { content: [{ type: 'text', text: resultText }] } } });
+      }
+    }
+  }
+  return { events, sessionId };
+}
+
 function main() {
   const opts = parseArgs(args);
   const workDir = resolve(opts.work || process.cwd());
@@ -184,10 +227,14 @@ function main() {
 
   const rawLog = readFileSync(logPath);
   const text = readLog(logPath);
-  const events = text.split('\n').filter((line) => line.trim()).map((line, i) => {
+  const rawEvents = text.split('\n').filter((line) => line.trim()).map((line, i) => {
     try { return JSON.parse(line); } catch (e) { die(`会话日志第 ${i + 1} 行不是合法 JSON：${e.message}`); }
   });
-  const header = events.find((e) => e.type === 'session') || {};
+  const isClaudeCode = !rawEvents.some((e) => e.type === 'session' || e.type === 'tool/call') &&
+    rawEvents.some((e) => (e.type === 'assistant' || e.type === 'user') && typeof e.sessionId === 'string');
+  const claude = isClaudeCode ? normalizeClaudeEvents(rawEvents) : null;
+  const events = claude ? claude.events : rawEvents;
+  const header = claude ? { id: claude.sessionId } : (rawEvents.find((e) => e.type === 'session') || {});
   const sessionId = String(header.id || opts.session || '').replace(/^session-/, '');
   if (opts.session && sessionId !== String(opts.session).replace(/^session-/, '')) {
     die(`日志会话 ID 不匹配：日志=${sessionId}，指定=${opts.session}`);

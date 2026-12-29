@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+# 一键归档。放在仓库 tools/ 下，首次执行: tools/wish-archive --install
+# 用法: wish-archive [工作区名] [--audit-log <path>]
+set -euo pipefail
+SELF="$(readlink -f "${BASH_SOURCE[0]}")"
+REPO="$(cd "$(dirname "$SELF")/.." && pwd)"
+ROOT="${WISH_WORK_ROOT:-$HOME/.cache/wishes/work}"
+die() { echo "✗ $*" >&2; exit 1; }
+
+if [[ "${1:-}" == "--install" ]]; then
+  mkdir -p "$HOME/.local/bin"
+  ln -sfn "$SELF" "$HOME/.local/bin/wish-archive"
+  f="$REPO/tools/wish-work.sh"
+  if grep -q '^- 不运行归档' "$f"; then
+    sed -i -e 's/^- 不运行归档.*/- 不主动归档。用户回复“归档”后，只运行 `wish-archive`，原样转述结果；失败就停下，不为过门禁改代码，不进入仓库。/' \
+           -e 's/^完成后告诉用户“可以归档了”.*/完成后告诉用户“可以归档了”，然后等用户回复。/' "$f"
+  else
+    echo "⚠ 未更新工作区说明（先运行 apply-fixes.py，再重跑 --install）"
+  fi
+  echo "✓ 已安装到 ~/.local/bin/wish-archive"; exit 0
+fi
+
+name="" log=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --audit-log) log="${2:?缺少日志路径}"; shift 2 ;;
+    -*) die "未知参数：$1" ;;
+    *) name="$1"; shift ;;
+  esac
+done
+
+# 1. 定位工作区：参数 > 当前目录 > 唯一的待归档工作区
+if [[ -z "$name" && "$PWD/" == "$ROOT/"?* ]]; then rest="${PWD#"$ROOT"/}"; name="${rest%%/*}"; fi
+if [[ -z "$name" ]]; then
+  c=()
+  for d in "$ROOT"/*; do
+    [[ -f "$d/.wish-work" && -f "$d/wish.json" && ! -f "$d/.archived" ]] && c+=("$(basename "$d")")
+  done
+  [[ ${#c[@]} -eq 1 ]] || die "待归档工作区有 ${#c[@]} 个，请指定：${c[*]:-无}"
+  name="${c[0]}"
+fi
+src="$ROOT/$name"
+[[ -f "$src/.wish-work" ]] || die "不是工作区：$name"
+[[ ! -f "$src/.archived" ]] || die "已经归档过：$name"
+[[ -f "$src/wish.json" ]] || die "缺少 wish.json"
+
+# 2. 定位生成会话日志
+if [[ -z "$log" ]]; then
+  hits=()
+  # Claude Code 把工作区路径编码成 project 目录名，日志就在该目录下
+  claude_dir="$HOME/.claude/projects/$(printf '%s' "$ROOT/$name" | sed 's#[^A-Za-z0-9-]#-#g')"
+  if [[ -d "$claude_dir" ]]; then
+    while IFS= read -r -d '' f; do hits+=("$f"); done < <(find "$claude_dir" -maxdepth 1 -type f -name '*.jsonl' -print0)
+  fi
+  if [[ ${#hits[@]} -eq 0 ]]; then
+    if [[ -n "${DSH_SESSION_ID:-}" ]]; then
+      mapfile -t hits < <(find "$HOME/.dsh/sessions" -maxdepth 3 -type f -path "*/session-${DSH_SESSION_ID#session-}/session.v4.jsonl.zstd")
+    else
+      command -v zstd >/dev/null || die "需要 zstd，或用 --audit-log 指定"
+      while IFS= read -r f; do
+        [[ "$(zstd -dcq "$f" | grep -cF -- "$name")" -gt 0 ]] && hits+=("$f")
+      done < <(find "$HOME/.dsh/sessions" -maxdepth 3 -type f -name 'session.v4.jsonl.zstd')
+    fi
+  fi
+  [[ ${#hits[@]} -eq 1 ]] || { printf '%s\n' "${hits[@]:-}" >&2; die "匹配到 ${#hits[@]} 个会话日志，请用 --audit-log 指定生成会话"; }
+  log="${hits[0]}"
+fi
+
+# 3. 校验 wish.json 与工作区标记一致，补 archivedAt
+channel="$(sed -n 's/^channel=//p' "$src/.wish-work")"
+model="$(sed -n 's/^model=//p' "$src/.wish-work")"
+node -e '
+const fs=require("fs"); const [p,c,m]=process.argv.slice(1);
+const w=JSON.parse(fs.readFileSync(p,"utf8"));
+if(w.channel!==c||w.model!==m){console.error(`✗ wish.json 的渠道/模型应为 ${c} / ${m}`);process.exit(1)}
+if(!w.archivedAt){w.archivedAt=new Date().toISOString();fs.writeFileSync(p,JSON.stringify(w,null,2)+"\n")}
+' "$src/wish.json" "$channel" "$model"
+
+# 4. 目标目录名，重名加序号
+target="${channel}__${model}"; n=2
+while [[ -e "$REPO/$target" ]]; do target="${channel}__${model}-$n"; n=$((n+1)); done
+
+# 5. 审计、复制、门禁，然后只提交本作品（不 push）
+"$REPO/tools/wish-work.sh" archive "$name" "$target" --audit-log "$log" >/dev/null || die "归档失败，原因见上"
+git -C "$REPO" add -- "$target"
+git -C "$REPO" commit -q -m "feat(archive): 归档 $target" -- "$target"
+echo "✓ 已归档并提交：$target"
